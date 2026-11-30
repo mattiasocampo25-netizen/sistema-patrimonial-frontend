@@ -1423,6 +1423,16 @@ html.font-lg { font-size: 18px; }
 .inventory-view .toolbar { min-width: 0; flex-wrap: wrap; row-gap: .55rem; }
 .inventory-view .toolbar > * { min-width: 0; }
 .inventory-toolbar { width: 100%; min-width: 0; }
+.inventory-export-menu > summary {
+  color: #2b2118 !important;
+  background: #ffffff !important;
+}
+.inventory-export-menu > summary i { color: #7c5332 !important; }
+.dark .inventory-export-menu > summary {
+  color: #f6f3ed !important;
+  background: #1e1a16 !important;
+}
+.dark .inventory-export-menu > summary i { color: #e6b87a !important; }
 .inventory-actions { display: flex; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .inventory-actions-scroll { min-width: 0; flex: 1 1 24rem; }
 .inventory-view :is(.overflow-x-auto, .overflow-auto) { max-width: 100%; }

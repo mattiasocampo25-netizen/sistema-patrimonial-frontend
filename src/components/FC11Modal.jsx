@@ -55,7 +55,7 @@ export default function FC11Modal({
             <div className={STYLES.modalContent + " max-w-4xl"}>
                 
                 {/* CABECERA */}
-                <div className="px-8 py-6 border-b border-line dark:border-line bg-surface-1 dark:bg-surface-1 shrink-0 z-10 flex justify-between items-center gap-4">
+                <div className="px-5 py-4 sm:px-8 sm:py-6 border-b border-line dark:border-line bg-surface-1 dark:bg-surface-1 shrink-0 z-10 flex justify-between items-center gap-4">
                     <div className="flex items-center gap-3">
                         <div className="flex h-11 w-11 items-center justify-center rounded-card bg-surface-3 dark:bg-surface-1/10 text-content-1 dark:text-white shrink-0">
                             <i className="fa-solid fa-truck-fast text-lg"></i>
@@ -83,7 +83,7 @@ export default function FC11Modal({
                     </Button>
                   </div>
                 )}<form key={formKeyFC} noValidate onSubmit={async (e) => { const ok = await saveFC11(e); if (ok) limpiarBorradorFC(); }} onChange={(e) => { setErrorValidacion(''); guardarBorradorFC(serializarForm(e.currentTarget)); }} className="flex flex-col h-full overflow-hidden bg-surface-2/30 dark:bg-surface-2/50">
-                    <div className="p-8 overflow-y-auto space-y-8 custom-scrollbar">
+                    <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8 custom-scrollbar">
                         {estadoGuardado && <p role="status" className="text-label font-semibold text-ok"><i className="fa-solid fa-cloud-arrow-up mr-1.5" aria-hidden="true" />{estadoGuardado}</p>}
                         {errorValidacion && <p role="alert" className="rounded-control border border-danger/20 bg-danger-soft px-3 py-2 text-sm font-semibold text-danger">{errorValidacion}</p>}
                         
@@ -222,7 +222,7 @@ export default function FC11Modal({
 
                     </div>
                     
-                    <div className="flex justify-end gap-3 px-8 py-6 border-t border-line dark:border-line bg-surface-1 dark:bg-surface-1 shrink-0 z-10">
+                    <div className="flex flex-wrap justify-end gap-3 px-5 py-4 sm:px-8 sm:py-6 border-t border-line dark:border-line bg-surface-1 dark:bg-surface-1 shrink-0 z-10">
                         {step === 1 ? (
                             <Button variante="ghost" tamano="md" onClick={() => setIsFC11ModalOpen(false)}>
                               Cancelar

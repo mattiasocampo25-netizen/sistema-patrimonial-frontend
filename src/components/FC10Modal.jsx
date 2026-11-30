@@ -405,7 +405,7 @@ const valorOrgExplicito = (campo) => {
                     </Button>
                   </div>
                 )}<form key={formKeyFC} onSubmit={async (e) => { e.preventDefault(); if (step !== 3) return; if (Date.now() - bloqueoRef.current < 1000) return; if (enviandoRef.current) return; if (!puedeGuardar) return; enviandoRef.current = true; try { const ok = await saveFC10(e); if (ok) limpiarBorradorFC(); } finally { enviandoRef.current = false; } }} onChange={(e) => guardarBorradorFC(serializarForm(e.currentTarget))} onKeyDown={handleKeyDown} className="flex flex-col h-full overflow-hidden bg-surface-2/30 dark:bg-surface-2/50">
-                    <div className="p-8 overflow-y-auto space-y-8 custom-scrollbar">
+                    <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8 custom-scrollbar">
                         {estadoGuardado && <p role="status" className="text-label font-semibold text-ok"><i className="fa-solid fa-cloud-arrow-up mr-1.5" aria-hidden="true" />{estadoGuardado}</p>}
                         
                         {errorFirmantes && step !== 2 && <p role="alert" className="rounded-control border border-danger/20 bg-danger-soft px-3 py-2 text-label font-semibold text-danger">{errorFirmantes}</p>}

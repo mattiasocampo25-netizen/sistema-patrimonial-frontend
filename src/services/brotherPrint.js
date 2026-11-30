@@ -1,6 +1,7 @@
 // b-PAC solo puede abrir una plantilla del sistema de archivos de la PC que
 // tiene conectada la impresora. La ruta se guarda únicamente en este navegador.
 export const BROTHER_TEMPLATE_KEY = 'sigep_brother_ql800_template';
+export const BROTHER_AGENT_URL = 'http://127.0.0.1:17890';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -14,6 +15,27 @@ export async function printBrotherLabel({ bien, templatePath, copies = 1 }) {
   }
   if (typeof navigator === 'undefined' || !/Win/i.test(navigator.platform)) {
     throw new Error('La impresión Brother por USB requiere Windows.');
+  }
+
+  // Camino recomendado: el agente local incluye la plantilla y evita rutas
+  // dependientes del usuario. Si no está instalado, se conserva el b-PAC web.
+  const origin = window.location.hostname === 'localhost'
+    ? 'https://sigep-inventario.vercel.app'
+    : window.location.origin;
+  const qrUrl = `${origin}/?id=${encodeURIComponent(id)}`;
+  try {
+    const agentRequest = fetch(`${BROTHER_AGENT_URL}/print`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, qrUrl, copies, rotulo: bien.rotulo || id }),
+    });
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error('Agente no disponible.'), { name: 'AgentTimeout' })), 1800));
+    const response = await Promise.race([agentRequest, timeout]);
+    const result = await response.json().catch(() => ({}));
+    if (response.ok && result.ok) return { qrUrl, copies, agent: true };
+    if (response.status !== 404 && result.error) throw new Error(result.error);
+  } catch (error) {
+    if (error?.name !== 'TypeError' && error?.name !== 'AbortError' && error?.name !== 'TimeoutError') throw error;
   }
 
   // Archivo oficial de Brother copiado del SDK instalado, servido sin modificar.
@@ -34,10 +56,6 @@ export async function printBrotherLabel({ bien, templatePath, copies = 1 }) {
     if (!Number.isInteger(barcodeIndex) || barcodeIndex < 0) {
       throw new Error('La plantilla no contiene el objeto QRBien.');
     }
-    const origin = window.location.hostname === 'localhost'
-      ? 'https://sigep-inventario.vercel.app'
-      : window.location.origin;
-    const qrUrl = `${origin}/?id=${encodeURIComponent(id)}`;
     if (!await document.SetBarcodeData(barcodeIndex, qrUrl)) {
       throw new Error('Brother no pudo actualizar el QR de la plantilla.');
     }

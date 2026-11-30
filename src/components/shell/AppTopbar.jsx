@@ -94,6 +94,15 @@ export default function AppTopbar({
     return () => document.removeEventListener('mousedown', cerrar);
   }, [menuApariencia]);
 
+  useEffect(() => {
+    if (!isNotifOpen) return undefined;
+    const cerrarConEscape = (event) => {
+      if (event.key === 'Escape') setIsNotifOpen(false);
+    };
+    document.addEventListener('keydown', cerrarConEscape);
+    return () => document.removeEventListener('keydown', cerrarConEscape);
+  }, [isNotifOpen, setIsNotifOpen]);
+
   return (
     <>
       <header className="topbar-premium sticky top-0 z-[120] shrink-0 mx-0 mt-0 rounded-none border-x-0 border-t-0 backdrop-blur-xl shadow-none">
@@ -291,7 +300,7 @@ export default function AppTopbar({
               ) : null}
 
               {isNotifOpen ? (
-                <div className="absolute right-0 top-12 w-[min(22rem,calc(100vw-1.5rem))] bg-surface-1 shadow-pop border border-line rounded-panel z-50 overflow-hidden flex flex-col animate-slide-up origin-top-right">
+                <div role="dialog" aria-label="Notificaciones" aria-modal="false" className="absolute right-0 top-12 w-[min(22rem,calc(100vw-1.5rem))] bg-surface-1 shadow-pop border border-line rounded-panel z-50 overflow-hidden flex flex-col animate-slide-up origin-top-right">
                   <div className="px-5 py-4 border-b border-line bg-surface-2">
                     <div className="flex justify-between items-center mb-3">
                       <h3 className="text-body font-black tracking-tight text-content-1 uppercase">

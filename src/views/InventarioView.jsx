@@ -316,13 +316,13 @@ export default function InventarioView({
           un contador. El total de bienes ya se ve en la paginación
           ("Mostrando X de Y"), así que la cabecera queda solo con la
           identidad del módulo. */}
-      <div className="inventory-command-surface mt-2 rounded-panel border border-line overflow-hidden px-3 py-2 sm:px-4">
+      <div className="inventory-command-surface relative z-30 mt-2 rounded-panel border border-line overflow-visible px-3 py-2 sm:px-4">
       <Toolbar className="inventory-toolbar">
 
       {/* Barra de Acciones Rápidas: secundarias con scroll, CTA primario siempre visible */}
       <div className="inventory-actions">
       <div className="inventory-actions-scroll flex items-center gap-2 min-w-0 overflow-x-auto hide-scrollbar py-0.5 -my-0.5">
-        <details className="inventory-export-menu relative shrink-0">
+        <details className="inventory-export-menu relative z-50 shrink-0">
           <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded-control border border-content-3/20 bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-sm transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/10 dark:bg-[#1E1A16] dark:text-white/85 dark:hover:bg-[#2A241E]"><span className="inventory-export-label">Importar / Exportar</span> <i className="fa-solid fa-chevron-down text-[10px]" aria-hidden="true" /></summary>
           <div className="absolute left-0 top-full z-40 mt-2 grid min-w-48 gap-1 rounded-card border border-line bg-surface-1 p-2 shadow-pop">
             <button type="button" onClick={handleDownloadTemplateCSV} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2">Plantilla CSV</button>

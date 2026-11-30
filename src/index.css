@@ -1427,7 +1427,8 @@ html.font-lg { font-size: 18px; }
   color: #2b2118 !important;
   background: #ffffff !important;
 }
-.inventory-export-menu[open] { z-index: 100; }
+.inventory-command-surface { z-index: 60 !important; }
+.inventory-export-menu[open] { z-index: 120; }
 .inventory-export-menu[open] > div { z-index: 100; }
 .inventory-export-menu > summary i { color: #7c5332 !important; }
 .inventory-export-menu > summary .inventory-export-label { color: #2b2118 !important; }

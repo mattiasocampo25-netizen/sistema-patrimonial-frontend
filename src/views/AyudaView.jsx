@@ -174,8 +174,9 @@ export default function AyudaView({ setTourPaso, STYLES, version = APP_VERSION }
                   onChange={(e) => setBusquedaFaq(e.target.value)}
                   placeholder="Ej.: buscar una firma pendiente"
                   aria-label="Buscar en las preguntas frecuentes"
-                  className="w-full rounded-control border border-line bg-surface-1 py-3 pl-10 pr-4 text-body font-medium text-content-1 placeholder:text-content-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 motion"
+                  className="w-full rounded-control border border-line bg-surface-1 py-3 pl-10 pr-11 text-body font-medium text-content-1 placeholder:text-content-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 motion"
                 />
+                {busquedaFaq && <button type="button" onClick={() => setBusquedaFaq('')} aria-label="Limpiar búsqueda de ayuda" className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-content-3 transition hover:bg-surface-2 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-xmark text-xs" aria-hidden="true" /></button>}
               </div>
               {faqsFiltradas.length === 0 && (
                 <div className="mb-4 rounded-card border border-dashed border-line-strong bg-surface-2/60 px-5 py-8 text-center">

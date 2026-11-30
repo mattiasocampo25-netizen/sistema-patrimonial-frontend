@@ -2297,6 +2297,19 @@ button:disabled {
 .inventory-view .inventory-header { padding-block: 1rem !important; }
 .inventory-view > .overflow-hidden:first-child { overflow: visible !important; }
 .inventory-view .inventory-filter-pills { min-width: 0; }
+.inventory-view .inventory-filter-pills > button { color: #30271f !important; background: #f3ede5; border-color: #d8c9b7; }
+.inventory-view .inventory-filter-pills > button strong,
+.inventory-view .inventory-filter-pills > button i { color: #68462a !important; }
+.inventory-view .inventory-filter-pills > button:hover,
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"] { color: #fff !important; background: #704724; border-color: #704724; }
+.inventory-view .inventory-filter-pills > button:hover :is(strong, i),
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"] :is(strong, i) { color: #fff !important; }
+.dark .inventory-view .inventory-filter-pills > button { color: #f3e9dc !important; background: #3b332b; border-color: #665647; }
+.dark .inventory-view .inventory-filter-pills > button :is(strong, i) { color: #efc18b !important; }
+.dark .inventory-view .inventory-filter-pills > button:hover,
+.dark .inventory-view .inventory-filter-pills > button[aria-pressed="true"] { background: #80542e; border-color: #d4a16b; }
+.dark .inventory-view .inventory-filter-pills > button:hover :is(strong, i),
+.dark .inventory-view .inventory-filter-pills > button[aria-pressed="true"] :is(strong, i) { color: #fff !important; }
 .inventory-view .inventory-actions-scroll { display: flex !important; overflow: visible !important; flex-wrap: wrap; }
 .inventory-view .inventory-toolbar { min-width: 0; overflow: visible !important; flex-wrap: wrap; }
 .dark .inventory-view > .overflow-hidden:first-child > .border-t,

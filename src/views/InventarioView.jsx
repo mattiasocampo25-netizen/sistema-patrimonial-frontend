@@ -282,7 +282,7 @@ export default function InventarioView({
 <div className="inventory-view inventory-stagger min-w-0 space-y-4 pb-12 font-sans text-content-1 dark:text-content-1">
 
   {/* 1. ENCABEZADO Y ACCIONES PRINCIPALES */}
-  <Card className="overflow-hidden border-brand/15 p-0 shadow-panel">
+  <Card className="overflow-visible border-brand/15 p-0 shadow-panel">
     <div className="inventory-header bg-gradient-to-r from-brand-soft/70 via-surface-1 to-surface-1 px-4 py-4 sm:px-5 sm:py-4 dark:from-brand/10 dark:via-surface-1 dark:to-surface-1">
       <div className="inventory-header-main">
         <div className="inventory-header-content min-w-0">

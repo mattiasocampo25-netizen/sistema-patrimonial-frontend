@@ -106,8 +106,9 @@ export default function FuncionariosView({
                 setSearchFuncionarioInput(e.target.value);
                 setCurrentPaginaFuncionarios(1);
               }}
-              className="w-full rounded-control border border-line bg-surface-2 h-11 pl-11 pr-4 text-sm font-medium text-content-1 placeholder:text-content-3 focus:border-brand focus:ring-2 focus:ring-brand/15 outline-none transition-all"
+              className="w-full rounded-control border border-line bg-surface-2 h-11 pl-11 pr-11 text-sm font-medium text-content-1 placeholder:text-content-3 focus:border-brand focus:ring-2 focus:ring-brand/15 outline-none transition-all"
             />
+            {searchFuncionarioInput && <button type="button" onClick={() => { setSearchFuncionarioInput(''); setCurrentPaginaFuncionarios(1); }} aria-label="Limpiar búsqueda de funcionarios" className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-content-3 transition hover:bg-surface-3 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-xmark text-xs" aria-hidden="true" /></button>}
           </div>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <FiltroCombo

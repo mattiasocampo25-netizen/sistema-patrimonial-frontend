@@ -377,16 +377,16 @@ export default function BienModal({
           <div className={STYLES.modalContent + " bien-modal-dialog max-w-5xl overflow-hidden !rounded-[24px] shadow-2xl"}>
 
             {/* Header */}
-            <div className="bien-modal-header flex justify-between items-center px-6 py-5 border-b border-white/10 bg-[#302920] text-white shrink-0 z-10">
-              <div className="flex items-center gap-3">
+            <div className="bien-modal-header flex items-start justify-between gap-3 px-4 py-4 border-b border-white/10 bg-[#302920] text-white shrink-0 z-10 sm:items-center sm:px-6 sm:py-5">
+              <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white">
                    <i className={`fa-solid ${esNuevo ? 'fa-plus' : 'fa-pen-to-square'} text-base`}></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-extrabold text-white tracking-tight">
+                  <h2 className="text-base font-extrabold text-white tracking-tight sm:text-lg">
                     {esNuevo ? 'Registrar Nuevo Bien' : 'Editar Bien Patrimonial'}
                   </h2>
-                  <p className="text-xs text-white/80 mt-0.5">{esNuevo ? 'Completa las secciones para registrar el bien.' : 'Actualiza únicamente la información necesaria.'} · Dependencia: {dependenciaActual || 'No indicada'}</p>
+                  <p className="mt-0.5 line-clamp-2 text-[11px] text-white/80 sm:text-xs">{esNuevo ? 'Completa las secciones para registrar el bien.' : 'Actualiza únicamente la información necesaria.'} · Dependencia: {dependenciaActual || 'No indicada'}</p>
                 </div>
               </div>
 
@@ -394,7 +394,7 @@ export default function BienModal({
             </div>
 
             {esNuevo && hayBorrador && !restaurado && (
-              <div className="mx-8 mt-6 mb-0 flex flex-wrap items-center gap-2 rounded-card bg-warn-soft border border-warn/25 px-4 py-3 animate-fade-in">
+              <div className="mx-4 mt-4 mb-0 flex flex-wrap items-center gap-2 rounded-card bg-warn-soft border border-warn/25 px-4 py-3 animate-fade-in sm:mx-8 sm:mt-6">
                 <i className="fa-solid fa-history text-warn dark:text-warn text-sm"></i>
                 <p className="flex-1 min-w-[200px] text-xs font-bold text-warn dark:text-warn">Tienes un borrador sin guardar de este formulario.</p>
                 <Button variante="subtle" tamano="sm" icono="fa-rotate-right" onClick={continuarBorrador} className="text-[11px] font-black">
@@ -756,7 +756,7 @@ export default function BienModal({
               </div>
 
               {/* Footer Buttons */}
-              <div className="flex justify-end items-center gap-2 px-6 py-4 border-t border-line dark:border-zinc-800/80 shrink-0 z-10">
+              <div className="flex flex-wrap justify-end items-center gap-2 px-4 py-3 border-t border-line dark:border-zinc-800/80 shrink-0 z-10 sm:px-6 sm:py-4">
                 <Button variante="ghost" tamano="md" onClick={solicitarCierre}>
                   Cancelar
                 </Button>

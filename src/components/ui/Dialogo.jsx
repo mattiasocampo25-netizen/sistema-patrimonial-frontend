@@ -49,6 +49,13 @@ export default function Dialogo({ className = '', children, onCerrar, onClick, .
     const el = ref.current;
     if (!el) return undefined;
 
+    const body = document.body;
+    const overflowOriginal = body.style.overflow;
+    const paddingOriginal = body.style.paddingRight;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = 'hidden';
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+
     openerRef.current = document.activeElement;
     const panel = el.querySelector('[role="dialog"]') || el.firstElementChild || el;
 
@@ -106,6 +113,8 @@ export default function Dialogo({ className = '', children, onCerrar, onClick, .
     return () => {
       document.removeEventListener('keydown', alTecla, true);
       clearTimeout(t);
+      body.style.overflow = overflowOriginal;
+      body.style.paddingRight = paddingOriginal;
       const devolver = openerRef.current;
       if (devolver && typeof devolver.focus === 'function') devolver.focus();
     };

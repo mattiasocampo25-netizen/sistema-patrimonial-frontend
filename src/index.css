@@ -1428,11 +1428,13 @@ html.font-lg { font-size: 18px; }
   background: #ffffff !important;
 }
 .inventory-export-menu > summary i { color: #7c5332 !important; }
+.inventory-export-menu > summary .inventory-export-label { color: #2b2118 !important; }
 .dark .inventory-export-menu > summary {
   color: #f6f3ed !important;
   background: #1e1a16 !important;
 }
 .dark .inventory-export-menu > summary i { color: #e6b87a !important; }
+.dark .inventory-export-menu > summary .inventory-export-label { color: #f6f3ed !important; }
 .inventory-actions { display: flex; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .inventory-actions-scroll { min-width: 0; flex: 1 1 24rem; }
 .inventory-view :is(.overflow-x-auto, .overflow-auto) { max-width: 100%; }

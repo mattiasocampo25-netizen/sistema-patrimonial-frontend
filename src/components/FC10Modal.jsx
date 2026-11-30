@@ -394,7 +394,7 @@ const valorOrgExplicito = (campo) => {
                 </div>
                 
 {esNuevoFC && hayBorradorFC && !restauradoFC && (
-                  <div className="mx-8 mt-6 flex flex-wrap items-center gap-2 rounded-card bg-warn-soft border border-warn/25 px-4 py-3 animate-fade-in">
+                  <div className="mx-4 mt-4 flex flex-wrap items-center gap-2 rounded-card bg-warn-soft border border-warn/25 px-4 py-3 animate-fade-in sm:mx-8 sm:mt-6">
                     <i className="fa-solid fa-history text-warn dark:text-warn text-sm"></i>
                     <p className="flex-1 min-w-[200px] text-xs font-bold text-warn dark:text-warn">Tienes un borrador sin guardar.</p>
                     <Button variante="subtle" tamano="sm" icono="fa-rotate-right" onClick={continuarBorradorFC}>

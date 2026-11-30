@@ -349,7 +349,7 @@ export default function InventarioView({
       </div>
 
       </Toolbar>
-      {mostrarImportExport && <div id="inventory-export-options" className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
+      {mostrarImportExport && <div id="inventory-export-options" className="mt-3 max-h-[min(24rem,calc(100dvh-14rem))] overflow-y-auto custom-scrollbar grid grid-cols-1 gap-2 border-t border-white/10 pt-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
         <button type="button" onClick={handleDownloadTemplateCSV} className={exportOptionClass}>Plantilla CSV</button>
         {isAdmin && <button type="button" onClick={() => fileInputRef.current?.click()} className={exportOptionClass}>Importar CSV</button>}
         <button type="button" onClick={() => handleExportInventarioExcel()} className={exportOptionClass}>Exportar Excel</button>

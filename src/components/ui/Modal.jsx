@@ -95,7 +95,7 @@ export default function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[400] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0c2030]/65 backdrop-blur-md animate-fade-in-fast"
+      className="fixed inset-0 z-[400] flex items-end sm:items-center justify-center px-0 pb-[env(safe-area-inset-bottom)] sm:p-4 bg-[#0c2030]/65 backdrop-blur-md animate-fade-in-fast"
       onMouseDown={(e) => {
         if (cerrarAlPulsarFuera && e.target === e.currentTarget && onCerrar) onCerrar();
       }}

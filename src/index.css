@@ -1423,21 +1423,17 @@ html.font-lg { font-size: 18px; }
 .inventory-view .toolbar { min-width: 0; flex-wrap: wrap; row-gap: .55rem; }
 .inventory-view .toolbar > * { min-width: 0; }
 .inventory-toolbar { width: 100%; min-width: 0; }
-.inventory-export-menu > summary {
+.inventory-export-toggle {
   color: #2b2118 !important;
   background: #ffffff !important;
 }
 .inventory-command-surface { z-index: 60 !important; }
-.inventory-export-menu[open] { z-index: 120; }
-.inventory-export-menu[open] > div { z-index: 100; }
-.inventory-export-menu > summary i { color: #7c5332 !important; }
-.inventory-export-menu > summary .inventory-export-label { color: #2b2118 !important; }
-.dark .inventory-export-menu > summary {
+.inventory-export-toggle i { color: #7c5332 !important; }
+.dark .inventory-export-toggle {
   color: #f6f3ed !important;
   background: #1e1a16 !important;
 }
-.dark .inventory-export-menu > summary i { color: #e6b87a !important; }
-.dark .inventory-export-menu > summary .inventory-export-label { color: #f6f3ed !important; }
+.dark .inventory-export-toggle i { color: #e6b87a !important; }
 .inventory-actions { display: flex; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .inventory-actions-scroll { min-width: 0; flex: 1 1 24rem; }
 .inventory-view :is(.overflow-x-auto, .overflow-auto) { max-width: 100%; }
@@ -2315,7 +2311,7 @@ button:disabled {
 .inventory-command-surface .ui-button:not(.bg-brand):hover { background: #3A3027 !important; color: #fff !important; }
 .inventory-command-surface .ui-button.bg-brand,
 .inventory-command-surface .ui-button.bg-brand i { color: #1C1611 !important; }
-.inventory-view .inventory-export-menu[open] > summary { background: var(--surface-2); border-color: var(--line-strong); }
+.inventory-view .inventory-export-toggle[aria-expanded="true"] { border-color: var(--line-strong); }
 .inventory-view .inventory-selection-bar {
   position: fixed !important;
   z-index: 180;

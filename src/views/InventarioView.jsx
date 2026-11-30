@@ -23,6 +23,7 @@ const VISTAS_RECIENTES_INICIALES = [];
 const normalizarDensidad = value => value === 'compacta' ? 'compacta' : 'comoda';
 const normalizarColumnas = value => ({ ...COLUMNAS_INICIALES, ...(value && typeof value === 'object' ? value : {}) });
 const normalizarRecientes = value => Array.isArray(value) ? value.filter(x => typeof x === 'string').slice(0, 6) : VISTAS_RECIENTES_INICIALES;
+const exportOptionClass = 'flex min-h-10 items-center rounded-control border border-line bg-surface-1 px-3 py-2 text-left text-xs font-semibold text-content-1 transition-colors hover:bg-surface-2 disabled:opacity-40';
 const fechaHoraLegible = (valor) => {
   if (!valor) return '';
   const fecha = new Date(valor);
@@ -188,6 +189,7 @@ export default function InventarioView({
     });
   };
   const [menuCols, setMenuCols] = useState(false);
+  const [mostrarImportExport, setMostrarImportExport] = useState(false);
   const [showHistorial, setShowHistorial] = useState(false);
   const [mostrarFiltrosAvanzados, setMostrarFiltrosAvanzados] = useState(false);
   const [estadoMasivo, setEstadoMasivo] = useState('');
@@ -322,18 +324,7 @@ export default function InventarioView({
       {/* Barra de Acciones Rápidas: secundarias con scroll, CTA primario siempre visible */}
       <div className="inventory-actions">
       <div className="inventory-actions-scroll flex items-center gap-2 min-w-0 overflow-x-auto hide-scrollbar py-0.5 -my-0.5">
-        <details className="inventory-export-menu relative z-50 shrink-0">
-          <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded-control border border-content-3/20 bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-sm transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/10 dark:bg-[#1E1A16] dark:text-white/85 dark:hover:bg-[#2A241E]"><span className="inventory-export-label">Importar / Exportar</span> <i className="fa-solid fa-chevron-down text-[10px]" aria-hidden="true" /></summary>
-          <div className="absolute left-0 top-full z-40 mt-2 grid min-w-48 gap-1 rounded-card border border-line bg-surface-1 p-2 shadow-pop">
-            <button type="button" onClick={handleDownloadTemplateCSV} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2">Plantilla CSV</button>
-            {isAdmin && <button type="button" onClick={() => fileInputRef.current?.click()} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2">Importar CSV</button>}
-            <button type="button" onClick={() => handleExportInventarioExcel()} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2">Exportar Excel</button>
-            <button type="button" onClick={() => handleExportInventarioCSV()} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2">Exportar CSV</button>
-            <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioCSV(bienesLibresParaAsignar)} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2 disabled:opacity-40">CSV de bienes libres</button>
-            <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioExcel(bienesLibresParaAsignar)} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2 disabled:opacity-40">Excel de bienes libres</button>
-            <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioPDF(bienesLibresParaAsignar)} className="rounded-control px-3 py-2 text-left text-xs text-content-2 hover:bg-surface-2 disabled:opacity-40">PDF de bienes libres</button>
-          </div>
-        </details>
+        <button type="button" className="inventory-export-toggle inline-flex h-10 shrink-0 items-center gap-2 rounded-control border border-content-3/20 bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-sm transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/10 dark:bg-[#1E1A16] dark:text-white/85 dark:hover:bg-[#2A241E]" aria-expanded={mostrarImportExport} aria-controls="inventory-export-options" onClick={() => setMostrarImportExport(open => !open)}>Importar / Exportar <i className={`fa-solid fa-chevron-${mostrarImportExport ? 'up' : 'down'} text-[10px]`} aria-hidden="true" /></button>
 
         {ultimaExportacion && (
           <Button variante="subtle" icono="fa-rotate-right" onClick={onRepetirExport} title={`Repetir última exportación (${ultimaExportacion.formato.toUpperCase()}) con los filtros actuales`}>
@@ -358,6 +349,15 @@ export default function InventarioView({
       </div>
 
       </Toolbar>
+      {mostrarImportExport && <div id="inventory-export-options" className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
+        <button type="button" onClick={handleDownloadTemplateCSV} className={exportOptionClass}>Plantilla CSV</button>
+        {isAdmin && <button type="button" onClick={() => fileInputRef.current?.click()} className={exportOptionClass}>Importar CSV</button>}
+        <button type="button" onClick={() => handleExportInventarioExcel()} className={exportOptionClass}>Exportar Excel</button>
+        <button type="button" onClick={() => handleExportInventarioCSV()} className={exportOptionClass}>Exportar CSV</button>
+        <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioCSV(bienesLibresParaAsignar)} className={exportOptionClass}>CSV de bienes libres</button>
+        <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioExcel(bienesLibresParaAsignar)} className={exportOptionClass}>Excel de bienes libres</button>
+        <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioPDF(bienesLibresParaAsignar)} className={exportOptionClass}>PDF de bienes libres</button>
+      </div>}
     </div>
   </Card>
 

@@ -133,7 +133,7 @@ export default function AppShell({
             {children}
           </main>
         </ContextualMenuProvider>
-        <MobileNav activeTab={activeTab} setActiveTab={setActiveTab} setIsSidebarOpen={setIsSidebarOpen} solicitudesBaja={solicitudesBaja} isInventoryViewer={isInventoryViewer} />
+        <MobileNav activeTab={activeTab} setActiveTab={setActiveTab} setIsSidebarOpen={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} solicitudesBaja={solicitudesBaja} isInventoryViewer={isInventoryViewer} />
       </div>
     </div>
   );

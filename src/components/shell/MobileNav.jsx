@@ -7,7 +7,7 @@ const DESTINOS = [
   { id: 'funcionarios', label: 'Funcionarios', icon: 'fa-address-book' },
 ];
 
-export default function MobileNav({ activeTab, setActiveTab, setIsSidebarOpen, solicitudesBaja = [], isInventoryViewer = false }) {
+export default function MobileNav({ activeTab, setActiveTab, setIsSidebarOpen, isSidebarOpen = false, solicitudesBaja = [], isInventoryViewer = false }) {
   const destinos = isInventoryViewer ? DESTINOS.filter(destino => destino.id === 'inventario') : DESTINOS;
   return (
     <nav className="mobile-nav lg:hidden" aria-label="Navegación rápida">
@@ -33,7 +33,7 @@ export default function MobileNav({ activeTab, setActiveTab, setIsSidebarOpen, s
         type="button"
         onClick={() => setIsSidebarOpen(true)}
         aria-controls="sidebar-navigation"
-        aria-expanded="false"
+        aria-expanded={isSidebarOpen}
         className="mobile-nav-item"
       >
         <span className="mobile-nav-icon-wrap"><i className="fa-solid fa-ellipsis" aria-hidden="true" /></span>

@@ -1,6 +1,6 @@
 import Dialogo from '../ui/Dialogo';
 import React, { useState, useEffect } from 'react';
-import { BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
+import { BROTHER_AGENT_URL, BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
 
 export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother, onConfirmPrinted, onDownloadLabel, onBulkLabelZip, onBulkSimpleZip, STYLES }) {
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -9,8 +9,19 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
   const [sentToPrinter, setSentToPrinter] = useState(false);
   const [templatePath, setTemplatePath] = useState(() => { try { return localStorage.getItem(BROTHER_TEMPLATE_KEY) || ''; } catch { return ''; } });
   const [copies, setCopies] = useState(1);
+  const [agentAvailable, setAgentAvailable] = useState(false);
 
   useEffect(() => { setSentToPrinter(false); }, [bien?.id, isOpen]);
+  useEffect(() => {
+    if (!isOpen || isBulk) return undefined;
+    let active = true;
+    const healthRequest = fetch(`${BROTHER_AGENT_URL}/health`);
+    const timeout = new Promise(resolve => setTimeout(() => resolve(null), 900));
+    Promise.race([healthRequest, timeout])
+      .then(response => response.ok && active && setAgentAvailable(true))
+      .catch(() => active && setAgentAvailable(false));
+    return () => { active = false; };
+  }, [isOpen, isBulk]);
   useEffect(() => {
     let mounted = true;
     if (!isOpen || !bien || isBulk) { setPreviewUrl(null); return undefined; }
@@ -30,7 +41,7 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
     if (isPrinting || !bien) return;
     setIsPrinting(true); setSentToPrinter(false);
     try {
-      localStorage.setItem(BROTHER_TEMPLATE_KEY, templatePath.trim());
+      if (!agentAvailable) localStorage.setItem(BROTHER_TEMPLATE_KEY, templatePath.trim());
       const result = await onPrintBrother?.(bien, templatePath, Number(copies));
       if (result) setSentToPrinter(true);
     } finally { setIsPrinting(false); }
@@ -64,8 +75,8 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
               <div className="space-y-4">
                 <section className="rounded-2xl border border-brand/25 bg-gradient-to-br from-brand-soft/70 to-surface-1 p-4 shadow-card sm:p-5" aria-label="Impresión Brother">
                   <div className="mb-4 flex items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-ink"><i className="fa-solid fa-print" /></div><div><h4 className="text-sm font-black text-content-1">Imprimir en Brother QL-800</h4><p className="mt-0.5 text-xs leading-relaxed text-content-3">Envío directo al diseño DK‑1201 conectado por USB.</p></div></div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-content-3" htmlFor="brother-template-path">Plantilla .lbx</label><input id="brother-template-path" type="text" value={templatePath} onChange={event => setTemplatePath(event.target.value)} placeholder="C:\\ruta\\plantilla.lbx" spellCheck={false} className="mb-3 w-full rounded-xl border border-line bg-surface-1 px-3 py-2.5 text-xs text-content-1 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
-                  <div className="flex items-end gap-2"><label className="text-[11px] font-bold uppercase tracking-wide text-content-3">Copias<input id="brother-copies" type="number" min="1" max="20" value={copies} onChange={event => setCopies(event.target.value)} className="mt-1 block h-11 w-20 rounded-xl border border-line bg-surface-1 px-3 text-sm font-bold text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label><button type="button" onClick={printBrother} disabled={isPrinting || !templatePath.trim()} className={`${buttonClass} flex-1 bg-content-1 text-surface-1 hover:opacity-90`}>{isPrinting ? <><i className="fa-solid fa-circle-notch fa-spin" />Enviando…</> : <><i className="fa-solid fa-print" />Imprimir etiqueta</>}</button></div>
+                  {agentAvailable ? <div className="mb-3 flex items-center gap-2 rounded-xl border border-success/25 bg-success-soft px-3 py-2 text-xs font-semibold text-success"><i className="fa-solid fa-circle-check" />Impresora local lista · plantilla incluida</div> : <><label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-content-3" htmlFor="brother-template-path">Plantilla .lbx</label><input id="brother-template-path" type="text" value={templatePath} onChange={event => setTemplatePath(event.target.value)} placeholder="C:\\ruta\\plantilla.lbx" spellCheck={false} className="mb-3 w-full rounded-xl border border-line bg-surface-1 px-3 py-2.5 text-xs text-content-1 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" /></>}
+                  <div className="flex items-end gap-2"><label className="text-[11px] font-bold uppercase tracking-wide text-content-3">Copias<input id="brother-copies" type="number" min="1" max="20" value={copies} onChange={event => setCopies(event.target.value)} className="mt-1 block h-11 w-20 rounded-xl border border-line bg-surface-1 px-3 text-sm font-bold text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label><button type="button" onClick={printBrother} disabled={isPrinting || (!agentAvailable && !templatePath.trim())} className={`${buttonClass} flex-1 bg-content-1 text-surface-1 hover:opacity-90`}>{isPrinting ? <><i className="fa-solid fa-circle-notch fa-spin" />Enviando…</> : <><i className="fa-solid fa-print" />Imprimir etiqueta</>}</button></div>
                   <a href="/templates/ql800-dk1201.lbx" download="SIGEP_QL800_DK1201.lbx" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand-text underline underline-offset-2"><i className="fa-solid fa-download" />Descargar plantilla</a>
                   {sentToPrinter && <button type="button" onClick={async () => { if (await onConfirmPrinted?.(bien.id)) setSentToPrinter(false); }} className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-success/30 bg-success-soft px-3 text-xs font-black text-success"><i className="fa-solid fa-check" />Confirmar etiqueta impresa</button>}
                 </section>

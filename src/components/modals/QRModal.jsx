@@ -2,9 +2,8 @@ import Dialogo from '../ui/Dialogo';
 import React, { useState, useEffect } from 'react';
 import { BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
 
-export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother, onConfirmPrinted, onDownloadLabel, onDownloadSimpleQR, onBulkLabelZip, onBulkSimpleZip, STYLES }) {
+export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother, onConfirmPrinted, onDownloadLabel, onBulkLabelZip, onBulkSimpleZip, STYLES }) {
   const [previewUrl, setPreviewUrl] = useState(null);
-  const [previewType, setPreviewType] = useState('label');
   const [isGenerating, setIsGenerating] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
   const [sentToPrinter, setSentToPrinter] = useState(false);
@@ -18,14 +17,14 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
     setIsGenerating(true);
     const load = async () => {
       try {
-        const url = previewType === 'label' ? await onDownloadLabel?.(bien, true) : await onDownloadSimpleQR?.(bien, true);
+        const url = await onDownloadLabel?.(bien, true);
         if (mounted) setPreviewUrl(url || null);
       } catch (error) { console.error('Error al generar previsualización:', error); }
       finally { if (mounted) setIsGenerating(false); }
     };
     load();
     return () => { mounted = false; };
-  }, [isOpen, bien, isBulk, previewType, onDownloadSimpleQR, onDownloadLabel]);
+  }, [isOpen, bien, isBulk, onDownloadLabel]);
 
   const printBrother = async () => {
     if (isPrinting || !bien) return;
@@ -58,9 +57,9 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
           {!isBulk ? (
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)]">
               <section className="flex min-h-[390px] flex-col overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-card" aria-label="Vista previa">
-                <div className="flex items-center justify-between border-b border-line px-4 py-3"><div><h4 className="text-sm font-black text-content-1">Vista previa</h4><p className="text-xs text-content-3">Elegí el formato que querés revisar</p></div><span className="rounded-full bg-surface-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-content-3">{previewType === 'label' ? 'Etiqueta' : 'QR simple'}</span></div>
+                <div className="flex items-center justify-between border-b border-line px-4 py-3"><div><h4 className="text-sm font-black text-content-1">Vista previa</h4><p className="text-xs text-content-3">Así se verá la etiqueta antes de imprimir</p></div><span className="rounded-full bg-brand-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-text">Etiqueta</span></div>
                 <div className="flex flex-1 items-center justify-center bg-[radial-gradient(circle_at_center,var(--surface-2),transparent_68%)] p-5 sm:p-8">{isGenerating ? <div className="flex flex-col items-center gap-3 text-content-3"><i className="fa-solid fa-circle-notch fa-spin text-2xl text-brand-text" /><span className="text-xs font-semibold">Generando vista previa…</span></div> : previewUrl ? <div className="rounded-xl border border-line bg-white p-3 shadow-lg"><img src={previewUrl} alt="Vista previa del código QR" className="max-h-[290px] max-w-full object-contain" /></div> : <div className="text-center text-xs text-content-3"><i className="fa-regular fa-image mb-2 block text-2xl" />No hay vista previa disponible</div>}</div>
-                <div className="grid grid-cols-2 gap-2 border-t border-line p-3"><button type="button" onClick={() => setPreviewType('label')} className={`${buttonClass} min-h-10 text-xs ${previewType === 'label' ? 'bg-brand text-brand-ink shadow-sm' : 'border border-line bg-surface-1 text-content-2 hover:bg-surface-3'}`}><i className="fa-solid fa-tag" />Etiqueta completa</button><button type="button" onClick={() => setPreviewType('simple')} className={`${buttonClass} min-h-10 text-xs ${previewType === 'simple' ? 'bg-brand text-brand-ink shadow-sm' : 'border border-line bg-surface-1 text-content-2 hover:bg-surface-3'}`}><i className="fa-solid fa-qrcode" />QR simple</button></div>
+                <div className="border-t border-line px-4 py-3 text-center text-[11px] text-content-3"><i className="fa-solid fa-circle-info mr-1.5 text-brand-text" />La impresión usa tu plantilla P-touch configurada.</div>
               </section>
               <div className="space-y-4">
                 <section className="rounded-2xl border border-brand/25 bg-gradient-to-br from-brand-soft/70 to-surface-1 p-4 shadow-card sm:p-5" aria-label="Impresión Brother">
@@ -70,7 +69,7 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
                   <a href="/templates/ql800-dk1201.lbx" download="SIGEP_QL800_DK1201.lbx" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand-text underline underline-offset-2"><i className="fa-solid fa-download" />Descargar plantilla</a>
                   {sentToPrinter && <button type="button" onClick={async () => { if (await onConfirmPrinted?.(bien.id)) setSentToPrinter(false); }} className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-success/30 bg-success-soft px-3 text-xs font-black text-success"><i className="fa-solid fa-check" />Confirmar etiqueta impresa</button>}
                 </section>
-                <section className="rounded-2xl border border-line bg-surface-1 p-4 shadow-card" aria-label="Descargas"><h4 className="mb-3 text-sm font-black text-content-1">Descargar archivo</h4><div className="grid gap-2"><button type="button" onClick={() => onDownloadLabel(bien, false)} className={primary}><i className="fa-solid fa-file-image" />Etiqueta completa PNG</button><button type="button" onClick={() => onDownloadSimpleQR(bien, false)} className={secondary}><i className="fa-solid fa-qrcode" />Solo QR PNG</button></div></section>
+                <section className="rounded-2xl border border-line bg-surface-1 p-4 shadow-card" aria-label="Descargas"><h4 className="mb-3 text-sm font-black text-content-1">Otras opciones</h4><button type="button" onClick={() => onDownloadLabel(bien, false)} className={`${secondary} w-full`}><i className="fa-solid fa-file-image" />Descargar etiqueta PNG</button></section>
               </div>
             </div>
           ) : (

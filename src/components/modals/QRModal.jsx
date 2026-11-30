@@ -2,232 +2,82 @@ import Dialogo from '../ui/Dialogo';
 import React, { useState, useEffect } from 'react';
 import { BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
 
-export default function QRModal({
-  isOpen,
-  onClose,
-  isBulk,
-  bien,
-  onPrintBrother,
-  onConfirmPrinted,
-  onDownloadLabel,
-  onDownloadSimpleQR,
-  onBulkLabelZip,
-  onBulkSimpleZip,
-  STYLES
-}) {
+export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother, onConfirmPrinted, onDownloadLabel, onDownloadSimpleQR, onBulkLabelZip, onBulkSimpleZip, STYLES }) {
   const [previewUrl, setPreviewUrl] = useState(null);
-  const [previewType, setPreviewType] = useState('label'); // 'label' o 'simple'
+  const [previewType, setPreviewType] = useState('label');
   const [isGenerating, setIsGenerating] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
   const [sentToPrinter, setSentToPrinter] = useState(false);
-  const [templatePath, setTemplatePath] = useState(() => {
-    try { return localStorage.getItem(BROTHER_TEMPLATE_KEY) || ''; }
-    catch { return ''; }
-  });
+  const [templatePath, setTemplatePath] = useState(() => { try { return localStorage.getItem(BROTHER_TEMPLATE_KEY) || ''; } catch { return ''; } });
   const [copies, setCopies] = useState(1);
 
   useEffect(() => { setSentToPrinter(false); }, [bien?.id, isOpen]);
+  useEffect(() => {
+    let mounted = true;
+    if (!isOpen || !bien || isBulk) { setPreviewUrl(null); return undefined; }
+    setIsGenerating(true);
+    const load = async () => {
+      try {
+        const url = previewType === 'label' ? await onDownloadLabel?.(bien, true) : await onDownloadSimpleQR?.(bien, true);
+        if (mounted) setPreviewUrl(url || null);
+      } catch (error) { console.error('Error al generar previsualización:', error); }
+      finally { if (mounted) setIsGenerating(false); }
+    };
+    load();
+    return () => { mounted = false; };
+  }, [isOpen, bien, isBulk, previewType, onDownloadSimpleQR, onDownloadLabel]);
 
   const printBrother = async () => {
     if (isPrinting || !bien) return;
-    setIsPrinting(true);
-    setSentToPrinter(false);
+    setIsPrinting(true); setSentToPrinter(false);
     try {
       localStorage.setItem(BROTHER_TEMPLATE_KEY, templatePath.trim());
       const result = await onPrintBrother?.(bien, templatePath, Number(copies));
       if (result) setSentToPrinter(true);
-    } finally {
-      setIsPrinting(false);
-    }
+    } finally { setIsPrinting(false); }
   };
-
-  useEffect(() => {
-    let isMounted = true;
-
-    if (isOpen && bien && !isBulk) {
-      const loadPreview = async () => {
-        setIsGenerating(true);
-        try {
-          let url = null;
-          if (previewType === 'label' && onDownloadLabel) {
-            url = await onDownloadLabel(bien, true);
-          } else if (previewType === 'simple' && onDownloadSimpleQR) {
-            url = await onDownloadSimpleQR(bien, true);
-          }
-          if (isMounted) setPreviewUrl(url);
-        } catch (e) {
-          console.error("Error al generar previsualización:", e);
-        } finally {
-          if (isMounted) setIsGenerating(false);
-        }
-      };
-
-      loadPreview();
-    } else {
-      setPreviewUrl(null);
-    }
-
-    return () => {
-      isMounted = false;
-    };
-  }, [isOpen, bien, isBulk, previewType, onDownloadSimpleQR, onDownloadLabel]);
-
   if (!isOpen) return null;
+
+  const title = isBulk ? 'Generar lote de QRs' : 'Código QR del bien';
+  const subtitle = isBulk ? 'Exportá las etiquetas de los bienes filtrados' : (bien?.rotulo || 'Bien patrimonial');
+  const buttonClass = 'flex min-h-11 items-center justify-center gap-2 rounded-control px-4 text-sm font-bold transition-all active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-50';
+  const primary = `${buttonClass} bg-content-1 text-surface-1 hover:opacity-90`;
+  const secondary = `${buttonClass} border border-line bg-surface-1 text-content-2 hover:bg-surface-3`;
 
   return (
     <Dialogo className={STYLES.modalOverlay}>
-      <div className={STYLES.modalContent + " max-w-md"}>
-
-        {/* Cabecera */}
-        <div className="px-7 py-5 border-b border-line dark:border-zinc-800/80 bg-surface-1 dark:bg-surface-2 flex justify-between items-center gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-card bg-surface-3 dark:bg-surface-1/10 text-content-1 dark:text-white shrink-0">
-              <i className="fa-solid fa-qrcode text-lg"></i>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold tracking-tight text-content-1 dark:text-white">
-                {isBulk ? "Generar Lote Masivo de QRs" : "Vista Previa de Código / Etiqueta"}
-              </h3>
-              <p className="text-xs text-content-3 dark:text-content-3 tabular-nums">
-                {isBulk ? "Exportación comprimida en ZIP" : `Rótulo: ${bien?.rotulo || 'S/R'}`}
-              </p>
-            </div>
+      <div className={`${STYLES.modalContent} w-full max-w-4xl overflow-hidden !rounded-[24px] border border-line shadow-pop`} role="dialog" aria-modal="true" aria-label={title}>
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-line bg-surface-1 px-5 py-4 sm:px-7">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand-text shadow-sm"><i className="fa-solid fa-qrcode text-xl" aria-hidden="true" /></div>
+            <div className="min-w-0"><p className="mb-0.5 text-[10px] font-black uppercase tracking-[.18em] text-brand-text">Gestión patrimonial</p><h3 className="truncate text-lg font-black tracking-tight text-content-1 sm:text-xl">{title}</h3><p className="truncate text-xs text-content-3">{subtitle}</p></div>
           </div>
-          <button
-            onClick={onClose}
-            title="Cerrar" aria-label="Cerrar"
-            className="flex h-9 w-9 items-center justify-center rounded-control text-content-3 hover:text-content-1 dark:hover:text-white hover:bg-surface-3 dark:hover:bg-surface-1/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand motion cursor-pointer shrink-0">
-
-            <i className="fa-solid fa-xmark text-base"></i>
-          </button>
-        </div>
-
-        {/* Cuerpo */}
-        <div className="p-7 space-y-5 bg-surface-1 dark:bg-surface-2">
-
+          <button type="button" onClick={onClose} aria-label="Cerrar" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-content-3 transition hover:bg-surface-3 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-xmark text-lg" aria-hidden="true" /></button>
+        </header>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-surface-2/30 p-4 custom-scrollbar sm:p-6">
           {!isBulk ? (
-            <>
-              {/* Selector de Pestañas: Etiqueta vs QR Simple */}
-              <div className="flex rounded-card bg-surface-3 dark:bg-surface-1/5 p-1 border border-line/60 dark:border-white/5">
-                <button
-                  onClick={() => setPreviewType('label')}
-                  className={`flex-1 py-2.5 rounded-control text-xs font-semibold motion cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${ previewType === 'label' ? 'bg-surface-1 dark:bg-surface-3 text-content-1 dark:text-white shadow-xs' : 'text-content-3 hover:text-content-1 dark:hover:text-zinc-200' }`}
-                >
-                  Etiqueta Completa
-                </button>
-                <button
-                  onClick={() => setPreviewType('simple')}
-                  className={`flex-1 py-2.5 rounded-control text-xs font-semibold motion cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${ previewType === 'simple' ? 'bg-surface-1 dark:bg-surface-3 text-content-1 dark:text-white shadow-xs' : 'text-content-3 hover:text-content-1 dark:hover:text-zinc-200' }`}
-                >
-                  Solo Código QR
-                </button>
-              </div>
-
-              {/* Visor de Previsualización */}
-              <div className="flex flex-col items-center justify-center p-6 bg-surface-3 dark:bg-surface-1 rounded-card border border-line/80 dark:border-zinc-800 min-h-[240px] relative">
-                {isGenerating ? (
-                  <div className="flex flex-col items-center justify-center gap-2.5">
-                    <i className="fa-solid fa-circle-notch fa-spin text-2xl text-content-3"></i>
-                    <span className="text-xs font-medium text-content-3">Generando código QR...</span>
-                  </div>
-                ) : previewUrl ? (
-                  <div className="p-3 bg-surface-1 rounded-card shadow-sm border border-line/80 flex items-center justify-center">
-                    <img
-                      src={previewUrl}
-                      alt="Vista previa del QR"
-                      className="max-h-[210px] max-w-full object-contain rounded-lg"
-                    />
-                  </div>
-                ) : (
-                  <span className="text-xs font-medium text-content-3">No hay vista previa disponible</span>
-                )}
-              </div>
-
-              <div className="space-y-3 rounded-card border border-line bg-surface-2 p-4">
-                <div>
-                  <h4 className="text-sm font-bold text-content-1">Brother QL-800 · DK-1201</h4>
-                  <p className="mt-1 text-xs text-content-3">Imprime el diseño de P-touch con el QR de este bien.</p>
-                </div>
-                <label className="block text-xs font-semibold text-content-2" htmlFor="brother-template-path">
-                  Plantilla .lbx en esta PC
-                </label>
-                <input
-                  id="brother-template-path"
-                  type="text"
-                  value={templatePath}
-                  onChange={(event) => setTemplatePath(event.target.value)}
-                  placeholder="C:\\ruta\\de\\la\\plantilla.lbx"
-                  spellCheck={false}
-                  className="w-full rounded-control border border-line bg-surface-1 px-3 py-2 text-xs text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                />
-                <div className="flex items-end gap-2">
-                  <label className="text-xs font-semibold text-content-2" htmlFor="brother-copies">
-                    Copias
-                    <input id="brother-copies" type="number" min="1" max="20" value={copies}
-                      onChange={(event) => setCopies(event.target.value)}
-                      className="mt-1 block w-20 rounded-control border border-line bg-surface-1 px-2 py-2 text-sm text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" />
-                  </label>
-                  <button type="button" onClick={printBrother} disabled={isPrinting || !templatePath.trim()}
-                    className="flex min-h-10 flex-1 items-center justify-center gap-2 rounded-control bg-zinc-900 px-4 text-sm font-bold text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-surface-1 dark:text-content-1">
-                    <i className={`fa-solid ${isPrinting ? 'fa-circle-notch fa-spin' : 'fa-print'}`} aria-hidden="true" />
-                    {isPrinting ? 'Enviando...' : 'Imprimir etiqueta'}
-                  </button>
-                </div>
-                <a href="/templates/ql800-dk1201.lbx" download="SIGEP_QL800_DK1201.lbx" className="inline-block text-xs font-semibold text-brand-text underline underline-offset-2">
-                  Descargar copia de la plantilla
-                </a>
-                {sentToPrinter && (
-                  <button type="button" onClick={async () => { if (await onConfirmPrinted?.(bien.id)) setSentToPrinter(false); }}
-                    className="w-full min-h-10 rounded-control border border-brand/40 bg-brand-soft px-3 text-sm font-bold text-brand-text">
-                    Confirmar que la etiqueta salió correctamente
-                  </button>
-                )}
-              </div>
-
-              {/* Botones de Descarga */}
-              <div className="pt-2 grid grid-cols-1 gap-2.5">
-                <button
-                  onClick={() => onDownloadLabel(bien, false)}
-                  className="w-full h-10 px-5 rounded-control bg-zinc-900 hover:bg-zinc-800 dark:bg-surface-1 dark:hover:bg-surface-3 text-white dark:text-content-1 text-[13px] font-bold motion flex items-center justify-center gap-2 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                >
-                  <i className="fa-solid fa-download"></i> Descargar Etiqueta Completa (PNG)
-                </button>
-
-                <button
-                  onClick={() => onDownloadSimpleQR(bien, false)}
-                  className="w-full h-10 px-4 rounded-control text-[13px] font-semibold text-content-2 dark:text-content-3 hover:bg-surface-3 dark:hover:bg-surface-1/10 motion border border-line dark:border-zinc-800 flex items-center justify-center gap-2 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                >
-                  <i className="fa-solid fa-qrcode"></i> Descargar Solo Código QR (PNG)
-                </button>
-              </div>
-            </>
-          ) : (
-            /* Lote Masivo (ZIP) */
-            <div className="space-y-4">
-              <div className="p-4 rounded-card bg-surface-3 dark:bg-surface-1/5 border border-line/80 dark:border-white/5">
-                <p className="text-xs font-medium text-content-1 dark:text-content-3 leading-relaxed">
-                  Se generará un paquete comprimido <strong>.ZIP</strong> con todos los bienes actualmente filtrados.
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <button
-                  onClick={onBulkLabelZip}
-                  className="py-3 px-4 h-10 rounded-control bg-zinc-900 hover:bg-zinc-800 dark:bg-surface-1 dark:hover:bg-surface-3 text-white dark:text-content-1 text-[13px] font-bold motion flex items-center justify-center gap-2 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                >
-                  <i className="fa-solid fa-file-zipper"></i> Descargar Etiquetas ZIP
-                </button>
-                <button
-                  onClick={onBulkSimpleZip}
-                  className="py-3 px-4 h-10 rounded-control text-[13px] font-semibold text-content-2 dark:text-content-3 hover:bg-surface-3 dark:hover:bg-surface-1/10 motion border border-line dark:border-zinc-800 flex items-center justify-center gap-2 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                >
-                  <i className="fa-solid fa-qrcode"></i> Descargar QRs Simples ZIP
-                </button>
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)]">
+              <section className="flex min-h-[390px] flex-col overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-card" aria-label="Vista previa">
+                <div className="flex items-center justify-between border-b border-line px-4 py-3"><div><h4 className="text-sm font-black text-content-1">Vista previa</h4><p className="text-xs text-content-3">Elegí el formato que querés revisar</p></div><span className="rounded-full bg-surface-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-content-3">{previewType === 'label' ? 'Etiqueta' : 'QR simple'}</span></div>
+                <div className="flex flex-1 items-center justify-center bg-[radial-gradient(circle_at_center,var(--surface-2),transparent_68%)] p-5 sm:p-8">{isGenerating ? <div className="flex flex-col items-center gap-3 text-content-3"><i className="fa-solid fa-circle-notch fa-spin text-2xl text-brand-text" /><span className="text-xs font-semibold">Generando vista previa…</span></div> : previewUrl ? <div className="rounded-xl border border-line bg-white p-3 shadow-lg"><img src={previewUrl} alt="Vista previa del código QR" className="max-h-[290px] max-w-full object-contain" /></div> : <div className="text-center text-xs text-content-3"><i className="fa-regular fa-image mb-2 block text-2xl" />No hay vista previa disponible</div>}</div>
+                <div className="grid grid-cols-2 gap-2 border-t border-line p-3"><button type="button" onClick={() => setPreviewType('label')} className={`${buttonClass} min-h-10 text-xs ${previewType === 'label' ? 'bg-brand text-brand-ink shadow-sm' : 'border border-line bg-surface-1 text-content-2 hover:bg-surface-3'}`}><i className="fa-solid fa-tag" />Etiqueta completa</button><button type="button" onClick={() => setPreviewType('simple')} className={`${buttonClass} min-h-10 text-xs ${previewType === 'simple' ? 'bg-brand text-brand-ink shadow-sm' : 'border border-line bg-surface-1 text-content-2 hover:bg-surface-3'}`}><i className="fa-solid fa-qrcode" />QR simple</button></div>
+              </section>
+              <div className="space-y-4">
+                <section className="rounded-2xl border border-brand/25 bg-gradient-to-br from-brand-soft/70 to-surface-1 p-4 shadow-card sm:p-5" aria-label="Impresión Brother">
+                  <div className="mb-4 flex items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-ink"><i className="fa-solid fa-print" /></div><div><h4 className="text-sm font-black text-content-1">Imprimir en Brother QL-800</h4><p className="mt-0.5 text-xs leading-relaxed text-content-3">Envío directo al diseño DK‑1201 conectado por USB.</p></div></div>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-content-3" htmlFor="brother-template-path">Plantilla .lbx</label><input id="brother-template-path" type="text" value={templatePath} onChange={event => setTemplatePath(event.target.value)} placeholder="C:\\ruta\\plantilla.lbx" spellCheck={false} className="mb-3 w-full rounded-xl border border-line bg-surface-1 px-3 py-2.5 text-xs text-content-1 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
+                  <div className="flex items-end gap-2"><label className="text-[11px] font-bold uppercase tracking-wide text-content-3">Copias<input id="brother-copies" type="number" min="1" max="20" value={copies} onChange={event => setCopies(event.target.value)} className="mt-1 block h-11 w-20 rounded-xl border border-line bg-surface-1 px-3 text-sm font-bold text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label><button type="button" onClick={printBrother} disabled={isPrinting || !templatePath.trim()} className={`${buttonClass} flex-1 bg-content-1 text-surface-1 hover:opacity-90`}>{isPrinting ? <><i className="fa-solid fa-circle-notch fa-spin" />Enviando…</> : <><i className="fa-solid fa-print" />Imprimir etiqueta</>}</button></div>
+                  <a href="/templates/ql800-dk1201.lbx" download="SIGEP_QL800_DK1201.lbx" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand-text underline underline-offset-2"><i className="fa-solid fa-download" />Descargar plantilla</a>
+                  {sentToPrinter && <button type="button" onClick={async () => { if (await onConfirmPrinted?.(bien.id)) setSentToPrinter(false); }} className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-success/30 bg-success-soft px-3 text-xs font-black text-success"><i className="fa-solid fa-check" />Confirmar etiqueta impresa</button>}
+                </section>
+                <section className="rounded-2xl border border-line bg-surface-1 p-4 shadow-card" aria-label="Descargas"><h4 className="mb-3 text-sm font-black text-content-1">Descargar archivo</h4><div className="grid gap-2"><button type="button" onClick={() => onDownloadLabel(bien, false)} className={primary}><i className="fa-solid fa-file-image" />Etiqueta completa PNG</button><button type="button" onClick={() => onDownloadSimpleQR(bien, false)} className={secondary}><i className="fa-solid fa-qrcode" />Solo QR PNG</button></div></section>
               </div>
             </div>
+          ) : (
+            <section className="mx-auto max-w-2xl rounded-2xl border border-line bg-surface-1 p-5 shadow-card sm:p-7"><div className="mb-6 flex items-start gap-4"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand-text"><i className="fa-solid fa-layer-group text-lg" /></div><div><h4 className="text-lg font-black text-content-1">Lote masivo de códigos QR</h4><p className="mt-1 text-sm leading-relaxed text-content-3">Se generará un archivo ZIP con los bienes actualmente filtrados.</p></div></div><div className="grid gap-3 sm:grid-cols-2"><button type="button" onClick={onBulkLabelZip} className={primary}><i className="fa-solid fa-file-zipper" />Etiquetas completas ZIP</button><button type="button" onClick={onBulkSimpleZip} className={secondary}><i className="fa-solid fa-qrcode" />QR simples ZIP</button></div></section>
           )}
-
         </div>
-
+        <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-line bg-surface-1 px-5 py-3 sm:px-7"><span className="text-[11px] text-content-3"><i className="fa-solid fa-shield-halved mr-1.5 text-brand-text" />QR vinculado al identificador del bien</span><button type="button" onClick={onClose} className="rounded-xl px-4 py-2 text-xs font-bold text-content-2 transition hover:bg-surface-3">Cerrar</button></footer>
       </div>
     </Dialogo>
   );

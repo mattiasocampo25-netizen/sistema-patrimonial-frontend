@@ -471,7 +471,8 @@ export default function AuditoriaView({
           <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
             <label className="relative sm:col-span-2 xl:col-span-2">
               <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-content-3" aria-hidden="true" />
-              <input type="search" value={searchAud} onChange={event => setSearchAud(event.target.value)} placeholder="Busca quién hizo qué o un dato modificado" aria-label="Buscar en auditoría por usuario, bien o valor anterior y nuevo" className="h-11 w-full rounded-xl border border-line bg-surface-1 pl-10 pr-3 text-sm text-content-1 placeholder:text-content-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15" />
+              <input type="search" value={searchAud} onChange={event => setSearchAud(event.target.value)} placeholder="Busca quién hizo qué o un dato modificado" aria-label="Buscar en auditoría por usuario, bien o valor anterior y nuevo" className="h-11 w-full rounded-xl border border-line bg-surface-1 pl-10 pr-11 text-sm text-content-1 placeholder:text-content-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15" />
+              {searchAud && <button type="button" onClick={() => setSearchAud('')} aria-label="Limpiar búsqueda de auditoría" className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-content-3 transition hover:bg-surface-2 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-xmark text-xs" aria-hidden="true" /></button>}
             </label>
             {filtrosAvanzadosAbiertos && <>
             <FiltroCombo valor={filtroAccionAud} opciones={accionesUnicasAud} onElegir={setFiltroAccionAud} etiquetaTodos="Todas las acciones" titulo="Filtrar por acción" ancho="w-full" />
@@ -493,7 +494,7 @@ export default function AuditoriaView({
             <div className="inline-flex overflow-hidden rounded-control border border-line bg-surface-1 p-0.5" role="group" aria-label="Período rápido">
               {[7, 30, 90].map(dias => <button key={dias} type="button" aria-pressed={Boolean(desdeAud && hastaAud && Math.round((new Date(hastaAud + 'T12:00:00') - new Date(desdeAud + 'T12:00:00')) / 86400000) + 1 === dias)} onClick={() => aplicarRangoRapido(dias)} className="min-h-8 rounded-lg px-3 text-[11px] font-bold text-content-2 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand aria-pressed:bg-surface-3 aria-pressed:text-content-1">{dias} días</button>)}
             </div>
-            <div className="ml-auto flex flex-wrap gap-2">
+            <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
               <button type="button" onClick={guardarFiltrosAuditoria} className="min-h-8 rounded-lg px-3 text-[11px] font-bold text-brand-text hover:bg-brand-soft">Guardar búsqueda</button>
               {filtrosGuardados && <button type="button" onClick={aplicarFiltrosAuditoria} className="min-h-8 rounded-lg px-3 text-[11px] font-bold text-brand-text hover:bg-brand-soft">Aplicar guardada</button>}
               <button type="button" onClick={exportarEventosCSV} disabled={!auditoriaList.length} className="min-h-8 rounded-lg border border-line px-3 text-[11px] font-bold text-content-2 hover:bg-surface-2 disabled:opacity-40" title="Descarga los eventos de la página visible">CSV de esta página</button>

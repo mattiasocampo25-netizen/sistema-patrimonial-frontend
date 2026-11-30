@@ -51,7 +51,7 @@ export default function UsuariosView({
             <label className="sr-only" htmlFor="usuarios-search">Buscar usuarios</label>
             <input id="usuarios-search" value={busqueda} onChange={e => { setBusqueda(e.target.value); setPagina(1); }} placeholder="Buscar por nombre, usuario o dependencia…" className="h-10 w-full rounded-control border border-line bg-surface-2 px-3 text-sm text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />
             <div className="flex flex-wrap gap-1 rounded-control border border-line bg-surface-2 p-1" role="group" aria-label="Filtrar usuarios por rol">
-              {[['todos', 'Todos'], ['admin', 'Administración'], ['funcionario', 'Funcionarios'], ['consulta', 'Consulta']].map(([id, label]) => <button key={id} type="button" aria-pressed={filtroRol === id} onClick={() => { setFiltroRol(id); setPagina(1); }} className={`rounded px-3 text-xs font-semibold ${filtroRol === id ? 'bg-surface-1 text-brand-text shadow-sm' : 'text-content-3 hover:text-content-1'}`}>{label}</button>)}
+              {[['todos', 'Todos'], ['admin', 'Administración'], ['funcionario', 'Funcionarios'], ['consulta', 'Consulta']].map(([id, label]) => <button key={id} type="button" aria-pressed={filtroRol === id} onClick={() => { setFiltroRol(id); setPagina(1); }} className={`min-h-8 rounded px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${filtroRol === id ? 'bg-surface-1 text-brand-text shadow-sm' : 'text-content-3 hover:bg-surface-1/60 hover:text-content-1'}`}>{label}</button>)}
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function UsuariosView({
             </Table>
           </div>
           {usuariosVisibles.length > porPagina && (
-            <nav aria-label="Paginación de usuarios" className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm text-content-2">
+            <nav aria-label="Paginación de usuarios" className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm text-content-2">
               <span>Mostrando {(paginaActual - 1) * porPagina + 1}–{Math.min(paginaActual * porPagina, usuariosVisibles.length)} de {usuariosVisibles.length}</span>
               <div className="flex items-center gap-2">
                 <Button variante="secondary" tamano="sm" disabled={paginaActual <= 1} onClick={() => setPagina(p => Math.max(1, p - 1))}>Anterior</Button>

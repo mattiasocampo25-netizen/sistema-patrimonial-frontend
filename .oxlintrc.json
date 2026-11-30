@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": ["public/vendor/bpac.js"],
   "plugins": [
     "react",
     "oxc"

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 
 const METODOS_PDF = [
   'marcarBienConQR',
+  'handlePrintBrotherLabel',
   'handleDownloadLabelPNG',
   'handleDownloadSimpleQR',
   'handleBulkLabelPNGZip',

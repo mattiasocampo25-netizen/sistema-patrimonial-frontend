@@ -49,6 +49,8 @@ export default function AppModals({
   setIsQRModalOpen,
   isBulkQR,
   qrTargetBien,
+  handlePrintBrotherLabel,
+  marcarBienConQR,
   handleDownloadLabelPNG,
   handleDownloadSimpleQR,
   handleBulkLabelPNGZip,
@@ -249,6 +251,8 @@ export default function AppModals({
         onClose={() => setIsQRModalOpen(false)}
         isBulk={isBulkQR}
         bien={qrTargetBien}
+        onPrintBrother={handlePrintBrotherLabel}
+        onConfirmPrinted={(id) => marcarBienConQR(id)}
         onDownloadLabel={handleDownloadLabelPNG}
         onDownloadSimpleQR={handleDownloadSimpleQR}
         onBulkLabelZip={handleBulkLabelPNGZip}

@@ -13,6 +13,7 @@ import { aplanarImagen, guardarPDF } from '../utils/pdfSanear';
 import { fechaParaArchivo, nombreDescargaFC10, nombreFC10Archivo, normalizarSegmentoArchivo, solicitarNombreArchivo } from '../utils/fileNames.js';
 import { etiquetaEstadoAsignacion } from '../utils/asignacionBien';
 import { csvCellSafe } from '../utils/csvSafe.js';
+import { printBrotherLabel } from '../services/brotherPrint.js';
 
 const resumenComponentes = (bien) => Array.isArray(bien?.componentes)
   ? bien.componentes.map(c => `${c.nombre || 'Componente'} x${Number.parseInt(c.cantidad, 10) || 1} | Ubicación: ${c.ubicacion || bien.ubicacion || 'la del bien'} | Encargado: ${c.funcionario || bien.funcionario || 'el del bien'}${c.observaciones ? ` | ${c.observaciones}` : ''}`).join(' ; ')
@@ -81,20 +82,29 @@ export function createPdfHandlers({
   };
 
   const marcarBienConQR = async (bienId) => {
-    if (!bienId) return;
+    if (!bienId) return false;
     const bienActual = bienes.find(b => b.id === bienId);
-    if (!bienActual || bienActual.hasQR) return;
+    if (!bienActual) return false;
+    if (bienActual.hasQR) return true;
 
     const updated = { ...bienActual, hasQR: true };
-    setBienes(prev => prev.map(b => b.id === bienId ? updated : b));
 
     try {
-      await supabase.from('bens').update(conSello({ data: updated })).eq('id', bienId);
-      const cacheKey = 'bienes_cache_' + (dependenciaActual || 'general');
-      const cache = (await localforage.getItem(cacheKey)) || [];
-      await localforage.setItem(cacheKey, cache.map(b => b.id === bienId ? updated : b));
+      const { error } = await supabase.from('bens').update(conSello({ data: updated })).eq('id', bienId);
+      if (error) throw error;
+      setBienes(prev => prev.map(b => b.id === bienId ? updated : b));
+      try {
+        const cacheKey = 'bienes_cache_' + (dependenciaActual || 'general');
+        const cache = (await localforage.getItem(cacheKey)) || [];
+        await localforage.setItem(cacheKey, cache.map(b => b.id === bienId ? updated : b));
+      } catch (cacheError) {
+        console.warn('No se pudo actualizar la caché local del QR:', cacheError);
+      }
+      return true;
     } catch (err) {
       console.error('Error al actualizar hasQR en base de datos:', err);
+      notify('La etiqueta salió, pero no se pudo guardar el estado QR.', 'error');
+      return false;
     }
   };
 
@@ -105,8 +115,7 @@ const handleDownloadLabelPNG = async (bien, returnOnly = false) => {
   try {
     const dataUrl = await generateProfessionalLabelPNG(bien, appLogo, returnOnly);
     if (!returnOnly) {
-      await marcarBienConQR(bien.id);
-      notify("Etiqueta descargada con éxito", "success");
+      notify("Etiqueta descargada. El estado QR se confirma después de imprimir.", "success");
       setIsQRModalOpen(false);
     }
     return dataUrl;
@@ -117,14 +126,27 @@ const handleDownloadLabelPNG = async (bien, returnOnly = false) => {
   }
 };
 
+const handlePrintBrotherLabel = async (bien, templatePath, copies = 1) => {
+  setIsProcessing({ active: true, text: 'Enviando etiqueta a Brother QL-800...' });
+  try {
+    const result = await printBrotherLabel({ bien, templatePath, copies });
+    notify(`${copies} etiqueta${copies === 1 ? '' : 's'} enviada${copies === 1 ? '' : 's'} a la QL-800. Confirmá que salió correctamente.`, 'success');
+    return result;
+  } catch (error) {
+    notify(error?.message || 'No se pudo imprimir en la QL-800.', 'error');
+    return null;
+  } finally {
+    setIsProcessing({ active: false, text: '' });
+  }
+};
+
 const handleDownloadSimpleQR = async (bien, returnOnly = false) => {
   if (!returnOnly) setIsProcessing({ active: true, text: 'Procesando imagen QR...' });
 
   try {
     const dataUrl = await generateSimpleQR(bien, returnOnly);
     if (!returnOnly) {
-      await marcarBienConQR(bien.id);
-      notify("Código QR simple descargado", "success");
+      notify("Código QR descargado. El estado QR se confirma después de imprimir.", "success");
       setIsQRModalOpen(false);
     }
     return dataUrl;
@@ -189,15 +211,6 @@ const handleDownloadSimpleQR = async (bien, returnOnly = false) => {
           window.saveAs(content, await solicitarNombreArchivo(`Etiquetas_Patrimoniales_${cleanDepName}_${fechaParaArchivo()}.zip`));
         }
         
-        try {
-          const idsToUpdate = objetivos.map(b => b.id);
-          setBienes(prev => prev.map(b => idsToUpdate.includes(b.id) ? { ...b, hasQR: true } : b));
-          for (const bien of objetivos) {
-            if (!bien.hasQR) {
-              await supabase.from("bens").update(conSello({ data: { ...bien, hasQR: true } })).eq("id", bien.id);
-            }
-          }
-        } catch (e) { console.error("Error bulk hasQR:", e); }
         notify("Archivo ZIP de etiquetas generado con éxito", "success");
       } catch (error) {
         console.error("Error en ZIP:", error);
@@ -264,29 +277,7 @@ const handleDownloadSimpleQR = async (bien, returnOnly = false) => {
           window.saveAs(content, await solicitarNombreArchivo(`QRs_Simples_${cleanDepName}_${fechaParaArchivo()}.zip`));
         }
         
-        try {
-          const idsToUpdate = objetivos.map(b => b.id);
-          // Escrituras masivas: se cuentan los fallos en lugar de asumir que
-          // todas entraron. supabase-js resuelve con { error } y no lanza, así
-          // que sin esto el ZIP se descargaba "con éxito" aunque los QR no se
-          // hubieran guardado en la base.
-          let fallos = 0;
-          for (const bien of objetivos) {
-            if (!bien.hasQR) {
-              const r = await supabase.from("bens").update(conSello({ data: { ...bien, hasQR: true } })).eq("id", bien.id);
-              if (r.error) fallos++;
-            }
-          }
-          setBienes(prev => prev.map(b => idsToUpdate.includes(b.id) ? { ...b, hasQR: true } : b));
-          if (fallos > 0) {
-            notify(`ZIP generado, pero ${fallos} QR no se pudieron guardar en la base.`, "warning");
-          } else {
-            notify("Archivo ZIP de QRs generado con éxito", "success");
-          }
-        } catch (e) {
-          console.error("Error bulk simple QR:", e);
-          notify("Hubo un error al generar el ZIP de QRs.", "error");
-        }
+        notify("Archivo ZIP de QRs generado con éxito", "success");
       } catch (error) {
         console.error("Error en ZIP QR:", error);
         notify("Hubo un error al generar el archivo ZIP.", "error");
@@ -863,7 +854,7 @@ const handleDownloadSimpleQR = async (bien, returnOnly = false) => {
   };
 
   return {
-    marcarBienConQR, handleDownloadLabelPNG, handleDownloadSimpleQR,
+    marcarBienConQR, handlePrintBrotherLabel, handleDownloadLabelPNG, handleDownloadSimpleQR,
     handleBulkLabelPNGZip, handleBulkSimpleQRZip,
     handleGenerateFC04PDF, handleGenerateFC11PDF, handleGenerateFC10PDF, handleBulkFC10Zip,
     handleGenerateConsolidatedFC10PDF, handleExportFC10CSV, handleExportFC11CSV,

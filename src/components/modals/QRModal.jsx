@@ -1,11 +1,14 @@
 import Dialogo from '../ui/Dialogo';
 import React, { useState, useEffect } from 'react';
+import { BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
 
 export default function QRModal({
   isOpen,
   onClose,
   isBulk,
   bien,
+  onPrintBrother,
+  onConfirmPrinted,
   onDownloadLabel,
   onDownloadSimpleQR,
   onBulkLabelZip,
@@ -15,6 +18,28 @@ export default function QRModal({
   const [previewUrl, setPreviewUrl] = useState(null);
   const [previewType, setPreviewType] = useState('label'); // 'label' o 'simple'
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isPrinting, setIsPrinting] = useState(false);
+  const [sentToPrinter, setSentToPrinter] = useState(false);
+  const [templatePath, setTemplatePath] = useState(() => {
+    try { return localStorage.getItem(BROTHER_TEMPLATE_KEY) || ''; }
+    catch { return ''; }
+  });
+  const [copies, setCopies] = useState(1);
+
+  useEffect(() => { setSentToPrinter(false); }, [bien?.id, isOpen]);
+
+  const printBrother = async () => {
+    if (isPrinting || !bien) return;
+    setIsPrinting(true);
+    setSentToPrinter(false);
+    try {
+      localStorage.setItem(BROTHER_TEMPLATE_KEY, templatePath.trim());
+      const result = await onPrintBrother?.(bien, templatePath, Number(copies));
+      if (result) setSentToPrinter(true);
+    } finally {
+      setIsPrinting(false);
+    }
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -115,6 +140,47 @@ export default function QRModal({
                   </div>
                 ) : (
                   <span className="text-xs font-medium text-content-3">No hay vista previa disponible</span>
+                )}
+              </div>
+
+              <div className="space-y-3 rounded-card border border-line bg-surface-2 p-4">
+                <div>
+                  <h4 className="text-sm font-bold text-content-1">Brother QL-800 · DK-1201</h4>
+                  <p className="mt-1 text-xs text-content-3">Imprime el diseño de P-touch con el QR de este bien.</p>
+                </div>
+                <label className="block text-xs font-semibold text-content-2" htmlFor="brother-template-path">
+                  Plantilla .lbx en esta PC
+                </label>
+                <input
+                  id="brother-template-path"
+                  type="text"
+                  value={templatePath}
+                  onChange={(event) => setTemplatePath(event.target.value)}
+                  placeholder="C:\\ruta\\de\\la\\plantilla.lbx"
+                  spellCheck={false}
+                  className="w-full rounded-control border border-line bg-surface-1 px-3 py-2 text-xs text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                />
+                <div className="flex items-end gap-2">
+                  <label className="text-xs font-semibold text-content-2" htmlFor="brother-copies">
+                    Copias
+                    <input id="brother-copies" type="number" min="1" max="20" value={copies}
+                      onChange={(event) => setCopies(event.target.value)}
+                      className="mt-1 block w-20 rounded-control border border-line bg-surface-1 px-2 py-2 text-sm text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" />
+                  </label>
+                  <button type="button" onClick={printBrother} disabled={isPrinting || !templatePath.trim()}
+                    className="flex min-h-10 flex-1 items-center justify-center gap-2 rounded-control bg-zinc-900 px-4 text-sm font-bold text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-surface-1 dark:text-content-1">
+                    <i className={`fa-solid ${isPrinting ? 'fa-circle-notch fa-spin' : 'fa-print'}`} aria-hidden="true" />
+                    {isPrinting ? 'Enviando...' : 'Imprimir etiqueta'}
+                  </button>
+                </div>
+                <a href="/templates/ql800-dk1201.lbx" download="SIGEP_QL800_DK1201.lbx" className="inline-block text-xs font-semibold text-brand-text underline underline-offset-2">
+                  Descargar copia de la plantilla
+                </a>
+                {sentToPrinter && (
+                  <button type="button" onClick={async () => { if (await onConfirmPrinted?.(bien.id)) setSentToPrinter(false); }}
+                    className="w-full min-h-10 rounded-control border border-brand/40 bg-brand-soft px-3 text-sm font-bold text-brand-text">
+                    Confirmar que la etiqueta salió correctamente
+                  </button>
                 )}
               </div>
 

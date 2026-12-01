@@ -1,15 +1,19 @@
 import Dialogo from '../ui/Dialogo';
 import React, { useState, useEffect } from 'react';
-import { BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
+import { BROTHER_TEMPLATE_KEY, DEFAULT_BROTHER_TEMPLATE_PATH } from '../../services/brotherPrint';
 
 export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother, onConfirmPrinted, onDownloadLabel, onBulkLabelZip, onBulkSimpleZip, STYLES }) {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
   const [sentToPrinter, setSentToPrinter] = useState(false);
-  const [templatePath, setTemplatePath] = useState(() => { try { return localStorage.getItem(BROTHER_TEMPLATE_KEY) || ''; } catch { return ''; } });
+  const [templatePath, setTemplatePath] = useState(() => {
+    try {
+      const saved = localStorage.getItem(BROTHER_TEMPLATE_KEY) || '';
+      return !saved || /(?:^|[\\/])ql800-dk1201\.lbx$/i.test(saved) ? DEFAULT_BROTHER_TEMPLATE_PATH : saved;
+    } catch { return DEFAULT_BROTHER_TEMPLATE_PATH; }
+  });
   const [copies, setCopies] = useState(1);
-  const agentAvailable = false;
 
   useEffect(() => { setSentToPrinter(false); }, [bien?.id, isOpen]);
   useEffect(() => {
@@ -31,7 +35,7 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
     if (isPrinting || !bien) return;
     setIsPrinting(true); setSentToPrinter(false);
     try {
-      if (!agentAvailable) localStorage.setItem(BROTHER_TEMPLATE_KEY, templatePath.trim());
+      localStorage.setItem(BROTHER_TEMPLATE_KEY, templatePath.trim());
       const result = await onPrintBrother?.(bien, templatePath, Number(copies));
       if (result) setSentToPrinter(true);
     } finally { setIsPrinting(false); }
@@ -58,16 +62,16 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
           {!isBulk ? (
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)]">
               <section className="flex min-h-[390px] flex-col overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-card" aria-label="Vista previa">
-                <div className="flex items-center justify-between border-b border-line px-4 py-3"><div><h4 className="text-sm font-black text-content-1">Vista previa</h4><p className="text-xs text-content-3">Así se verá la etiqueta antes de imprimir</p></div><span className="rounded-full bg-brand-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-text">Etiqueta</span></div>
+                <div className="flex items-center justify-between border-b border-line px-4 py-3"><div><h4 className="text-sm font-black text-content-1">Vista previa del diseño actual</h4><p className="text-xs text-content-3">SIGEP_QL800_CORREGIDO · DK‑1201</p></div><span className="rounded-full bg-brand-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-text">CORREGIDO</span></div>
                 <div className="flex flex-1 items-center justify-center bg-[radial-gradient(circle_at_center,var(--surface-2),transparent_68%)] p-5 sm:p-8">{isGenerating ? <div className="flex flex-col items-center gap-3 text-content-3"><i className="fa-solid fa-circle-notch fa-spin text-2xl text-brand-text" /><span className="text-xs font-semibold">Generando vista previa…</span></div> : previewUrl ? <div className="rounded-xl border border-line bg-white p-3 shadow-lg"><img src={previewUrl} alt="Vista previa del código QR" className="max-h-[290px] max-w-full object-contain" /></div> : <div className="text-center text-xs text-content-3"><i className="fa-regular fa-image mb-2 block text-2xl" />No hay vista previa disponible</div>}</div>
-                <div className="border-t border-line px-4 py-3 text-center text-[11px] text-content-3"><i className="fa-solid fa-circle-info mr-1.5 text-brand-text" />La impresión usa tu plantilla P-touch configurada.</div>
+                <div className="border-t border-line px-4 py-3 text-center text-[11px] text-content-3"><i className="fa-solid fa-circle-info mr-1.5 text-brand-text" />La vista usa el mismo formato visual: rótulo, datos patrimoniales y QR del diseño CORREGIDO.</div>
               </section>
               <div className="space-y-4">
                 <section className="rounded-2xl border border-brand/25 bg-gradient-to-br from-brand-soft/70 to-surface-1 p-4 shadow-card sm:p-5" aria-label="Impresión Brother">
-                  <div className="mb-4 flex items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-ink"><i className="fa-solid fa-print" /></div><div><h4 className="text-sm font-black text-content-1">Imprimir en Brother QL-800</h4><p className="mt-0.5 text-xs leading-relaxed text-content-3">Envío directo al diseño DK‑1201 conectado por USB.</p></div></div>
-                  {agentAvailable ? <div className="mb-3 flex items-center gap-2 rounded-xl border border-success/25 bg-success-soft px-3 py-2 text-xs font-semibold text-success"><i className="fa-solid fa-circle-check" />Impresora local lista · plantilla incluida</div> : <><label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-content-3" htmlFor="brother-template-path">Plantilla .lbx</label><input id="brother-template-path" type="text" value={templatePath} onChange={event => setTemplatePath(event.target.value)} placeholder="C:\\ruta\\plantilla.lbx" spellCheck={false} className="mb-3 w-full rounded-xl border border-line bg-surface-1 px-3 py-2.5 text-xs text-content-1 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" /></>}
-                  <div className="flex items-end gap-2"><label className="text-[11px] font-bold uppercase tracking-wide text-content-3">Copias<input id="brother-copies" type="number" min="1" max="20" value={copies} onChange={event => setCopies(event.target.value)} className="mt-1 block h-11 w-20 rounded-xl border border-line bg-surface-1 px-3 text-sm font-bold text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label><button type="button" onClick={printBrother} disabled={isPrinting || (!agentAvailable && !templatePath.trim())} className={`${buttonClass} flex-1 bg-content-1 text-surface-1 hover:opacity-90`}>{isPrinting ? <><i className="fa-solid fa-circle-notch fa-spin" />Enviando…</> : <><i className="fa-solid fa-print" />Imprimir etiqueta</>}</button></div>
-                  <a href="/templates/ql800-dk1201.lbx" download="SIGEP_QL800_DK1201.lbx" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand-text underline underline-offset-2"><i className="fa-solid fa-download" />Descargar plantilla</a>
+                  <div className="mb-4 flex items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-ink"><i className="fa-solid fa-print" /></div><div><h4 className="text-sm font-black text-content-1">Imprimir en Brother QL-800</h4><p className="mt-0.5 text-xs leading-relaxed text-content-3">Envío directo al diseño CORREGIDO conectado por USB.</p></div></div>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-content-3" htmlFor="brother-template-path">Ruta local del diseño CORREGIDO (.lbx)</label><input id="brother-template-path" type="text" value={templatePath} onChange={event => setTemplatePath(event.target.value)} placeholder="C:\\Etiquetas\\SIGEP_QL800_CORREGIDO.lbx" spellCheck={false} className="mb-1 w-full rounded-xl border border-line bg-surface-1 px-3 py-2.5 text-xs text-content-1 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" /><p className="mb-3 text-xs text-content-3">Si la plantilla está en otra carpeta, ingresá su ruta completa. Requiere b-PAC instalado y activo en el navegador.</p>
+                  <div className="flex items-end gap-2"><label className="text-[11px] font-bold uppercase tracking-wide text-content-3">Copias<input id="brother-copies" type="number" min="1" max="20" value={copies} onChange={event => setCopies(event.target.value)} className="mt-1 block h-11 w-20 rounded-xl border border-line bg-surface-1 px-3 text-sm font-bold text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label><button type="button" onClick={printBrother} disabled={isPrinting || !templatePath.trim() || !Number.isInteger(Number(copies)) || Number(copies) < 1 || Number(copies) > 20} className={`${buttonClass} flex-1 bg-content-1 text-surface-1 hover:opacity-90`}>{isPrinting ? <><i className="fa-solid fa-circle-notch fa-spin" />Enviando…</> : <><i className="fa-solid fa-print" />Imprimir etiqueta</>}</button></div>
+                  <a href="/templates/SIGEP_QL800_CORREGIDO.lbx" download="SIGEP_QL800_CORREGIDO.lbx" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand-text underline underline-offset-2"><i className="fa-solid fa-download" />Descargar diseño CORREGIDO</a>
                   {sentToPrinter && <button type="button" onClick={async () => { if (await onConfirmPrinted?.(bien.id)) setSentToPrinter(false); }} className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-success/30 bg-success-soft px-3 text-xs font-black text-success"><i className="fa-solid fa-check" />Confirmar etiqueta impresa</button>}
                 </section>
                 <section className="rounded-2xl border border-line bg-surface-1 p-4 shadow-card" aria-label="Descargas"><h4 className="mb-3 text-sm font-black text-content-1">Otras opciones</h4><button type="button" onClick={() => onDownloadLabel(bien, false)} className={`${secondary} w-full`}><i className="fa-solid fa-file-image" />Descargar etiqueta PNG</button></section>

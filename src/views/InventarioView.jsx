@@ -17,6 +17,7 @@ import InlineInventoryField from '../components/InlineInventoryField';
 import { Card, EmptyState, PageHeader, Toolbar, Table, THead, TBody, TRow, TH, TD, Button, IconButton } from '../components/ui';
 import useScopedPreference from '../hooks/useScopedPreference';
 import { ContextMenuTarget, ContextMenuButton } from '../components/ui/ContextualMenu';
+import { DEFAULT_BROTHER_TEMPLATE_PATH, printBrotherLabel } from '../services/brotherPrint';
 
 const COLUMNAS_INICIALES = { fecha: true, cuenta: true, qr: true };
 const VISTAS_RECIENTES_INICIALES = [];
@@ -158,6 +159,7 @@ export default function InventarioView({
   onExportarSeleccionPDF,
   onEditarCampoBien,
   onQRLoteSeleccion,
+  onPrintBrother,
   onMoverEstado,
   onCopiarLink,
   enlacesCompartidosSesion = [],
@@ -178,6 +180,13 @@ export default function InventarioView({
   const mostrarBuscadorFlotante = (buscadorRapidoVisible || buscadorRapidoFijado) && !buscadorRapidoOculto;
   const [rotuloCopiado, setRotuloCopiado] = useState('');
   const [observacionAbierta, setObservacionAbierta] = useState(null);
+  const imprimirQRDirecto = onPrintBrother || (async (item) => {
+    try {
+      await printBrotherLabel({ bien: item, templatePath: DEFAULT_BROTHER_TEMPLATE_PATH, copies: 1 });
+    } catch (error) {
+      window.alert(error?.message || 'No se pudo imprimir el QR.');
+    }
+  });
   const cambiarDensidad = () => {
     const v = compacto ? 'comoda' : 'compacta';
     setDensidad(v);
@@ -198,6 +207,7 @@ export default function InventarioView({
   const accionesContextualesBien = (item) => [
     { label: 'Ver ficha y trazabilidad', icon: 'fa-arrow-up-right-from-square', onSelect: () => openFichaBien(item) },
     { label: item.hasQR ? 'Ver o descargar QR' : 'Generar QR', icon: 'fa-qrcode', onSelect: () => { setQrTargetBien(item); setIsBulkQR(false); setIsQRModalOpen(true); } },
+    { label: 'Imprimir QR directamente', icon: 'fa-print', onSelect: () => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1) },
     { label: 'Exportar este bien a CSV', icon: 'fa-file-csv', onSelect: () => handleExportInventarioCSV?.([item]) },
     { label: 'Exportar este bien a Excel', icon: 'fa-file-excel', onSelect: () => handleExportInventarioExcel?.([item]) },
     ...(isAdmin && openFC10Modal ? [{ label: 'Crear o gestionar acta FC-10', icon: 'fa-file-signature', onSelect: () => openFC10Modal(item) }] : []),
@@ -772,6 +782,7 @@ export default function InventarioView({
                                     Ver ficha
                                   </Button>
                                   <IconButton titulo="Ver o generar QR" icono="fa-qrcode" variante="ghost" tamano="sm" onClick={() => { setQrTargetBien(item); setIsBulkQR(false); setIsQRModalOpen(true); }} />
+                                  <IconButton titulo="Imprimir QR directamente" icono="fa-print" variante="ghost" tamano="sm" onClick={() => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1)} />
                                   {isAdmin && <IconButton titulo="Crear o gestionar acta FC-10" icono="fa-file-signature" variante="ghost" tamano="sm" onClick={() => openFC10Modal(item)} />}
                               {isAdmin && <IconButton titulo="Registrar traslado FC-11" icono="fa-truck-fast" variante="ghost" tamano="sm" onClick={() => openFC11Modal(item)} />}
                               {!isInventoryViewer && <IconButton titulo="Editar bien" icono="fa-pen-to-square" variante="ghost" tamano="sm" onClick={() => { setBienEditing(item); setIsBienModalOpen(true); }} />}
@@ -805,6 +816,7 @@ export default function InventarioView({
                             <div className="flex items-center gap-1.5 mt-3 pt-3 border-t border-line dark:border-zinc-700/50">
                               <IconButton titulo="Ficha 360" icono="fa-timeline" variante="ghost" tamano="sm" onClick={() => openFichaBien(item)} />
                               <IconButton titulo="QR" icono="fa-qrcode" variante="ghost" tamano="sm" onClick={() => { setQrTargetBien(item); setIsBulkQR(false); setIsQRModalOpen(true); }} />
+                              <IconButton titulo="Imprimir QR directamente" icono="fa-print" variante="ghost" tamano="sm" onClick={() => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1)} />
                               {isAdmin && <IconButton titulo="Asignación FC-10" icono="fa-file-signature" variante="ghost" tamano="sm" onClick={() => openFC10Modal(item)} />}
                               {!isInventoryViewer && <IconButton titulo="Editar" icono="fa-pen-to-square" variante="ghost" tamano="sm" onClick={() => { setBienEditing(item); setIsBienModalOpen(true); }} />}
                               {isAdmin && <IconButton titulo="Descargar informe administrativo de baja (no modifica el inventario)" icono="fa-file-pdf" variante="ghost" tamano="sm" onClick={() => imprimirInformeBajaBien(item)} />}
@@ -978,6 +990,7 @@ export default function InventarioView({
                                       <i className="fa-solid fa-qrcode text-[10px]"></i>
                                       <span>{item.hasQR ? 'Con QR' : 'Sin QR'}</span>
                                     </button>)}
+                                    <button type="button" onClick={() => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1)} title="Imprimir QR directamente" className="inline-flex items-center justify-center gap-1.5 rounded-control border border-brand/30 bg-brand-soft px-2.5 py-1 text-[11px] font-semibold text-brand-text transition-all hover:border-brand hover:bg-brand-soft/80 active:scale-95"><i className="fa-solid fa-print text-[10px]"></i><span>Imprimir</span></button>
                                   </div>
                                 </TD>
 

@@ -9,7 +9,6 @@ export async function printBrotherLabel({ bien, templatePath, copies = 1 }) {
   const id = String(bien?.id || '').trim();
   if (!UUID_PATTERN.test(id)) throw new Error('El bien no tiene un identificador QR válido.');
   const path = String(templatePath || '').trim();
-  if (!path) throw new Error('Indicá la ruta local de la plantilla .lbx.');
   if (!Number.isInteger(copies) || copies < 1 || copies > 20) {
     throw new Error('La cantidad debe estar entre 1 y 20 etiquetas.');
   }
@@ -39,6 +38,8 @@ export async function printBrotherLabel({ bien, templatePath, copies = 1 }) {
   }
 
   // Archivo oficial de Brother copiado del SDK instalado, servido sin modificar.
+  if (!path) throw new Error('Indicá la ruta local de la plantilla .lbx.');
+
   const bpacUrl = '/vendor/bpac.js';
   const bpac = await import(/* @vite-ignore */ bpacUrl);
   if (!bpac.IsExtensionInstalled()) {

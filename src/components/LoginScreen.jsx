@@ -81,7 +81,7 @@ export default function LoginScreen({
                 <i className="fa-solid fa-shield-halved" aria-hidden="true" /> Plataforma institucional
               </span>
               <h1 className="max-w-md text-3xl font-bold leading-tight tracking-tight lg:text-4xl">Tu gestión patrimonial, en un solo lugar.</h1>
-              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">Inventario, asignaciones y trazabilidad con la información organizada para cada dependencia.</p>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">Inventario y trazabilidad por dependencia.</p>
             </div>
 
             <div className="relative z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm">
@@ -111,9 +111,7 @@ export default function LoginScreen({
               <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand-text md:hidden" aria-hidden="true"><i className="fa-solid fa-right-to-bracket" /></span>
               <p className="text-label font-bold uppercase tracking-[0.16em] text-brand-text">Acceso institucional</p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-content-1 sm:text-3xl">Iniciar sesión</h2>
-              <p className="mt-2 text-sm leading-relaxed text-content-3">
-                Ingresa con tu cuenta institucional para continuar.
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-content-3">Usa tu cuenta institucional.</p>
             </div>
 
             <form onSubmit={handleLogin} className="w-full space-y-4">
@@ -150,7 +148,7 @@ export default function LoginScreen({
 
               <label htmlFor="remember-username" className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs font-medium text-content-2">
                 <input id="remember-username" type="checkbox" checked={recordarUsuario} onChange={e => setRecordarUsuario(e.target.checked)} className="h-4 w-4 rounded border-line-strong text-brand-text focus:ring-brand" />
-                Recordar mi usuario en este dispositivo <span className="text-content-3">(no guarda la contraseña)</span>
+                Recordar usuario <span className="text-content-3">(no guarda la contraseña)</span>
               </label>
 
               <div className="login-rise login-rise-3 space-y-2 text-left">
@@ -210,7 +208,7 @@ export default function LoginScreen({
               >
                 {isProcessing ? 'Verificando…' : 'Acceder'}
               </Button>
-              <p className="-mt-2 text-center text-[11px] leading-relaxed text-content-3">El acceso está limitado a usuarios autorizados. La información del padrón se muestra según tus permisos.</p>
+              <p className="-mt-2 text-center text-[11px] leading-relaxed text-content-3">Acceso solo para usuarios autorizados.</p>
             </form>
           </div>
 

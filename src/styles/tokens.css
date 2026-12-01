@@ -111,10 +111,10 @@
   color-scheme: light;
 
   /* Fondo institucional neutro, superficies con separación clara */
-  --canvas: #f8fafc;
+  --canvas: #f4faf9;
   --surface-1: #ffffff;
-  --surface-2: #f8fafc;
-  --surface-3: #f1f5f9;
+  --surface-2: #f1f8f7;
+  --surface-3: #e5f1ef;
   --surface-glass: rgb(255 255 255 / 0.9);
 
   /* Texto con excelente contraste */
@@ -135,12 +135,12 @@
   --sidebar-line: #e2e8f0;
 
   /* Marca azul profesional */
-  --brand: #059669;
-  --brand-hover: #047857;
-  --brand-soft: #ecfdf5;
-  --brand-text: #047857;
-  --accent: #2563eb;
-  --accent-soft: #eff6ff;
+  --brand: #0f766e;
+  --brand-hover: #115e59;
+  --brand-soft: #e6f7f4;
+  --brand-text: #0f5f59;
+  --accent: #6366f1;
+  --accent-soft: #eef2ff;
 
   /* Estados */
   --danger: #dc2626;

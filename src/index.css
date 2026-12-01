@@ -2215,7 +2215,7 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 
 /* Crisp Emerald & Slate — final design-system precedence. */
 html, body, #root { background: #f8fafc !important; color: #0f172a; }
-.workspace-main { background: #f8fafc !important; }
+.workspace-main { background: #f4faf9 !important; }
 .sidebar-premium { background: #fff !important; border-right: 1px solid #e2e8f0 !important; }
 .sidebar-premium > div:first-child, .sidebar-premium > div:last-child { border-color: #e2e8f0 !important; background: #fff !important; }
 .sidebar-premium nav [data-tour^="nav-"] { color: #475569 !important; }
@@ -2749,8 +2749,8 @@ body { background: var(--ui-bg); color: var(--ui-ink); }
 .sidebar-premium nav [aria-current="page"] :is(i, span) { color: #047857 !important; }
 .topbar-premium { background: rgb(255 255 255 / .9) !important; border-bottom: 1px solid #e2e8f0 !important; }
 .workspace-main { background: #f8fafc !important; }
-.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand) { background: #059669 !important; color: #fff !important; }
-.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand):hover { background: #047857 !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand) { background: #0f766e !important; color: #fff !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand):hover { background: #115e59 !important; }
 .inventory-view > .overflow-hidden:first-child > div:first-child,
 .inventory-view > .overflow-hidden:first-child > .border-t,
 .inventory-view > .overflow-hidden:first-child > div:nth-child(2),
@@ -2759,9 +2759,28 @@ body { background: var(--ui-bg); color: var(--ui-ink); }
 .inventory-view > .overflow-hidden:first-child .module-page-header p,
 .inventory-view > .overflow-hidden:first-child .border-t span { color: #52525b !important; }
 .inventory-view .inventory-filter-pills > button { background: #fff !important; border-color: #d6d3ce !important; color: #52525b !important; }
-.inventory-view .inventory-filter-pills > button[aria-pressed="true"], .inventory-view .inventory-filter-pills > button:hover { background: #059669 !important; border-color: #059669 !important; color: #fff !important; }
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"], .inventory-view .inventory-filter-pills > button:hover { background: #0f766e !important; border-color: #0f766e !important; color: #fff !important; }
 .inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary { background: #f3f1ed !important; border-color: #d6d3ce !important; color: #18181b !important; }
 .inventory-command-surface .ui-button:not(.bg-brand) i { color: #854d27 !important; }
 .inventory-view .inventory-selection-bar { background: #fff !important; border-color: #e7e5e0 !important; }
 .login-experience aside { background: linear-gradient(135deg, rgb(2 6 23 / .95), rgb(2 44 34 / .9)) !important; }
-.login-experience :where(button[type="submit"], .bg-brand) { background: #059669 !important; color: #fff !important; }
+.login-experience :where(button[type="submit"], .bg-brand) { background: #0f766e !important; color: #fff !important; }
+
+/* Referencia visual: hero profundo, métricas ligeras y accesos expresivos. */
+.dashboard-stagger > header {
+  position: relative; overflow: hidden; border: 0 !important; border-radius: 1.5rem !important;
+  background: linear-gradient(125deg, #064e43 0%, #0b6659 55%, #0f766e 100%) !important;
+  color: #fff !important; box-shadow: 0 16px 30px rgb(6 78 67 / .16) !important;
+}
+.dashboard-stagger > header::after { content: ''; position: absolute; width: 34rem; height: 34rem; right: -8rem; top: -14rem; border: 1px solid rgb(167 243 208 / .18); border-radius: 50%; box-shadow: 0 0 0 3rem rgb(167 243 208 / .05), 0 0 0 7rem rgb(167 243 208 / .04); pointer-events: none; }
+.dashboard-stagger > header > * { position: relative; z-index: 1; }
+.dashboard-stagger > header :is(h1, p, span) { color: #fff !important; }
+.dashboard-stagger > header button, .dashboard-stagger > header [role="button"] { border-color: rgb(255 255 255 / .22) !important; background: rgb(255 255 255 / .1) !important; color: #fff !important; }
+.dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child { background: transparent !important; gap: 1rem !important; padding: 0 !important; }
+.dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child > button { min-height: 8rem; border: 1px solid #d9ebe8 !important; border-radius: 1.25rem !important; background: #fff !important; box-shadow: 0 1px 2px rgb(15 118 110 / .04) !important; }
+.dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child > button:hover { border-color: #99d8cf !important; transform: translateY(-2px); box-shadow: 0 10px 24px rgb(15 118 110 / .08) !important; }
+.dashboard-stagger .weekly-summary-card, .dashboard-stagger section[aria-label="Acciones rápidas"] { border-radius: 1.25rem !important; }
+.dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button { min-height: 10rem !important; border-radius: 1.25rem !important; background: #fff !important; border-color: #d9ebe8 !important; }
+.dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button:nth-child(2) > span:first-child { color: #4f46e5 !important; background: #eef2ff !important; }
+.dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button:nth-child(3) > span:first-child { color: #0284c7 !important; background: #e0f2fe !important; }
+.dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button:nth-child(4) > span:first-child { color: #c2410c !important; background: #fff7ed !important; }

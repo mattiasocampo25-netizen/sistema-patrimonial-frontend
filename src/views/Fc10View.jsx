@@ -136,7 +136,7 @@ export default function Fc10View({
   return (
     <div className="module-screen records-workspace flex flex-col flex-1 space-y-4 pb-12">
       <Card className="records-hero overflow-hidden border-brand/15 p-0 shadow-panel">
-        <div className="fc10-hero bg-[#2B2118] p-5 text-white sm:p-6">
+        <div className="fc10-hero bg-transparent p-0 text-content-1 sm:p-0">
           {/* Cabecera: identidad a la izquierda, acciones a la derecha.
               Los filtros (etapas + periodo) van en una Toolbar aparte: antes
               todo estaba en una sola fila con `sm:flex-row`, `justify-between`

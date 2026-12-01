@@ -27,7 +27,7 @@ export default function PageHeader({
 }) {
   return (
     <header
-      className={`module-page-header flex flex-col gap-4 rounded-panel border border-line bg-surface-1 px-4 py-4 shadow-card sm:px-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-6 animate-fade-up ${className}`}
+      className={`module-page-header flex flex-col gap-4 bg-transparent px-0 py-0 animate-fade-up sm:px-0 lg:flex-row lg:items-center lg:justify-between lg:gap-6 ${className}`}
     >
       <div className="flex items-start gap-3 min-w-0 flex-1">
         {icono ? (

@@ -176,7 +176,7 @@ export default function DependenciasModal({
 
         <div className="grid min-h-0 flex-1 overflow-hidden bg-surface-2/40 dark:bg-surface-2/30 md:grid-cols-[320px_minmax(0,1fr)]">
           {/* Panel izquierdo: lista de dependencias */}
-          <div className="organization-dialog-sidebar flex max-h-64 min-h-0 flex-col border-b border-line bg-surface-1 p-4 dark:bg-surface-1/80 md:max-h-none md:border-b-0 md:border-r md:p-5">
+          <div className="organization-dialog-sidebar flex h-full max-h-64 min-h-0 flex-col border-b border-line bg-surface-1 p-4 dark:bg-surface-1/80 md:max-h-none md:border-b-0 md:border-r md:p-5">
             <div className="mb-3 flex items-center justify-between gap-2 px-1">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-content-3">UNIDADES</p>
@@ -189,7 +189,7 @@ export default function DependenciasModal({
               <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-content-3 text-xs" aria-hidden="true" />
               <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar dependencia o espacio" className="h-11 w-full rounded-xl border border-line bg-surface-2 pl-9 pr-3 text-xs font-medium text-content-1 outline-none placeholder:text-content-3 focus:border-brand focus:ring-2 focus:ring-brand/15" />
             </label>
-            <div className="min-h-0 flex-1 space-y-1 overflow-y-auto custom-scrollbar pr-1">
+            <div className="min-h-0 flex-1 space-y-1 overflow-y-auto pb-4 custom-scrollbar pr-1">
               {depsFiltradas.map(d => <ItemDep key={d.id} d={d} />)}
             {detFiltradas.length > 0 && (
               <>
@@ -206,7 +206,7 @@ export default function DependenciasModal({
               </div>
             )}
             </div>
-            <div className="mt-3">
+            <div className="mt-3 shrink-0 border-t border-line pt-3">
               {!mostrarNuevaDep ? <button type="button" onClick={() => setMostrarNuevaDep(true)} className="flex h-10 w-full items-center justify-center gap-2 rounded-control border border-dashed border-line-strong text-xs font-bold text-brand-text transition hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-plus" aria-hidden="true"/>Agregar dependencia</button> : <div className="rounded-xl border border-line bg-surface-2 p-3">
               <div className="mb-2 flex items-center justify-between"><p className="text-xs font-bold text-content-1">Nueva dependencia</p><button type="button" onClick={() => { setMostrarNuevaDep(false); setNuevo(''); setNuevoCod(''); }} className="flex h-7 w-7 items-center justify-center rounded-lg text-content-3 hover:bg-surface-3" aria-label="Cancelar nueva dependencia"><i className="fa-solid fa-xmark"/></button></div>
               <div className="grid grid-cols-[minmax(0,1fr)_72px_40px] gap-2">

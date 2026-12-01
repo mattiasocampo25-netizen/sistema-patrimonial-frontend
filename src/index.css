@@ -2204,6 +2204,71 @@ body { background: var(--ui-bg); color: var(--ui-ink); }
   .workspace-main > *, [role="dialog"] > div { animation: none !important; }
 }
 
+/* Corrección de identidad: azul institucional moderno. */
+:root {
+  --ui-bg: #f4f7fb;
+  --ui-ink: #0f172a;
+  --ui-muted: #64748b;
+  --ui-brand: #2563eb;
+  --ui-brand-dark: #1d4ed8;
+  --ui-highlight: #22d3ee;
+  --ui-border: rgb(15 23 42 / .10);
+  --canvas: #f4f7fb;
+  --surface-1: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #e9eef5;
+  --content-1: #0f172a;
+  --content-2: #475569;
+  --content-3: #64748b;
+  --line: rgb(15 23 42 / .10);
+  --line-strong: #cbd5e1;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: #eaf2ff;
+  --brand-text: #1d4ed8;
+  --info: #0891b2;
+  --info-soft: #ecfeff;
+}
+
+.dark {
+  --ui-bg: #0b1220;
+  --ui-ink: #f8fafc;
+  --ui-muted: #94a3b8;
+  --ui-brand: #60a5fa;
+  --ui-brand-dark: #3b82f6;
+  --ui-highlight: #22d3ee;
+  --ui-border: rgb(148 163 184 / .18);
+  --canvas: #0b1220;
+  --surface-1: #111827;
+  --surface-2: #172033;
+  --surface-3: #243047;
+  --content-1: #f8fafc;
+  --content-2: #cbd5e1;
+  --content-3: #94a3b8;
+  --line: rgb(148 163 184 / .18);
+  --line-strong: #475569;
+  --brand: #60a5fa;
+  --brand-hover: #93c5fd;
+  --brand-soft: #172554;
+  --brand-text: #93c5fd;
+  --info: #67e8f9;
+  --info-soft: #083344;
+}
+
+.sidebar-premium,
+.dark .sidebar-premium { background: linear-gradient(180deg, #0f1b33 0%, #0b1220 100%) !important; }
+.sidebar-premium nav [aria-current="page"] { background: linear-gradient(90deg, rgb(37 99 235 / .30), rgb(34 211 238 / .10)) !important; box-shadow: inset 3px 0 #60a5fa, 0 8px 20px rgb(2 6 23 / .20); }
+.topbar-premium,
+.dark .topbar-premium { background: color-mix(in srgb, var(--surface-1) 92%, transparent) !important; }
+.workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero),
+.dashboard-stagger > header,
+.organization-dialog-header,
+.bien-modal-header { background: linear-gradient(120deg, #0f1f3d, #163b73 72%, #075985) !important; border-color: rgb(96 165 250 / .28) !important; }
+.login-experience aside { background: linear-gradient(145deg, #0f1f3d, #075985) !important; }
+.workspace-main :where(button.bg-brand, button.bg-content-1, .ui-button.bg-brand) { background-image: linear-gradient(135deg, #2563eb, #1d4ed8) !important; box-shadow: 0 10px 22px rgb(37 99 235 / .22); }
+.workspace-main :where(input, select, textarea):focus { box-shadow: 0 0 0 4px rgb(37 99 235 / .14); }
+.login-experience button[type="submit"] { background: linear-gradient(135deg, #2563eb, #1d4ed8) !important; box-shadow: 0 12px 24px rgb(37 99 235 / .24) !important; }
+
 /* Identidad visual unificada: carbón, piedra y acento ámbar. */
 :root {
   --canvas: #f6f4f0;

@@ -2132,6 +2132,101 @@ button:disabled {
   .workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero) { padding: 1rem !important; }
 }
 
+/* Corrección final de inventario: una sola identidad, clara y ligera. */
+.inventory-view > .overflow-hidden:first-child > div:first-child,
+.inventory-view > .overflow-hidden:first-child > .border-t,
+.inventory-view > .overflow-hidden:first-child > div:nth-child(2),
+.inventory-command-surface {
+  background: var(--surface-1) !important;
+  border-color: var(--line) !important;
+  color: var(--content-1) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.inventory-view > .overflow-hidden:first-child > div:first-child { padding: 1.1rem 1.25rem !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header h1,
+.inventory-view > .overflow-hidden:first-child .module-page-header p,
+.inventory-view > .overflow-hidden:first-child .border-t > div,
+.inventory-view > .overflow-hidden:first-child .border-t span { color: var(--content-1) !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header p,
+.inventory-view > .overflow-hidden:first-child .border-t span { color: var(--content-2) !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header > div:first-child > span:first-child,
+.inventory-view-count-icon { color: var(--brand) !important; background: var(--brand-soft) !important; }
+.inventory-view-count { color: var(--content-1) !important; background: var(--surface-2) !important; border-color: var(--line) !important; }
+.inventory-view-count-label { color: var(--content-3) !important; }
+.inventory-view-count-value { color: var(--content-1) !important; }
+.inventory-view .inventory-filter-pills > button { color: var(--content-2) !important; background: var(--surface-1) !important; border-color: var(--line-strong) !important; }
+.inventory-view .inventory-filter-pills > button :is(strong, i) { color: var(--brand) !important; }
+.inventory-view .inventory-filter-pills > button:hover,
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"] { color: #fff !important; background: var(--brand) !important; border-color: var(--brand) !important; }
+.inventory-view .inventory-filter-pills > button:hover :is(strong, i),
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"] :is(strong, i) { color: #fff !important; }
+.inventory-command-surface { border-radius: 1rem !important; padding: .65rem .8rem !important; }
+.inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary { color: var(--content-1) !important; background: var(--surface-2) !important; border-color: var(--line-strong) !important; }
+.inventory-command-surface .ui-button:not(.bg-brand) i { color: var(--brand) !important; }
+.inventory-command-surface .ui-button:not(.bg-brand):hover { background: var(--surface-3) !important; }
+.inventory-command-surface .ui-button.bg-brand { color: #fff !important; background: linear-gradient(135deg, #2563eb, #1d4ed8) !important; border-color: #2563eb !important; }
+.inventory-command-surface .ui-button.bg-brand i { color: #fff !important; }
+.inventory-view .inventory-selection-bar { background: var(--surface-1) !important; border-color: var(--line) !important; box-shadow: var(--shadow-panel) !important; }
+.inventory-table-toolbar { min-height: 3rem; padding-block: .45rem !important; }
+.inventory-view table thead th { background: var(--surface-2) !important; color: var(--content-3) !important; }
+.inventory-view table tbody td { padding-block: .7rem !important; }
+.inventory-view table tbody tr { height: auto !important; }
+.dark .inventory-view > .overflow-hidden:first-child > div:first-child,
+.dark .inventory-view > .overflow-hidden:first-child > .border-t,
+.dark .inventory-view > .overflow-hidden:first-child > div:nth-child(2),
+.dark .inventory-command-surface { background: var(--surface-1) !important; border-color: var(--line) !important; }
+
+/* Corrección final de inventario: una sola identidad, clara y ligera. */
+.inventory-view > .overflow-hidden:first-child > div:first-child,
+.inventory-view > .overflow-hidden:first-child > .border-t,
+.inventory-view > .overflow-hidden:first-child > div:nth-child(2),
+.inventory-command-surface {
+  background: var(--surface-1) !important;
+  border-color: var(--line) !important;
+  color: var(--content-1) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.inventory-view > .overflow-hidden:first-child > div:first-child { padding: 1.1rem 1.25rem !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header h1,
+.inventory-view > .overflow-hidden:first-child .module-page-header p,
+.inventory-view > .overflow-hidden:first-child .border-t > div,
+.inventory-view > .overflow-hidden:first-child .border-t span { color: var(--content-1) !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header p,
+.inventory-view > .overflow-hidden:first-child .border-t span { color: var(--content-2) !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header > div:first-child > span:first-child,
+.inventory-view-count-icon { color: var(--brand) !important; background: var(--brand-soft) !important; }
+.inventory-view-count { color: var(--content-1) !important; background: var(--surface-2) !important; border-color: var(--line) !important; }
+.inventory-view-count-label { color: var(--content-3) !important; }
+.inventory-view-count-value { color: var(--content-1) !important; }
+.inventory-view .inventory-filter-pills > button {
+  color: var(--content-2) !important; background: var(--surface-1) !important; border-color: var(--line-strong) !important;
+}
+.inventory-view .inventory-filter-pills > button :is(strong, i) { color: var(--brand) !important; }
+.inventory-view .inventory-filter-pills > button:hover,
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"] {
+  color: #fff !important; background: var(--brand) !important; border-color: var(--brand) !important;
+}
+.inventory-view .inventory-filter-pills > button:hover :is(strong, i),
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"] :is(strong, i) { color: #fff !important; }
+.inventory-command-surface { border-radius: 1rem !important; padding: .65rem .8rem !important; }
+.inventory-command-surface .ui-button:not(.bg-brand),
+.inventory-command-surface summary {
+  color: var(--content-1) !important; background: var(--surface-2) !important; border-color: var(--line-strong) !important;
+}
+.inventory-command-surface .ui-button:not(.bg-brand) i { color: var(--brand) !important; }
+.inventory-command-surface .ui-button:not(.bg-brand):hover { background: var(--surface-3) !important; }
+.inventory-command-surface .ui-button.bg-brand { color: #fff !important; background: linear-gradient(135deg, #2563eb, #1d4ed8) !important; border-color: #2563eb !important; }
+.inventory-command-surface .ui-button.bg-brand i { color: #fff !important; }
+.inventory-view .inventory-selection-bar { background: var(--surface-1) !important; border-color: var(--line) !important; box-shadow: var(--shadow-panel) !important; }
+.inventory-table-toolbar { min-height: 3rem; padding-block: .45rem !important; }
+.inventory-view table thead th { background: var(--surface-2) !important; color: var(--content-3) !important; }
+.inventory-view table tbody td { padding-block: .7rem !important; }
+.inventory-view table tbody tr { height: auto !important; }
+.dark .inventory-view > .overflow-hidden:first-child > div:first-child,
+.dark .inventory-view > .overflow-hidden:first-child > .border-t,
+.dark .inventory-view > .overflow-hidden:first-child > div:nth-child(2),
+.dark .inventory-command-surface { background: var(--surface-1) !important; border-color: var(--line) !important; }
+
 /* --------------------------------------------------------------------------
  * Rediseño transversal v2: una capa final coherente para todos los módulos.
  * Se apoya en las clases existentes para conservar estructura y funcionalidad.

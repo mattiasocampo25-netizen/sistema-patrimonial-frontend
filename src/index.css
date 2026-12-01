@@ -2921,3 +2921,53 @@ body { background: var(--canvas) !important; }
   .sidebar-premium { box-shadow: 18px 0 40px rgb(0 40 32 / .28) !important; }
   .workspace-main > div { padding-inline: 1rem !important; }
 }
+
+/* La última capa clara usaba :root !important y anulaba las variables oscuras.
+   Restaurar los colores semánticos aquí evita tarjetas claras con texto claro. */
+.dark {
+  --canvas: #111b19 !important;
+  --surface-1: #1b2925 !important;
+  --surface-2: #243630 !important;
+  --surface-3: #30443c !important;
+  --content-1: #f3faf6 !important;
+  --content-2: #d0e2d7 !important;
+  --content-3: #a7c0b2 !important;
+  --line: #3a5247 !important;
+  --line-strong: #567162 !important;
+  --brand: #75d8b4 !important;
+  --brand-hover: #a5e8cb !important;
+  --brand-soft: #214538 !important;
+  --brand-text: #a5e8cb !important;
+  --accent: #bdadff !important;
+  --accent-soft: #322c50 !important;
+}
+.dark .topbar-premium { background: rgb(27 41 37 / .96) !important; border-color: var(--line) !important; }
+.dark .workspace-main { background: var(--canvas) !important; }
+.dark .workspace-main :where(.rounded-card, .rounded-panel, .rounded-2xl, .rounded-xl, .module-page-header, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero) { border-color: var(--line) !important; box-shadow: var(--shadow-card) !important; }
+.dark .workspace-main :where(button.bg-brand, button.bg-content-1, .ui-button.bg-brand, .bg-brand) { background: #246c52 !important; color: #fff !important; border-color: #4b9e7a !important; }
+.dark .workspace-main :where(button.bg-brand, button.bg-content-1, .ui-button.bg-brand, .bg-brand):hover { background: #2d8061 !important; }
+.dark .workspace-main :where(input, select, textarea) { background: var(--surface-1) !important; border-color: var(--line-strong) !important; color: var(--content-1) !important; }
+.dark .workspace-main :where(input, select, textarea)::placeholder { color: var(--content-3); opacity: 1; }
+.dark .workspace-main :where(table thead th) { background: var(--surface-2) !important; color: var(--content-2) !important; border-color: var(--line) !important; }
+.dark .workspace-main :where(table tbody tr:hover td) { background: var(--surface-2) !important; }
+.dark .workspace-main :where(.bg-danger-soft) { background: var(--danger-soft) !important; color: var(--danger) !important; }
+.dark .workspace-main :where(.bg-warn-soft) { background: var(--warn-soft) !important; color: var(--warn) !important; }
+.dark .workspace-main :where(.bg-ok-soft) { background: var(--ok-soft) !important; color: var(--ok) !important; }
+.dark .inventory-view > .overflow-hidden:first-child > div:first-child,
+.dark .inventory-view > .overflow-hidden:first-child > .border-t,
+.dark .inventory-view > .overflow-hidden:first-child > div:nth-child(2),
+.dark .inventory-command-surface,
+.dark .inventory-view .inventory-selection-bar { background: var(--surface-1) !important; border-color: var(--line) !important; color: var(--content-1) !important; }
+.dark .inventory-view > .overflow-hidden:first-child .module-page-header h1 { color: var(--content-1) !important; }
+.dark .inventory-view > .overflow-hidden:first-child .module-page-header p,
+.dark .inventory-view > .overflow-hidden:first-child .border-t span { color: var(--content-2) !important; }
+.dark .inventory-view .inventory-filter-pills > button,
+.dark .inventory-command-surface .ui-button:not(.bg-brand),
+.dark .inventory-command-surface summary { background: var(--surface-2) !important; border-color: var(--line-strong) !important; color: var(--content-1) !important; }
+.dark .inventory-view .inventory-filter-pills > button[aria-pressed="true"],
+.dark .inventory-view .inventory-filter-pills > button:hover { background: #246c52 !important; border-color: #4b9e7a !important; color: #fff !important; }
+.dark .inventory-view table tbody tr:hover { background: var(--surface-2) !important; }
+.dark .dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child > button,
+.dark .dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button { background: var(--surface-1) !important; border-color: var(--line) !important; }
+.dark .dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child > button:hover { border-color: var(--brand) !important; }
+.dark .workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero, .approval-workspace > section:first-child) { border-color: var(--line) !important; }

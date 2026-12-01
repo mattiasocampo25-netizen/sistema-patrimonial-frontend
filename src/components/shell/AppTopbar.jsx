@@ -90,8 +90,15 @@ export default function AppTopbar({
     const cerrar = (e) => {
       if (RefMenu.current && !RefMenu.current.contains(e.target)) setMenuApariencia(false);
     };
+    const cerrarConEscape = (e) => {
+      if (e.key === 'Escape') setMenuApariencia(false);
+    };
     document.addEventListener('mousedown', cerrar);
-    return () => document.removeEventListener('mousedown', cerrar);
+    document.addEventListener('keydown', cerrarConEscape);
+    return () => {
+      document.removeEventListener('mousedown', cerrar);
+      document.removeEventListener('keydown', cerrarConEscape);
+    };
   }, [menuApariencia]);
 
   useEffect(() => {
@@ -103,17 +110,29 @@ export default function AppTopbar({
     return () => document.removeEventListener('keydown', cerrarConEscape);
   }, [isNotifOpen, setIsNotifOpen]);
 
+  const estadoSync = !isOnline
+    ? { icon: 'fa-cloud', label: 'Sin conexión', tone: 'text-warn bg-warn-soft border-warn/25', title: 'Sin conexión con el servidor' }
+    : estaSincronizandoOffline
+      ? { icon: 'fa-arrows-rotate sync-indicator-spin', label: colaOffline ? `Sincronizando ${colaOffline}` : 'Sincronizando', tone: 'text-info bg-info-soft border-info/25', title: 'Los cambios guardados sin conexión se están enviando' }
+      : colaOffline > 0
+        ? { icon: 'fa-cloud-arrow-up', label: `${colaOffline} pendiente${colaOffline === 1 ? '' : 's'}`, tone: 'text-warn bg-warn-soft border-warn/25', title: 'Hay cambios guardados en este dispositivo que aún no llegaron al servidor' }
+        : isLoading
+          ? { icon: 'fa-arrows-rotate sync-indicator-spin', label: 'Actualizando', tone: 'text-info bg-info-soft border-info/25', title: 'Cargando los datos de esta dependencia' }
+          : ultimoSyncBienes
+            ? { icon: 'fa-cloud-check', label: `Actualizado ${new Date(ultimoSyncBienes).toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit' })}`, tone: 'text-ok bg-ok-soft border-ok/20', title: `Inventario sincronizado el ${new Date(ultimoSyncBienes).toLocaleString('es-PY')}` }
+            : { icon: 'fa-cloud-check', label: 'Conexión activa', tone: 'text-ok bg-ok-soft border-ok/20', title: 'Conexión con el servidor activa' };
+
   return (
     <>
       <header className="topbar-premium sticky top-0 z-[120] shrink-0 mx-0 mt-0 rounded-none border-x-0 border-t-0 backdrop-blur-xl shadow-none">
-        <div className="flex min-h-16 items-center gap-2 sm:gap-3 px-3 sm:px-5">
+        <div className="flex min-h-16 flex-wrap items-center gap-x-2 gap-y-0 px-3 sm:flex-nowrap sm:gap-3 sm:px-5">
           {/* Menu (solo movil) */}
           <button
             type="button"
             onClick={() => setIsSidebarOpen(true)}
             aria-controls="sidebar-navigation"
             aria-expanded={!!isSidebarOpen}
-            className="lg:hidden h-10 w-10 shrink-0 rounded-control flex items-center justify-center text-content-2 hover:bg-surface-2 transition-[color,background-color,transform] duration-[var(--dur-fast)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="order-1 lg:hidden h-10 w-10 shrink-0 rounded-control flex items-center justify-center text-content-2 hover:bg-surface-2 transition-[color,background-color,transform] duration-[var(--dur-fast)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             title="Abrir menú"
             aria-label="Abrir menú"
           >
@@ -123,12 +142,12 @@ export default function AppTopbar({
           {/* Contexto: la dependencia en la que se esta trabajando.
               Con `min-w-0` + `truncate`: en pantallas chicas se recorta en vez
               de empujar el resto de la barra fuera de la pantalla. */}
-          <div className="flex items-center gap-2 min-w-0 flex-1">
+          <div className="order-3 flex w-full flex-none basis-full min-w-0 items-center gap-2 pb-2 sm:order-none sm:w-auto sm:flex-1 sm:basis-0 sm:pb-0">
             <span className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-text" aria-hidden="true">
               <i className="fa-solid fa-building-columns text-xs" />
             </span>
             {isAdmin || isInventoryViewer ? (
-              <div className="min-w-0 max-w-[min(300px,52vw)] sm:max-w-[340px]">
+              <div className="min-w-0 flex-1 sm:max-w-[340px]">
                 <FiltroCombo
                   valor={dependenciaActual}
                   opciones={todasDependencias}
@@ -146,36 +165,20 @@ export default function AppTopbar({
             ) : (
               <span
                 title="Su cuenta está restringida a esta dependencia"
-                className="inline-flex items-center gap-2 h-10 min-w-0 max-w-[min(200px,42vw)] px-3 rounded-full bg-surface-2/70 border border-line text-body font-semibold text-content-2"
+                className="inline-flex items-center gap-2 h-10 min-w-0 max-w-full px-3 rounded-full bg-surface-2/70 border border-line text-body font-semibold text-content-2"
               >
                 <i className="fa-solid fa-lock text-[0.7em] shrink-0" aria-hidden="true" />
                 <span className="truncate">{dependenciaActual}</span>
               </span>
             )}
+            <span title={estadoSync.title} role="status" aria-label={estadoSync.title} className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-2.5 text-label font-bold sm:px-2.5 xl:px-3 ${estadoSync.tone}`}>
+              <i className={`fa-solid ${estadoSync.icon}`} aria-hidden="true" />
+              <span className="hidden max-sm:inline xl:inline">{estadoSync.label}</span>
+            </span>
           </div>
 
-          {(() => {
-            const estadoSync = !isOnline
-              ? { icon: 'fa-cloud', label: 'Sin conexión', tone: 'text-warn bg-warn-soft border-warn/25', title: 'Sin conexión con el servidor' }
-              : estaSincronizandoOffline
-                ? { icon: 'fa-arrows-rotate sync-indicator-spin', label: colaOffline ? `Sincronizando ${colaOffline}` : 'Sincronizando', tone: 'text-info bg-info-soft border-info/25', title: 'Los cambios guardados sin conexión se están enviando' }
-                : colaOffline > 0
-                  ? { icon: 'fa-cloud-arrow-up', label: `${colaOffline} pendiente${colaOffline === 1 ? '' : 's'}`, tone: 'text-warn bg-warn-soft border-warn/25', title: 'Hay cambios guardados en este dispositivo que aún no llegaron al servidor' }
-                  : isLoading
-                    ? { icon: 'fa-arrows-rotate sync-indicator-spin', label: 'Actualizando', tone: 'text-info bg-info-soft border-info/25', title: 'Cargando los datos de esta dependencia' }
-                    : ultimoSyncBienes
-                      ? { icon: 'fa-cloud-check', label: `Actualizado ${new Date(ultimoSyncBienes).toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit' })}`, tone: 'text-ok bg-ok-soft border-ok/20', title: `Inventario sincronizado el ${new Date(ultimoSyncBienes).toLocaleString('es-PY')}` }
-                      : { icon: 'fa-cloud-check', label: 'Conexión activa', tone: 'text-ok bg-ok-soft border-ok/20', title: 'Conexión con el servidor activa' };
-            return (
-              <span title={estadoSync.title} className={`hidden xl:inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-label font-bold ${estadoSync.tone}`} aria-live="polite" aria-atomic="true">
-                <i className={`fa-solid ${estadoSync.icon}`} aria-hidden="true" />
-                <span>{estadoSync.label}</span>
-              </span>
-            );
-          })()}
-
           {/* Acciones */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="order-2 ml-auto flex shrink-0 items-center gap-1 sm:order-none sm:ml-0 sm:gap-1.5">
             {actasPorFirmarCount > 0 ? (
               <button
                 type="button"
@@ -398,7 +401,7 @@ export default function AppTopbar({
               </div>
               <div
                 title={currentUser?.nombre || 'Usuario'}
-                className="flex h-10 w-10 items-center justify-center rounded-control bg-brand text-content-inverse font-bold select-none"
+                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-control bg-brand text-content-inverse font-bold select-none"
               >
                 {currentUser?.nombre ? currentUser.nombre.charAt(0).toUpperCase() : 'U'}
               </div>

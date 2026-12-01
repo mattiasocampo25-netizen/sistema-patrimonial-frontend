@@ -43,11 +43,6 @@ export async function printBrotherLabel({ bien, templatePath, copies = 1 }) {
       throw new Error('Brother no pudo actualizar el QR de la plantilla.');
     }
 
-    if (typeof document.SetPrinter === 'function') {
-      const printerSet = await document.SetPrinter('Brother QL-800', true);
-      if (!printerSet) throw new Error('No se pudo seleccionar la impresora Brother QL-800.');
-    }
-
     started = await document.StartPrint(`SIGEP ${bien.rotulo || id}`, 0);
     if (!started) throw new Error('La QL-800 no aceptó el trabajo de impresión.');
     if (!await document.PrintOut(copies, 0)) {

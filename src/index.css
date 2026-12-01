@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @custom-variant dark (&:where(.dark, .dark *));
@@ -9,7 +10,7 @@ html {
 @theme {
   /* Tipografía renovada: DM Sans para lectura y Manrope para encabezados. */
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   /* La monoespaciada es de verdad monoespaciada: los rótulos, las cédulas y
      las cifras con tabular-nums tienen que alinearse en columna. Antes
      apuntaba a la sans y tabular-nums no hacía nada. */
@@ -50,6 +51,8 @@ body {
   letter-spacing: -0.025em;
   text-wrap: pretty;
 }
+
+:where(button, input, select, textarea) { font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; }
 
 :where(p, label) { text-wrap: pretty; }
 
@@ -2784,3 +2787,27 @@ body { background: var(--ui-bg); color: var(--ui-ink); }
 .dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button:nth-child(2) > span:first-child { color: #4f46e5 !important; background: #eef2ff !important; }
 .dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button:nth-child(3) > span:first-child { color: #0284c7 !important; background: #e0f2fe !important; }
 .dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button:nth-child(4) > span:first-child { color: #c2410c !important; background: #fff7ed !important; }
+
+/* Acabado de tarjetas, degradados y estados de stock. */
+.workspace-main :where(.rounded-xl, .rounded-2xl, .rounded-card, .rounded-panel) { border-color: #d9ebe8; }
+.workspace-main :where(.shadow-card, .shadow-panel) { box-shadow: 0 1px 2px rgb(15 118 110 / .04), 0 8px 24px rgb(15 118 110 / .035) !important; }
+.workspace-main :where(.bg-danger-soft) { background: #fff1f2 !important; color: #be123c !important; }
+.workspace-main :where(.bg-warn-soft) { background: #fffbeb !important; color: #b45309 !important; }
+.workspace-main :where(.bg-ok-soft) { background: #ecfdf5 !important; color: #047857 !important; }
+.workspace-main :where(.text-danger) { color: #be123c !important; }
+.workspace-main :where(.text-warn) { color: #b45309 !important; }
+.workspace-main :where(.text-ok) { color: #047857 !important; }
+.inventory-view table tbody tr { transition: background-color 150ms ease-out, transform 150ms ease-out; }
+.inventory-view table tbody tr:hover { background: #f8fffd !important; }
+.inventory-view .inventory-filter-pills > button { transition: all 150ms ease-out; }
+@media (max-width: 900px) {
+  .workspace-main { padding-inline: .75rem !important; }
+  .dashboard-stagger > header { border-radius: 1.15rem !important; padding: 1.1rem !important; }
+  .dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .inventory-view .inventory-header-main { grid-template-columns: 1fr !important; }
+  .inventory-view-count { margin-top: .5rem; }
+}
+@media (max-width: 560px) {
+  .dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child { grid-template-columns: 1fr !important; }
+  .dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child { grid-template-columns: 1fr !important; }
+}

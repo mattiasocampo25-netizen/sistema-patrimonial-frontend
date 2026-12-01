@@ -2132,6 +2132,84 @@ button:disabled {
   .workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero) { padding: 1rem !important; }
 }
 
+/* UNP Design System v3 — alabastro, carbón y cobre. */
+:root {
+  --canvas: #f8f7f4 !important;
+  --surface-1: #ffffff !important;
+  --surface-2: #f3f1ed !important;
+  --surface-3: #ebe9e4 !important;
+  --content-1: #18181b !important;
+  --content-2: #52525b !important;
+  --content-3: #71717a !important;
+  --line: #e7e5e0 !important;
+  --line-strong: #d6d3ce !important;
+  --sidebar: #f3f1ed !important;
+  --sidebar-content: #18181b !important;
+  --sidebar-content-2: #52525b !important;
+  --sidebar-content-3: #71717a !important;
+  --sidebar-line: #e7e5e0 !important;
+  --brand: #7c4a27 !important;
+  --brand-hover: #63391d !important;
+  --brand-soft: #f3e8df !important;
+  --brand-text: #63391d !important;
+  --accent: #854d27 !important;
+  --accent-soft: #f3e8df !important;
+  --shadow-card: 0 1px 2px rgb(24 24 27 / .03) !important;
+  --shadow-panel: 0 8px 24px rgb(24 24 27 / .06) !important;
+  --shadow-pop: 0 18px 48px rgb(24 24 27 / .12) !important;
+}
+html, body, #root { background: var(--canvas); }
+body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+:where(.font-mono, .tabular-nums, time) { font-variant-numeric: tabular-nums; }
+.sidebar-premium { background: var(--sidebar) !important; border-color: var(--sidebar-line) !important; box-shadow: none !important; }
+.sidebar-premium > div:first-child, .sidebar-premium > div:last-child { border-color: var(--sidebar-line) !important; background: transparent !important; }
+.sidebar-premium nav input { background: var(--surface-1) !important; border-color: var(--line-strong) !important; color: var(--content-1) !important; }
+.sidebar-premium nav [data-tour^="nav-"] { color: var(--sidebar-content-2) !important; border-radius: .625rem !important; }
+.sidebar-premium nav [data-tour^="nav-"]:hover { background: var(--surface-1) !important; color: var(--content-1) !important; }
+.sidebar-premium nav [aria-current="page"] { color: var(--content-1) !important; background: var(--surface-1) !important; border: 1px solid var(--line-strong) !important; box-shadow: none !important; }
+.sidebar-premium nav [aria-current="page"] :is(i, span) { color: var(--accent) !important; }
+.topbar-premium { height: 3.5rem; background: var(--canvas) !important; border-bottom: 1px solid var(--line) !important; color: var(--content-1) !important; }
+.topbar-premium :where(button, [role="button"]) { color: var(--content-2) !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.topbar-premium :where(button, [role="button"]):hover { color: var(--content-1) !important; background: var(--surface-2) !important; }
+.topbar-premium .bg-brand { color: #fff !important; background: var(--brand) !important; }
+.workspace-main { background: var(--canvas) !important; }
+.workspace-main :where(.rounded-card, .rounded-panel, .module-page-header, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .weekly-summary-card) { background: var(--surface-1) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-card) !important; }
+.workspace-main :where(.module-page-header, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero) { border-radius: 1rem !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand) { background: var(--brand) !important; color: #fff !important; border-color: var(--brand) !important; box-shadow: none !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand):hover { background: var(--brand-hover) !important; }
+.workspace-main :where(.bg-blue-50, .bg-blue-100, .bg-sky-50, .bg-indigo-50) { background: var(--surface-2) !important; }
+.workspace-main :where(.text-blue-600, .text-blue-700, .text-blue-800, .text-indigo-600, .text-sky-700) { color: var(--brand) !important; }
+.workspace-main :where(table thead th) { background: var(--surface-2) !important; color: var(--content-3) !important; border-bottom: 1px solid var(--line) !important; }
+.workspace-main :where(table tbody tr) { border-bottom: 1px solid #f0eee9 !important; }
+.workspace-main :where(table tbody tr:hover td) { background: #faf9f6 !important; }
+.login-experience { border-color: var(--line) !important; box-shadow: var(--shadow-pop) !important; }
+.login-experience aside { background: #1c1917 !important; }
+.login-experience :where(button[type="submit"], .bg-brand) { background: var(--brand) !important; color: #fff !important; border-radius: .625rem !important; }
+.login-experience :where(button[type="submit"], .bg-brand):hover { background: var(--brand-hover) !important; }
+
+/* Final precedence layer for the unified UNP visual system. */
+.sidebar-premium { background: #f3f1ed !important; border-right: 1px solid #e7e5e0 !important; }
+.sidebar-premium nav [aria-current="page"] { background: #fff !important; border: 1px solid #e2dfd9 !important; color: #18181b !important; }
+.sidebar-premium nav [aria-current="page"] :is(i, span) { color: #854d27 !important; }
+.topbar-premium { background: #f8f7f4 !important; border-bottom: 1px solid #e7e5e0 !important; }
+.workspace-main { background: #f8f7f4 !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand) { background: #7c4a27 !important; color: #fff !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand):hover { background: #63391d !important; }
+.inventory-view > .overflow-hidden:first-child > div:first-child,
+.inventory-view > .overflow-hidden:first-child > .border-t,
+.inventory-view > .overflow-hidden:first-child > div:nth-child(2),
+.inventory-command-surface { background: #fff !important; border-color: #e7e5e0 !important; color: #18181b !important; box-shadow: 0 1px 2px rgb(24 24 27 / .03) !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header h1 { color: #18181b !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header p,
+.inventory-view > .overflow-hidden:first-child .border-t span { color: #52525b !important; }
+.inventory-view .inventory-filter-pills > button { background: #fff !important; border-color: #d6d3ce !important; color: #52525b !important; }
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"], .inventory-view .inventory-filter-pills > button:hover { background: #7c4a27 !important; border-color: #7c4a27 !important; color: #fff !important; }
+.inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary { background: #f3f1ed !important; border-color: #d6d3ce !important; color: #18181b !important; }
+.inventory-command-surface .ui-button:not(.bg-brand) i { color: #854d27 !important; }
+.inventory-view .inventory-selection-bar { background: #fff !important; border-color: #e7e5e0 !important; }
+.login-experience aside { background: #1c1917 !important; }
+.login-experience :where(button[type="submit"], .bg-brand) { background: #7c4a27 !important; color: #fff !important; }
+
 /* Corrección final de inventario: una sola identidad, clara y ligera. */
 .inventory-view > .overflow-hidden:first-child > div:first-child,
 .inventory-view > .overflow-hidden:first-child > .border-t,
@@ -2586,3 +2664,26 @@ body { background: var(--ui-bg); color: var(--ui-ink); }
   .inventory-view .inventory-selection-bar > span.flex-1 { display: none; }
   .dashboard-stagger > header { padding: 1rem !important; }
 }
+
+/* Final precedence layer: no legacy surface can reintroduce the old identity. */
+.sidebar-premium { background: #f3f1ed !important; border-right: 1px solid #e7e5e0 !important; }
+.sidebar-premium nav [aria-current="page"] { background: #fff !important; border: 1px solid #e2dfd9 !important; color: #18181b !important; box-shadow: none !important; }
+.sidebar-premium nav [aria-current="page"] :is(i, span) { color: #854d27 !important; }
+.topbar-premium { background: #f8f7f4 !important; border-bottom: 1px solid #e7e5e0 !important; }
+.workspace-main { background: #f8f7f4 !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand) { background: #7c4a27 !important; color: #fff !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand):hover { background: #63391d !important; }
+.inventory-view > .overflow-hidden:first-child > div:first-child,
+.inventory-view > .overflow-hidden:first-child > .border-t,
+.inventory-view > .overflow-hidden:first-child > div:nth-child(2),
+.inventory-command-surface { background: #fff !important; border-color: #e7e5e0 !important; color: #18181b !important; box-shadow: 0 1px 2px rgb(24 24 27 / .03) !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header h1 { color: #18181b !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header p,
+.inventory-view > .overflow-hidden:first-child .border-t span { color: #52525b !important; }
+.inventory-view .inventory-filter-pills > button { background: #fff !important; border-color: #d6d3ce !important; color: #52525b !important; }
+.inventory-view .inventory-filter-pills > button[aria-pressed="true"], .inventory-view .inventory-filter-pills > button:hover { background: #7c4a27 !important; border-color: #7c4a27 !important; color: #fff !important; }
+.inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary { background: #f3f1ed !important; border-color: #d6d3ce !important; color: #18181b !important; }
+.inventory-command-surface .ui-button:not(.bg-brand) i { color: #854d27 !important; }
+.inventory-view .inventory-selection-bar { background: #fff !important; border-color: #e7e5e0 !important; }
+.login-experience aside { background: #1c1917 !important; }
+.login-experience :where(button[type="submit"], .bg-brand) { background: #7c4a27 !important; color: #fff !important; }

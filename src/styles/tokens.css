@@ -111,36 +111,36 @@
   color-scheme: light;
 
   /* Fondo institucional neutro, superficies con separación clara */
-  --canvas: #f6f4f0;
+  --canvas: #f8f7f4;
   --surface-1: #ffffff;
-  --surface-2: #faf8f5;
-  --surface-3: #eeeae3;
+  --surface-2: #f3f1ed;
+  --surface-3: #ebe9e4;
   --surface-glass: rgb(255 255 255 / 0.82);
 
   /* Texto con excelente contraste */
-  --content-1: #2b2118;
-  --content-2: #57534e;
-  --content-3: #57534e;
+  --content-1: #18181b;
+  --content-2: #52525b;
+  --content-3: #71717a;
   --content-inverse: #ffffff;
 
   /* Bordes sutiles */
-  --line: rgb(43 33 24 / 0.08);
-  --line-strong: #c9c0b5;
+  --line: #e7e5e0;
+  --line-strong: #d6d3ce;
 
   /* El sidebar comparte superficie, contraste y bordes con la barra superior. */
-  --sidebar: #211f1d;
-  --sidebar-content: #f8f5f0;
-  --sidebar-content-2: #d6ccc0;
-  --sidebar-content-3: #aa9f93;
-  --sidebar-line: #3a3632;
+  --sidebar: #f3f1ed;
+  --sidebar-content: #18181b;
+  --sidebar-content-2: #52525b;
+  --sidebar-content-3: #71717a;
+  --sidebar-line: #e7e5e0;
 
   /* Marca azul profesional */
-  --brand: #7c5332;
-  --brand-hover: #684122;
-  --brand-soft: #f5e9d9;
-  --brand-text: #57534e;
-  --accent: #b7793f;
-  --accent-soft: #fff4e5;
+  --brand: #7c4a27;
+  --brand-hover: #63391d;
+  --brand-soft: #f3e8df;
+  --brand-text: #63391d;
+  --accent: #854d27;
+  --accent-soft: #f3e8df;
 
   /* Estados */
   --danger: #dc2626;

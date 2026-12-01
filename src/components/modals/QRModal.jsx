@@ -15,7 +15,8 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
   useEffect(() => {
     if (!isOpen || isBulk) return undefined;
     let active = true;
-    const healthRequest = Promise.any(BROTHER_AGENT_URLS.map(url => fetch(`${url}/health`)));
+    const healthRequest = Promise.allSettled(BROTHER_AGENT_URLS.map(url => fetch(`${url}/health`)))
+      .then(results => results.find(result => result.status === 'fulfilled')?.value || null);
     const timeout = new Promise(resolve => setTimeout(() => resolve(null), 900));
     Promise.race([healthRequest, timeout])
       .then(response => response.ok && active && setAgentAvailable(true))

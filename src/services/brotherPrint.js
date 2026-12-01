@@ -3,6 +3,12 @@
 export const BROTHER_TEMPLATE_KEY = 'sigep_brother_ql800_template';
 export const BROTHER_AGENT_URLS = ['http://localhost:49190', 'http://127.0.0.1:49190'];
 export const BROTHER_AGENT_URL = BROTHER_AGENT_URLS[0];
+async function firstAgentResponse(requests) {
+  const results = await Promise.allSettled(requests);
+  const fulfilled = results.find(result => result.status === 'fulfilled');
+  if (!fulfilled) throw new Error('Agente local no disponible. Iniciá SIGEP Print Agent.');
+  return fulfilled.value;
+}
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -24,7 +30,7 @@ export async function printBrotherLabel({ bien, templatePath, copies = 1 }) {
     : window.location.origin;
   const qrUrl = `${origin}/?id=${encodeURIComponent(id)}`;
   try {
-    const agentRequest = Promise.any(BROTHER_AGENT_URLS.map(url => fetch(`${url}/print`, {
+    const agentRequest = firstAgentResponse(BROTHER_AGENT_URLS.map(url => fetch(`${url}/print`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, qrUrl, copies, rotulo: bien.rotulo || id }),

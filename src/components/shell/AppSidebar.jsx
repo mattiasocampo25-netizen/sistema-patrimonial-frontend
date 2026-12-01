@@ -279,7 +279,7 @@ export default function AppSidebar({
                 <span className="hidden lg:flex h-10 w-10 items-center justify-center rounded-control border border-sidebar-line bg-surface-1/10 text-sm font-black tracking-tight text-sidebar-content" aria-label="Universidad Nacional de Pilar" title="Universidad Nacional de Pilar">UNP</span>
                 <span className="h-8 w-[150px] lg:hidden"><LogoInstitucional /></span>
               </> : (
-                <span className="h-9 w-[150px]"><LogoInstitucional /></span>
+                <span className="sidebar-wordmark h-9 w-[150px]"><LogoInstitucional /></span>
               )}
               {!compacta ? <div className="flex-1" /> : null}
             </div>
@@ -379,7 +379,7 @@ export default function AppSidebar({
           ) : null}
         </nav>
 
-        <div className={`shrink-0 border-t border-sidebar-line ${compacta ? 'p-3 lg:px-2' : 'p-3.5'} `}>
+        <div className={`sidebar-profile shrink-0 border-t border-sidebar-line bg-sidebar ${compacta ? 'p-3 lg:px-2' : 'p-3.5'} `}>
           <div className={`flex min-w-0 items-center gap-3 rounded-xl ${compacta ? 'lg:justify-center lg:px-0' : 'px-2 py-1.5'}`}>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white shadow-sm">
               {(currentUser?.nombre || currentUser?.username || 'U').charAt(0).toUpperCase()}

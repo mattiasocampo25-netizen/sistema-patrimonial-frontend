@@ -1,6 +1,6 @@
 import Dialogo from '../ui/Dialogo';
 import React, { useState, useEffect } from 'react';
-import { BROTHER_AGENT_URL, BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
+import { BROTHER_AGENT_URLS, BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
 
 export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother, onConfirmPrinted, onDownloadLabel, onBulkLabelZip, onBulkSimpleZip, STYLES }) {
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -15,7 +15,7 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
   useEffect(() => {
     if (!isOpen || isBulk) return undefined;
     let active = true;
-    const healthRequest = fetch(`${BROTHER_AGENT_URL}/health`);
+    const healthRequest = Promise.any(BROTHER_AGENT_URLS.map(url => fetch(`${url}/health`)));
     const timeout = new Promise(resolve => setTimeout(() => resolve(null), 900));
     Promise.race([healthRequest, timeout])
       .then(response => response.ok && active && setAgentAvailable(true))

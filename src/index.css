@@ -2971,3 +2971,52 @@ body { background: var(--canvas) !important; }
 .dark .dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child > button { background: var(--surface-1) !important; border-color: var(--line) !important; }
 .dark .dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child > button:hover { border-color: var(--brand) !important; }
 .dark .workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero, .approval-workspace > section:first-child) { border-color: var(--line) !important; }
+
+/* Inventario: las capas heredadas daban fondo negro a la barra y azul al CTA. */
+.inventory-view .inventory-header-main {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 1rem !important;
+}
+.inventory-view .inventory-view-count { margin-top: 0 !important; }
+.inventory-view .inventory-header .module-page-header {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.inventory-view .inventory-filter-pills { border-top-color: var(--line) !important; }
+.inventory-view .inventory-command-surface {
+  background: var(--surface-1) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.inventory-view .inventory-command-surface .inventory-toolbar {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.inventory-view .inventory-command-surface .inventory-actions {
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.inventory-view .inventory-command-surface .inventory-export-toggle,
+.inventory-view .inventory-command-surface .ui-button:not(.bg-brand) {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--content-1) !important;
+}
+.inventory-view .inventory-command-surface .ui-button.bg-brand {
+  background: #0b6955 !important;
+  background-image: none !important;
+  border-color: #0b6955 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgb(11 105 85 / .17) !important;
+}
+.inventory-view .inventory-command-surface .ui-button.bg-brand:hover { background: #075342 !important; }
+.dark .inventory-view .inventory-command-surface .ui-button.bg-brand { background: #246c52 !important; border-color: #4b9e7a !important; }
+@media (max-width: 900px) {
+  .inventory-view .inventory-header-main { grid-template-columns: minmax(0, 1fr) !important; }
+  .inventory-view .inventory-view-count { margin-top: .5rem !important; }
+}

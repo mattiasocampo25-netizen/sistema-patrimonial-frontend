@@ -119,8 +119,8 @@ export default function AppTopbar({
         : isLoading
           ? { icon: 'fa-arrows-rotate sync-indicator-spin', label: 'Actualizando', tone: 'text-info bg-info-soft border-info/25', title: 'Cargando los datos de esta dependencia' }
           : ultimoSyncBienes
-            ? { icon: 'fa-cloud-check', label: `Actualizado ${new Date(ultimoSyncBienes).toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit' })}`, tone: 'text-ok bg-ok-soft border-ok/20', title: `Inventario sincronizado el ${new Date(ultimoSyncBienes).toLocaleString('es-PY')}` }
-            : { icon: 'fa-cloud-check', label: 'Conexión activa', tone: 'text-ok bg-ok-soft border-ok/20', title: 'Conexión con el servidor activa' };
+            ? { icon: 'fa-circle-check', label: `Actualizado ${new Date(ultimoSyncBienes).toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit' })}`, tone: 'text-ok bg-ok-soft border-ok/20', title: `Inventario sincronizado el ${new Date(ultimoSyncBienes).toLocaleString('es-PY')}` }
+            : { icon: 'fa-circle-check', label: 'Conexión activa', tone: 'text-ok bg-ok-soft border-ok/20', title: 'Conexión con el servidor activa' };
 
   return (
     <>
@@ -132,7 +132,7 @@ export default function AppTopbar({
             onClick={() => setIsSidebarOpen(true)}
             aria-controls="sidebar-navigation"
             aria-expanded={!!isSidebarOpen}
-            className="order-1 lg:hidden h-10 w-10 shrink-0 rounded-control flex items-center justify-center text-content-2 hover:bg-surface-2 transition-[color,background-color,transform] duration-[var(--dur-fast)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="order-1 sm:order-none lg:hidden h-10 w-10 shrink-0 rounded-control flex items-center justify-center text-content-2 hover:bg-surface-2 transition-[color,background-color,transform] duration-[var(--dur-fast)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             title="Abrir menú"
             aria-label="Abrir menú"
           >

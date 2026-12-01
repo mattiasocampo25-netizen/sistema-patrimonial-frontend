@@ -1,7 +1,7 @@
 // b-PAC solo puede abrir una plantilla del sistema de archivos de la PC que
 // tiene conectada la impresora. La ruta se guarda únicamente en este navegador.
 export const BROTHER_TEMPLATE_KEY = 'sigep_brother_ql800_template';
-export const BROTHER_AGENT_URLS = ['http://localhost:49190', 'http://127.0.0.1:49190'];
+export const BROTHER_AGENT_URLS = ['https://localhost:49190', 'https://127.0.0.1:49190'];
 export const BROTHER_AGENT_URL = BROTHER_AGENT_URLS[0];
 async function firstAgentResponse(requests) {
   const results = await Promise.allSettled(requests);

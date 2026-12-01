@@ -990,7 +990,7 @@ export default function InventarioView({
                                       <i className="fa-solid fa-qrcode text-[10px]"></i>
                                       <span>{item.hasQR ? 'Con QR' : 'Sin QR'}</span>
                                     </button>)}
-                                    <button type="button" onClick={() => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1)} title="Imprimir QR directamente" className="inline-flex items-center justify-center gap-1.5 rounded-control border border-brand/30 bg-brand-soft px-2.5 py-1 text-[11px] font-semibold text-brand-text transition-all hover:border-brand hover:bg-brand-soft/80 active:scale-95"><i className="fa-solid fa-print text-[10px]"></i><span>Imprimir</span></button>
+                                    <button type="button" onClick={() => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1)} title="Imprimir QR directo" className="inline-flex items-center justify-center gap-1.5 rounded-control border border-brand/30 bg-brand-soft px-2.5 py-1 text-[11px] font-semibold text-brand-text transition-all hover:border-brand hover:bg-brand-soft/80 active:scale-95"><i className="fa-solid fa-print text-[10px]"></i><span>Imprimir QR directo</span></button>
                                   </div>
                                 </TD>
 

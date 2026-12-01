@@ -34,6 +34,8 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
   --color-brand-text: var(--brand-text);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
 
   /* Alias historicos */
   --color-brand-primary: var(--brand);
@@ -94,6 +96,11 @@
   --text-body: 0.8125rem;
   --text-title: 1.0625rem;
   --text-display: 1.375rem;
+
+  /* Animaciones compartidas del producto */
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
 }
 
 /* ============================================================================
@@ -132,6 +139,8 @@
   --brand-hover: #684122;
   --brand-soft: #f5e9d9;
   --brand-text: #57534e;
+  --accent: #b7793f;
+  --accent-soft: #fff4e5;
 
   /* Estados */
   --danger: #dc2626;
@@ -187,6 +196,8 @@
   --brand-hover: #f1c993;
   --brand-soft: #3a2d1d;
   --brand-text: #f1c993;
+  --accent: #f1b66d;
+  --accent-soft: #3a2818;
 
   --danger: #f87171;
   --danger-soft: #450a0a;
@@ -218,6 +229,28 @@
     transition-duration: var(--dur-base);
     transition-timing-function: var(--ease-out);
   }
+
+  .ui-interactive {
+    transition: color var(--motion-fast) var(--ease-standard),
+      background-color var(--motion-fast) var(--ease-standard),
+      border-color var(--motion-fast) var(--ease-standard),
+      box-shadow var(--motion-base) var(--ease-out),
+      transform var(--motion-base) var(--ease-out),
+      opacity var(--motion-fast) var(--ease-standard);
+  }
+
+  .ui-interactive:hover { transform: translateY(-1px); }
+  .ui-interactive:active { transform: translateY(0) scale(.985); }
+
+  .ui-panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface-1);
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out);
+  }
+
+  .ui-panel:hover { border-color: color-mix(in srgb, var(--brand) 28%, var(--line)); box-shadow: var(--shadow-panel); }
 }
 
 @layer base {

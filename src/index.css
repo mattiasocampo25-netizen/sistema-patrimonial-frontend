@@ -2132,6 +2132,78 @@ button:disabled {
   .workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero) { padding: 1rem !important; }
 }
 
+/* --------------------------------------------------------------------------
+ * Rediseño transversal v2: una capa final coherente para todos los módulos.
+ * Se apoya en las clases existentes para conservar estructura y funcionalidad.
+ * -------------------------------------------------------------------------- */
+:root {
+  --ui-bg: #f7f4ef;
+  --ui-ink: #29231d;
+  --ui-muted: #70675d;
+  --ui-brand: #8b5e34;
+  --ui-brand-dark: #684323;
+  --ui-highlight: #e5ae69;
+  --ui-border: rgb(78 59 40 / .12);
+}
+
+.dark {
+  --ui-bg: #12110f;
+  --ui-ink: #f8f1e7;
+  --ui-muted: #c1b4a4;
+  --ui-brand: #e8b979;
+  --ui-brand-dark: #f2c98f;
+  --ui-highlight: #bd7b3e;
+  --ui-border: rgb(246 235 219 / .14);
+}
+
+html { background: var(--ui-bg); }
+body { background: var(--ui-bg); color: var(--ui-ink); }
+
+.app-layout { background: var(--ui-bg) !important; }
+.workspace-main { padding-inline: clamp(.75rem, 2vw, 1.5rem); }
+.workspace-main > * { animation: module-enter .42s var(--ease-out) both; }
+
+.login-card-in,
+.login-experience { border-radius: 1.5rem !important; box-shadow: 0 30px 80px rgb(46 34 23 / .18) !important; }
+.login-experience section { background: color-mix(in srgb, var(--surface-1) 96%, var(--brand-soft)) !important; }
+.login-experience input { border-radius: .9rem !important; min-height: 3.15rem; }
+.login-experience button[type="submit"] { min-height: 3.2rem; border-radius: .9rem !important; background: linear-gradient(135deg, var(--ui-brand), var(--ui-brand-dark)) !important; box-shadow: 0 12px 24px rgb(139 94 52 / .22) !important; }
+
+.sidebar-premium { width: 276px !important; background: linear-gradient(180deg, #25211d 0%, #1d1a17 100%) !important; border-right: 0 !important; }
+.sidebar-premium nav [aria-current="page"] { background: linear-gradient(90deg, rgb(232 185 121 / .20), rgb(232 185 121 / .08)) !important; box-shadow: inset 3px 0 var(--ui-highlight), 0 8px 20px rgb(0 0 0 / .08); }
+.sidebar-premium nav button { transition: transform .22s var(--ease-out), background-color .22s var(--ease-out), color .22s var(--ease-out); }
+.sidebar-premium nav button:hover { transform: translateX(3px); }
+.topbar-premium { min-height: 4.5rem; background: color-mix(in srgb, var(--surface-1) 90%, transparent) !important; border-bottom: 1px solid var(--ui-border) !important; box-shadow: 0 8px 30px rgb(40 29 20 / .05) !important; }
+
+.workspace-main :where(.rounded-card, .rounded-panel, .rounded-2xl, .rounded-xl) { border-color: var(--ui-border); }
+.workspace-main :where(.shadow-card, .shadow-panel) { box-shadow: 0 8px 28px rgb(46 34 23 / .055) !important; }
+.workspace-main :where(.rounded-card, .rounded-panel, .rounded-2xl, .rounded-xl) { transition: transform .24s var(--ease-out), box-shadow .24s var(--ease-out), border-color .2s var(--ease-standard); }
+.workspace-main :where(.rounded-card, .rounded-panel):hover { border-color: color-mix(in srgb, var(--ui-brand) 28%, var(--ui-border)); }
+
+.workspace-main :where(button, a).motion,
+.workspace-main :where(button, a).ui-interactive { will-change: transform; }
+.workspace-main :where(button.bg-brand, button.bg-content-1, .ui-button.bg-brand) { background-image: linear-gradient(135deg, var(--ui-brand), var(--ui-brand-dark)); box-shadow: 0 8px 18px rgb(139 94 52 / .16); }
+.workspace-main :where(input, select, textarea) { border-radius: .8rem; background-color: color-mix(in srgb, var(--surface-1) 90%, var(--surface-2)); }
+.workspace-main :where(input, select, textarea):focus { box-shadow: 0 0 0 4px rgb(139 94 52 / .12); }
+.workspace-main table thead th { background: color-mix(in srgb, var(--surface-2) 86%, var(--brand-soft)); }
+.workspace-main table tbody tr { transition: transform .18s var(--ease-out), background-color .18s var(--ease-standard); }
+.workspace-main table tbody tr:hover { transform: translateX(2px); }
+
+.ui-toast, .sync-banner, .processing-card { border-radius: 1rem !important; box-shadow: 0 18px 45px rgb(46 34 23 / .16) !important; }
+[role="dialog"] > div { animation: dialog-enter .3s var(--ease-out) both; }
+
+@keyframes module-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dialog-enter { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 1023px) {
+  .sidebar-premium { width: min(86vw, 320px) !important; }
+  .workspace-main { padding-inline: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-main > *, [role="dialog"] > div { animation: none !important; }
+}
+
 /* Identidad visual unificada: carbón, piedra y acento ámbar. */
 :root {
   --canvas: #f6f4f0;

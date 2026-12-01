@@ -2199,14 +2199,16 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 .inventory-view > .overflow-hidden:first-child > div:first-child,
 .inventory-view > .overflow-hidden:first-child > .border-t,
 .inventory-view > .overflow-hidden:first-child > div:nth-child(2),
-.inventory-command-surface { background: #fff !important; border-color: #e7e5e0 !important; color: #18181b !important; box-shadow: 0 1px 2px rgb(24 24 27 / .03) !important; }
-.inventory-view > .overflow-hidden:first-child .module-page-header h1 { color: #18181b !important; }
+.inventory-command-surface { background: #fff !important; border-color: #e2e8f0 !important; color: #0f172a !important; box-shadow: 0 1px 2px rgb(15 23 42 / .04) !important; }
+.inventory-view > .overflow-hidden:first-child .module-page-header h1 { color: #0f172a !important; }
 .inventory-view > .overflow-hidden:first-child .module-page-header p,
-.inventory-view > .overflow-hidden:first-child .border-t span { color: #52525b !important; }
-.inventory-view .inventory-filter-pills > button { background: #fff !important; border-color: #d6d3ce !important; color: #52525b !important; }
+.inventory-view > .overflow-hidden:first-child .border-t span { color: #475569 !important; }
+.inventory-view .inventory-header-main { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: start !important; }
+.inventory-view-count { width: fit-content !important; min-width: 10.5rem; }
+.inventory-view .inventory-filter-pills > button { background: #fff !important; border-color: #cbd5e1 !important; color: #475569 !important; }
 .inventory-view .inventory-filter-pills > button[aria-pressed="true"], .inventory-view .inventory-filter-pills > button:hover { background: #7c4a27 !important; border-color: #7c4a27 !important; color: #fff !important; }
-.inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary { background: #f3f1ed !important; border-color: #d6d3ce !important; color: #18181b !important; }
-.inventory-command-surface .ui-button:not(.bg-brand) i { color: #854d27 !important; }
+.inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary { background: #fff !important; border-color: #e2e8f0 !important; color: #475569 !important; }
+.inventory-command-surface .ui-button:not(.bg-brand) i { color: #047857 !important; }
 .inventory-view .inventory-selection-bar { background: #fff !important; border-color: #e7e5e0 !important; }
 .login-experience aside { background: #1c1917 !important; }
 .login-experience :where(button[type="submit"], .bg-brand) { background: #7c4a27 !important; color: #fff !important; }

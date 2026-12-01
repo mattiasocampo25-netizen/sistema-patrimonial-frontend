@@ -1,14 +1,6 @@
 // b-PAC solo puede abrir una plantilla del sistema de archivos de la PC que
 // tiene conectada la impresora. La ruta se guarda únicamente en este navegador.
 export const BROTHER_TEMPLATE_KEY = 'sigep_brother_ql800_template';
-export const BROTHER_AGENT_URLS = ['https://localhost:49190', 'https://127.0.0.1:49190'];
-export const BROTHER_AGENT_URL = BROTHER_AGENT_URLS[0];
-async function firstAgentResponse(requests) {
-  const results = await Promise.allSettled(requests);
-  const fulfilled = results.find(result => result.status === 'fulfilled');
-  if (!fulfilled) throw new Error('Agente local no disponible. Iniciá SIGEP Print Agent.');
-  return fulfilled.value;
-}
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -23,27 +15,10 @@ export async function printBrotherLabel({ bien, templatePath, copies = 1 }) {
     throw new Error('La impresión Brother por USB requiere Windows.');
   }
 
-  // Camino recomendado: el agente local incluye la plantilla y evita rutas
-  // dependientes del usuario. Si no está instalado, se conserva el b-PAC web.
   const origin = window.location.hostname === 'localhost'
     ? 'https://sigep-inventario.vercel.app'
     : window.location.origin;
   const qrUrl = `${origin}/?id=${encodeURIComponent(id)}`;
-  try {
-    const agentRequest = firstAgentResponse(BROTHER_AGENT_URLS.map(url => fetch(`${url}/print`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id, qrUrl, copies, rotulo: bien.rotulo || id }),
-    })));
-    const timeout = new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error('Agente no disponible.'), { name: 'AgentTimeout' })), 1800));
-    const response = await Promise.race([agentRequest, timeout]);
-    const result = await response.json().catch(() => ({}));
-    if (response.ok && result.ok) return { qrUrl, copies, agent: true };
-    if (response.status !== 404 && result.error) throw new Error(result.error);
-  } catch (error) {
-    if (error?.name !== 'TypeError' && error?.name !== 'AbortError' && error?.name !== 'TimeoutError') throw error;
-  }
-
   // Archivo oficial de Brother copiado del SDK instalado, servido sin modificar.
   if (!path) throw new Error('Indicá la ruta local de la plantilla .lbx.');
 

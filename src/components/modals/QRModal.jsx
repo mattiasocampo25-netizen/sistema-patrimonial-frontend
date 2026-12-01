@@ -1,6 +1,6 @@
 import Dialogo from '../ui/Dialogo';
 import React, { useState, useEffect } from 'react';
-import { BROTHER_AGENT_URLS, BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
+import { BROTHER_TEMPLATE_KEY } from '../../services/brotherPrint';
 
 export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother, onConfirmPrinted, onDownloadLabel, onBulkLabelZip, onBulkSimpleZip, STYLES }) {
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -9,20 +9,9 @@ export default function QRModal({ isOpen, onClose, isBulk, bien, onPrintBrother,
   const [sentToPrinter, setSentToPrinter] = useState(false);
   const [templatePath, setTemplatePath] = useState(() => { try { return localStorage.getItem(BROTHER_TEMPLATE_KEY) || ''; } catch { return ''; } });
   const [copies, setCopies] = useState(1);
-  const [agentAvailable, setAgentAvailable] = useState(false);
+  const agentAvailable = false;
 
   useEffect(() => { setSentToPrinter(false); }, [bien?.id, isOpen]);
-  useEffect(() => {
-    if (!isOpen || isBulk) return undefined;
-    let active = true;
-    const healthRequest = Promise.allSettled(BROTHER_AGENT_URLS.map(url => fetch(`${url}/health`)))
-      .then(results => results.find(result => result.status === 'fulfilled')?.value || null);
-    const timeout = new Promise(resolve => setTimeout(() => resolve(null), 900));
-    Promise.race([healthRequest, timeout])
-      .then(response => response.ok && active && setAgentAvailable(true))
-      .catch(() => active && setAgentAvailable(false));
-    return () => { active = false; };
-  }, [isOpen, isBulk]);
   useEffect(() => {
     let mounted = true;
     if (!isOpen || !bien || isBulk) { setPreviewUrl(null); return undefined; }

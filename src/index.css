@@ -2216,9 +2216,9 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 .sidebar-premium .sidebar-profile { flex-shrink: 0 !important; border-top: 1px solid #e7e5e0 !important; background: #f3f1ed !important; }
 .sidebar-premium > nav { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; }
 .inventory-view > .overflow-hidden:first-child { position: relative !important; overflow: visible !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-.inventory-view > .overflow-hidden:first-child > div:first-child { padding: 1rem 22rem 1rem 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.inventory-view > .overflow-hidden:first-child > div:first-child { padding: 1rem 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
 .inventory-view .inventory-header { background: transparent !important; padding: 0 !important; }
-.inventory-command-surface { position: absolute !important; top: 1rem; right: 0; z-index: 60 !important; margin-top: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.inventory-command-surface { position: static !important; z-index: 60 !important; margin-top: .75rem !important; padding: .65rem .8rem !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
 .inventory-command-surface .inventory-toolbar { justify-content: flex-end !important; }
 .inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary, .inventory-export-toggle { background: #fff !important; border: 1px solid #e7e5e0 !important; color: #52525b !important; box-shadow: none !important; }
 .inventory-command-surface .ui-button:not(.bg-brand):hover, .inventory-export-toggle:hover { background: #f3f1ed !important; }
@@ -2227,7 +2227,7 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 .inventory-command-surface .inventory-actions-scroll { overflow: visible !important; }
 .inventory-command-surface .inventory-actions { display: flex; align-items: center; gap: .5rem; }
 .inventory-view .inventory-header-main { display: block !important; }
-.inventory-view .inventory-view-count { position: absolute; right: 0; top: 4.7rem; }
+.inventory-view .inventory-view-count { position: static; margin-top: .75rem; }
 @media (max-width: 900px) {
   .inventory-view > .overflow-hidden:first-child > div:first-child { padding-right: 0 !important; }
   .inventory-command-surface { position: static !important; margin-top: .75rem !important; padding: .65rem .8rem !important; background: #fff !important; border: 1px solid #e7e5e0 !important; }
@@ -2240,9 +2240,9 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 .sidebar-premium .sidebar-profile { flex-shrink: 0 !important; border-top: 1px solid #e7e5e0 !important; background: #f3f1ed !important; }
 .sidebar-premium > nav { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; }
 .inventory-view > .overflow-hidden:first-child { position: relative !important; overflow: visible !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-.inventory-view > .overflow-hidden:first-child > div:first-child { padding: 1rem 22rem 1rem 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.inventory-view > .overflow-hidden:first-child > div:first-child { padding: 1rem 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
 .inventory-view .inventory-header { background: transparent !important; padding: 0 !important; }
-.inventory-command-surface { position: absolute !important; top: 1rem; right: 0; z-index: 60 !important; margin-top: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.inventory-command-surface { position: static !important; z-index: 60 !important; margin-top: .75rem !important; padding: .65rem .8rem !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
 .inventory-command-surface .inventory-toolbar { justify-content: flex-end !important; }
 .inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary, .inventory-export-toggle { background: #fff !important; border: 1px solid #e7e5e0 !important; color: #52525b !important; box-shadow: none !important; }
 .inventory-command-surface .ui-button:not(.bg-brand):hover, .inventory-export-toggle:hover { background: #f3f1ed !important; }
@@ -2251,7 +2251,7 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 .inventory-command-surface .inventory-actions-scroll { overflow: visible !important; }
 .inventory-command-surface .inventory-actions { display: flex; align-items: center; gap: .5rem; }
 .inventory-view .inventory-header-main { display: block !important; }
-.inventory-view .inventory-view-count { position: absolute; right: 0; top: 4.7rem; }
+.inventory-view .inventory-view-count { position: static; margin-top: .75rem; }
 @media (max-width: 900px) {
   .inventory-view > .overflow-hidden:first-child > div:first-child { padding-right: 0 !important; }
   .inventory-command-surface { position: static !important; margin-top: .75rem !important; padding: .65rem .8rem !important; background: #fff !important; border: 1px solid #e7e5e0 !important; }

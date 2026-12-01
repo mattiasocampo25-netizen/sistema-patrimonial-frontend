@@ -359,7 +359,7 @@ export default function DashboardView({
                   <span className="truncate text-[10px] font-extrabold uppercase tracking-wide text-content-3">{card.label}</span>
                   <i className={'fa-solid ' + card.icono + ' text-xs ' + (card.tono === 'warn' ? 'text-amber-600 dark:text-amber-400' : 'text-brand-text')} aria-hidden="true" />
                 </span>
-                <span className="mt-2 block text-2xl font-black leading-none tabular-nums text-content-1 sm:text-3xl">{isLoading ? '…' : <AnimatedNumber value={Number(card.valor) || 0} />}</span>
+                <span className="mt-2 block text-2xl font-black leading-none tabular-nums text-content-1 sm:text-3xl">{isLoading ? <span className="inline-block h-7 w-20 animate-pulse rounded-lg bg-surface-3 align-middle" aria-label="Cargando" /> : <AnimatedNumber value={Number(card.valor) || 0} />}</span>
                 <span className="mt-2 block truncate text-[10px] font-medium text-content-3">{card.sub}</span>
                 {card.progress != null && <span className="mt-3 block h-1 overflow-hidden rounded-full bg-surface-3"><span className="block h-full rounded-full bg-brand transition-[width] duration-700" style={{ width: Number(card.progress) + '%' }} /></span>}
                 <span className="sr-only">{index === 0 ? 'Ver todos los bienes' : 'Abrir filtro de ' + card.label}</span>
@@ -418,7 +418,7 @@ export default function DashboardView({
         </section>
 
         <aside className="space-y-4">
-          <section className="rounded-panel border border-line bg-[#102d40] p-5 text-white shadow-card dark:bg-[#0f2635]" aria-label="Avance de asignación">
+          <section className="assignment-progress-card rounded-panel border border-line p-5 text-white shadow-card" aria-label="Avance de asignación">
             <div className="flex items-start justify-between gap-4">
               <div><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#e9c99e]">Responsables registrados</p><h2 className="mt-1 text-sm font-bold text-white">Avance de asignación</h2></div>
               {resumenActual?.asignados != null && totalBienesDashboard > 0 && <span className="font-display text-4xl font-black leading-none tabular-nums text-white">{Math.round(porcentajeVinculadoFuncionario)}%</span>}
@@ -426,7 +426,7 @@ export default function DashboardView({
             {resumenActual?.asignados == null || !totalBienesDashboard ? (
               <div className="mt-5 rounded-xl bg-white/10 p-4">
                 <p className="text-xs leading-relaxed text-white/85">Aún no hay datos de asignación para mostrar. Revisa los bienes sin responsable o inicia una asignación.</p>
-                <button type="button" onClick={() => irInventario(() => setFiltroPendiente('libresParaAsignar'))} className="mt-3 inline-flex h-9 items-center gap-2 rounded-control bg-white px-3 text-xs font-bold text-[#2b2118] hover:bg-[#f1e9dc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Ver bienes por asignar <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+                <button type="button" onClick={() => irInventario(() => setFiltroPendiente('libresParaAsignar'))} className="mt-3 inline-flex h-9 items-center gap-2 rounded-control bg-white px-3 text-xs font-bold text-[#075342] hover:bg-[#e8fff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Ver bienes por asignar <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
               </div>
             ) : <>
             <div className="mt-5 grid grid-cols-2 gap-2">

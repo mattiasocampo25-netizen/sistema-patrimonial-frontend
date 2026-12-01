@@ -2905,6 +2905,18 @@ body { background: var(--canvas) !important; }
 .workspace-main .rounded-panel:hover, .workspace-main .rounded-card:hover { border-color: rgb(11 105 85 / .28) !important; }
 .workspace-main .text-brand, .workspace-main .text-brand-text, .workspace-main .text-accent { color: var(--brand-text) !important; }
 .workspace-main .bg-brand-soft { background: var(--brand-soft) !important; }
+.assignment-progress-card {
+  background: linear-gradient(145deg, #0b5b4b 0%, #073d34 100%) !important;
+  border-color: rgb(167 243 208 / .18) !important;
+  box-shadow: 0 14px 28px rgb(7 83 66 / .16) !important;
+}
+.assignment-progress-card > div:first-child p { color: #9fe3c9 !important; }
+.assignment-progress-card > div:first-child h2 { color: #fff !important; }
+.assignment-progress-card [role="progressbar"] { background: rgb(255 255 255 / .18) !important; }
+.assignment-progress-card [role="progressbar"] > span { background: #a7f3d0 !important; }
+.assignment-progress-card .text-white\/60 { color: rgb(232 255 246 / .72) !important; }
+.assignment-progress-card .text-white\/85 { color: rgb(242 255 249 / .88) !important; }
+.assignment-progress-card .text-\[\#e9c99e\] { color: #a7f3d0 !important; }
 @media (max-width: 1023px) {
   .sidebar-premium { box-shadow: 18px 0 40px rgb(0 40 32 / .28) !important; }
   .workspace-main > div { padding-inline: 1rem !important; }

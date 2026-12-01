@@ -2811,3 +2811,101 @@ body { background: var(--ui-bg); color: var(--ui-ink); }
   .dashboard-stagger section[aria-label="Indicadores del inventario"] > div:last-child { grid-template-columns: 1fr !important; }
   .dashboard-stagger section[aria-label="Acciones rápidas"] > div:last-child { grid-template-columns: 1fr !important; }
 }
+/* --------------------------------------------------------------------------
+ * Patrimonio UI refresh — capa visual final
+ * Mantiene la lógica y los contratos existentes; solo eleva la presentación.
+ * -------------------------------------------------------------------------- */
+:root {
+  --canvas: #f4f8f7 !important;
+  --surface-1: #ffffff !important;
+  --surface-2: #edf6f3 !important;
+  --surface-3: #e1efeb !important;
+  --content-1: #163d34 !important;
+  --content-2: #4c6b60 !important;
+  --content-3: #7b9289 !important;
+  --line: #d9e7e2 !important;
+  --line-strong: #bdd4cc !important;
+  --brand: #0b6955 !important;
+  --brand-hover: #075342 !important;
+  --brand-soft: #dff3eb !important;
+  --brand-text: #0b604f !important;
+  --accent: #5140b4 !important;
+  --accent-soft: #eceafd !important;
+  --sidebar: #073d34 !important;
+  --sidebar-content: #f4fffb !important;
+  --sidebar-content-2: #b9d9cf !important;
+  --sidebar-content-3: #80ad9e !important;
+  --sidebar-line: rgb(190 235 220 / .16) !important;
+}
+
+body { background: var(--canvas) !important; }
+.sidebar-premium,
+.dark .sidebar-premium {
+  background: linear-gradient(180deg, #073d34 0%, #062f2a 100%) !important;
+  border: 0 !important;
+  color: var(--sidebar-content) !important;
+  box-shadow: 12px 0 32px rgb(5 54 45 / .12) !important;
+}
+.sidebar-premium > div:first-child,
+.sidebar-premium > div:last-child { border-color: rgb(190 235 220 / .14) !important; }
+.sidebar-premium nav [data-tour^="nav-"] {
+  color: var(--sidebar-content-2) !important;
+  border-radius: .8rem !important;
+  min-height: 2.8rem !important;
+}
+.sidebar-premium nav [data-tour^="nav-"]:hover {
+  background: rgb(255 255 255 / .08) !important;
+  color: #fff !important;
+  transform: translateX(3px);
+}
+.sidebar-premium nav [aria-current="page"] {
+  background: linear-gradient(90deg, rgb(123 220 185 / .22), rgb(123 220 185 / .08)) !important;
+  color: #fff !important;
+  border: 1px solid rgb(166 242 213 / .16) !important;
+  box-shadow: inset 3px 0 #87e1bb, 0 8px 20px rgb(0 0 0 / .10) !important;
+}
+.sidebar-premium nav [aria-current="page"] :is(i, span) { color: #b8f3d8 !important; }
+.sidebar-premium nav input { background: rgb(255 255 255 / .08) !important; border-color: rgb(255 255 255 / .16) !important; color: #fff !important; }
+.topbar-premium,
+.dark .topbar-premium {
+  min-height: 4.4rem !important;
+  background: rgb(255 255 255 / .90) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 8px 28px rgb(20 75 60 / .06) !important;
+}
+.workspace-main,
+.dark .workspace-main { background: var(--canvas) !important; }
+.workspace-main > div { max-width: 1680px !important; }
+.workspace-main :where(.rounded-card, .rounded-panel, .rounded-2xl, .rounded-xl, .module-page-header, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero) {
+  border-color: var(--line) !important;
+  border-radius: 1.15rem !important;
+  box-shadow: 0 8px 26px rgb(20 75 60 / .055) !important;
+}
+.workspace-main :where(button.bg-brand, button.bg-content-1, .ui-button.bg-brand, .bg-brand) {
+  background-image: linear-gradient(135deg, #0b735d, #075342) !important;
+  color: #fff !important;
+  border-color: #075342 !important;
+  box-shadow: 0 8px 18px rgb(7 83 66 / .16) !important;
+}
+.workspace-main :where(button.bg-brand, button.bg-content-1, .ui-button.bg-brand, .bg-brand):hover { filter: brightness(1.06); transform: translateY(-1px); }
+.workspace-main :where(input, select, textarea) { border-radius: .8rem !important; border-color: var(--line-strong) !important; background: var(--surface-1) !important; }
+.workspace-main :where(input, select, textarea):focus-visible { border-color: var(--brand) !important; box-shadow: 0 0 0 4px rgb(11 105 85 / .12) !important; }
+.workspace-main :where(table thead th) { background: var(--surface-2) !important; color: var(--content-2) !important; border-bottom: 1px solid var(--line) !important; font-weight: 800 !important; letter-spacing: .06em !important; }
+.workspace-main :where(table tbody tr) { border-bottom: 1px solid var(--line) !important; transition: background-color .16s ease, transform .16s ease; }
+.workspace-main :where(table tbody tr:hover td) { background: rgb(223 243 235 / .52) !important; }
+.workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero, .approval-workspace > section:first-child) {
+  background: linear-gradient(115deg, #073d34, #0d6b58) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: 0 14px 30px rgb(7 83 66 / .16) !important;
+}
+.workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero, .approval-workspace > section:first-child) :where(h1, h2, h3, p, span) { color: #f1fffa !important; }
+.workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero, .approval-workspace > section:first-child) :where(.text-content-2, .text-content-3, p) { color: #c5e6da !important; }
+.workspace-main .rounded-panel, .workspace-main .rounded-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.workspace-main .rounded-panel:hover, .workspace-main .rounded-card:hover { border-color: rgb(11 105 85 / .28) !important; }
+.workspace-main .text-brand, .workspace-main .text-brand-text, .workspace-main .text-accent { color: var(--brand-text) !important; }
+.workspace-main .bg-brand-soft { background: var(--brand-soft) !important; }
+@media (max-width: 1023px) {
+  .sidebar-premium { box-shadow: 18px 0 40px rgb(0 40 32 / .28) !important; }
+  .workspace-main > div { padding-inline: 1rem !important; }
+}

@@ -374,7 +374,7 @@ export default function BienModal({
 
     return (
         <Dialogo className={STYLES.modalOverlay} onCerrar={solicitarCierre}>
-          <div className={STYLES.modalContent + " bien-modal-dialog max-w-7xl overflow-hidden !rounded-[24px] shadow-2xl"}>
+          <div className={STYLES.modalContent + " bien-modal-dialog max-w-6xl !max-h-[94dvh] overflow-hidden !rounded-[24px] shadow-2xl"}>
 
             {/* Header */}
             <div className="bien-modal-header hero-institutional flex items-start justify-between gap-3 px-4 py-3 border-b border-white/15 text-white shrink-0 z-10 sm:items-center sm:px-5 sm:py-3">
@@ -405,17 +405,17 @@ export default function BienModal({
                 </Button>
               </div>
             )}
-            <form key={formKey} ref={bienFormRef} onSubmit={(e) => guardarConRevision(e, false)} onInputCapture={() => setHayCambiosSinGuardar(true)} onChange={() => { setHayCambiosSinGuardar(true); guardarBorrador(serializarForm(bienFormRef.current)); }} className="flex flex-col h-full overflow-hidden bg-surface-2/50 dark:bg-surface-2">
-              <div className="grid grid-cols-1 gap-2.5 overflow-y-auto p-3 custom-scrollbar sm:p-4 lg:grid-cols-3 lg:items-start [&_section]:!p-3.5">
+            <form key={formKey} ref={bienFormRef} onSubmit={(e) => guardarConRevision(e, false)} onInputCapture={() => setHayCambiosSinGuardar(true)} onChange={() => { setHayCambiosSinGuardar(true); guardarBorrador(serializarForm(bienFormRef.current)); }} className="flex min-h-0 flex-1 flex-col overflow-hidden bg-surface-2/40 dark:bg-surface-2">
+              <div className="flex-1 overflow-y-auto p-3.5 custom-scrollbar sm:p-4 space-y-3">
                 {!isOnline && (
-                  <section role="alert" className="rounded-2xl border border-amber-500/40 bg-amber-50 p-4 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
+                  <section role="alert" className="rounded-2xl border border-amber-500/40 bg-amber-50 p-3.5 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
                     <div className="flex items-start gap-3">
-                      <i className="fa-solid fa-wifi-slash mt-0.5 text-lg text-amber-600 dark:text-amber-300" aria-hidden="true" />
+                      <i className="fa-solid fa-wifi-slash mt-0.5 text-base text-amber-600 dark:text-amber-300" aria-hidden="true" />
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-sm font-extrabold">Estás sin conexión</h3>
-                        <p className="mt-1 text-xs leading-relaxed">El bien se guardará solo en este dispositivo. Otros usuarios no lo verán hasta que vuelva Internet y se complete la sincronización.</p>
-                        <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-xs font-bold">
-                          <input type="checkbox" checked={offlineConfirmado} onChange={e => setOfflineConfirmado(e.target.checked)} className="mt-0.5 h-4 w-4 accent-amber-600" />
+                        <h3 className="text-xs font-extrabold">Estás sin conexión</h3>
+                        <p className="mt-0.5 text-xs leading-relaxed">El bien se guardará solo en este dispositivo hasta que vuelva Internet.</p>
+                        <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs font-bold">
+                          <input type="checkbox" checked={offlineConfirmado} onChange={e => setOfflineConfirmado(e.target.checked)} className="h-4 w-4 accent-amber-600" />
                           <span>Entiendo que este registro quedará pendiente de sincronización.</span>
                         </label>
                       </div>
@@ -424,330 +424,336 @@ export default function BienModal({
                 )}
                 {estadoGuardado && <p role="status" className="text-label font-semibold text-ok"><i className="fa-solid fa-cloud-arrow-up mr-1.5" aria-hidden="true" />{estadoGuardado}</p>}
 
-                {/* 1. IMPUTACIÓN CONTABLE Y RÓTULO */}
-                <div id="bien-seccion-1" className="scroll-mt-24 p-5 rounded-2xl bg-surface-1 border border-line shadow-sm sm:p-6">
-                  <div className={`${SECTION.header}`}>
-                     <span className={`${SECTION.number}`}>1</span>
-                     <h3 className={`${SECTION.title}`}>Imputación y Código Patrimonial</h3>
-                  </div>
-
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                    <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Cuenta</label>
-                        <input name="cuenta" defaultValue={defecto('cuenta', bienEditing?.cuenta)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 11" />
-                    </div>
-                    <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Subcuenta</label>
-                        <input name="subcuenta" defaultValue={defecto('subcuenta', bienEditing?.subcuenta)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 01" />
-                    </div>
-                    <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Analítico 1</label>
-                        <input name="analitico1" defaultValue={defecto('analitico1', bienEditing?.analitico1)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 001" />
-                    </div>
-                    <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Analítico 2</label>
-                        <input name="analitico2" defaultValue={defecto('analitico2', bienEditing?.analitico2)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 000" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Rótulo / Código de Barra *</label>
-                    <input name="rotulo" required onBlur={(e) => validarRotulo(e.target.value)} onChange={(e) => validarRotulo(e.target.value)} defaultValue={defecto('rotulo', bienEditing?.rotulo)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 104523" />
-                      {rotuloError && (
-                        <p className="animate-fade-in mt-1.5 flex items-center gap-1.5 text-[11px] font-bold text-danger dark:text-rose-400">
-                          <i className="fa-solid fa-circle-exclamation text-[10px]"></i>{rotuloError}
-                        </p>
-                      )}
-                  </div>
-                </div>
-
-                {/* 2. IDENTIFICACIÓN FÍSICA Y ESTADO */}
-                <div id="bien-seccion-2" className="scroll-mt-24 p-5 rounded-2xl bg-surface-1 border border-line shadow-sm sm:p-6">
-                  <div className={`${SECTION.header}`}>
-                     <span className={`${SECTION.number}`}>2</span>
-                     <h3 className={`${SECTION.title}`}>Especificaciones del Activo</h3>
-                  </div>
-
-                  <div className="mb-4 relative" ref={descDropdownRef}>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Descripción General del Bien *</label>
-                    <textarea
-                      name="descripcion"
-                      required
-                      rows="2"
-                      defaultValue={defecto('descripcion', bienEditing?.descripcion)}
-                      onChange={(e) => { setDescTexto(e.target.value); setShowDescDropdown(true); }}
-                      onFocus={() => { if (normalizeStr(descTexto).length >= 3) setShowDescDropdown(true); }}
-                      className={`${STYLES.input} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
-                      placeholder="Escribe y elige una descripción similar para autocompletar cuenta y valores..."
-                    ></textarea>
-                    {showDescDropdown && sugerenciasDesc.length > 0 && (
-                      <div className="absolute left-0 right-0 top-full mt-1.5 z-30 max-h-56 overflow-y-auto rounded-card bg-surface-1 dark:bg-surface-1 border border-line dark:border-zinc-700 shadow-2xl py-1 custom-scrollbar">
-                        <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-content-3">Coincidencias — clic para autocompletar</p>
-                        {sugerenciasDesc.map(b => (
-                          <button
-                            key={b.id}
-                            type="button"
-                            onClick={() => handleSelectDescripcion(b)}
-                            className="w-full text-left px-4 py-2.5 hover:bg-surface-2 dark:hover:bg-surface-1/5 transition-colors cursor-pointer"
-                          >
-                            <span className="block text-xs font-bold text-content-1 dark:text-zinc-100 truncate">{b.descripcion}</span>
-                            <span className="block text-[11px] text-content-3 dark:text-content-3 mt-0.5 font-mono">
-                              {[b.cuenta, b.subcuenta, b.analitico1, b.analitico2].filter(Boolean).join(' · ')}{b.valorUnitario ? ` · Gs. ${b.valorUnitario}` : ''}
-                            </span>
-                          </button>
-                        ))}
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-stretch">
+                  {/* COLUMNA IZQUIERDA */}
+                  <div className="flex flex-col gap-3">
+                    {/* 1. IMPUTACIÓN CONTABLE Y RÓTULO */}
+                    <div id="bien-seccion-1" className="rounded-2xl border border-line bg-surface-1 p-3.5 shadow-xs sm:p-4">
+                      <div className={`${SECTION.header} !mb-2.5`}>
+                        <span className={`${SECTION.number}`}>1</span>
+                        <h3 className={`${SECTION.title}`}>Imputación y Código Patrimonial</h3>
                       </div>
-                    )}
-                    {bienesParecidos.length > 0 && (
-                      <div role="status" className="mt-2 rounded-control border border-warn/25 bg-warn-soft px-3 py-2.5 text-label text-warn">
-                        <p className="font-bold"><i className="fa-solid fa-copy mr-1.5" aria-hidden="true" />Puede haber registros similares</p>
-                        <ul className="mt-1.5 space-y-1 text-content-2">
-                          {bienesParecidos.map(({ bien, razones }) => <li key={bien.id} className="flex flex-wrap gap-x-1"><span className="font-mono font-bold">{bien.rotulo || 'Sin rótulo'}</span><span>{bien.descripcion}</span><span className="text-content-3">({razones.join(', ')})</span></li>)}
-                        </ul>
-                        <p className="mt-1 text-content-3">Confirma que no sea el mismo bien antes de guardarlo.</p>
-                      </div>
-                    )}
-                  </div>
 
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Estado de Conservación</label>
-                    <FiltroCombo
-                      name="estadoConservacion"
-                      valor={estadoConservacionTexto}
-                      onElegir={setEstadoConservacionTexto}
-                      opciones={ESTADOS_CONSERVACION}
-                      etiquetaTodos="Estado"
-                      titulo="Estado de conservación"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-4 rounded-2xl border border-line bg-surface-1 p-4 dark:bg-surface-1/40">
-                  <label htmlFor="bien-observaciones" className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3">
-                    <i className="fa-solid fa-clipboard-list text-brand-text" aria-hidden="true" /> Observaciones del bien
-                  </label>
-                  <textarea
-                    id="bien-observaciones"
-                    name="observaciones"
-                    rows={2}
-                    maxLength={2000}
-                    defaultValue={defecto('observaciones', bienEditing?.observaciones || '')}
-                    onChange={event => setObservacionesTexto(event.target.value)}
-                    className={`${STYLES.input} min-h-24 resize-y leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
-                    placeholder="Describe el estado o cualquier detalle útil. Ej.: pantalla rota, requiere reparación, falta un accesorio..."
-                  />
-                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-content-3">Se verá en Inventario y se incluirá en el FC-03. Escribe solo lo observado, por ejemplo: “pantalla rota” o “falta cable”.</p><span className="shrink-0 text-[10px] tabular-nums text-content-3">{observacionesTexto.length}/2000</span></div>
-                </div>
-
-                <section className="rounded-card border border-brand/25 bg-gradient-to-br from-brand-soft/55 to-surface-1 p-4 sm:p-5 dark:from-brand/10 dark:to-surface-1/40" aria-labelledby="bien-componentes-titulo">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-text"><i className="fa-solid fa-cubes-stacked" aria-hidden="true" /></span>
-                      <div><h3 id="bien-componentes-titulo" className="text-sm font-extrabold text-content-1">Piezas y conjuntos</h3><p className="mt-1 max-w-2xl text-xs leading-relaxed text-content-3">Para muebles en juego o equipos con partes que pueden tener distinta ubicación y encargado. El rótulo y FC-10 siguen siendo del bien principal.</p></div>
-                    </div>
-                      <label className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${tieneComponentes ? 'border-brand/30 bg-brand-soft text-brand-text' : 'border-line bg-surface-1 text-content-2'}`}><input type="checkbox" name="tieneComponentes" checked={tieneComponentes} onChange={event => { const activo = event.target.checked; setHayCambiosSinGuardar(true); setTieneComponentes(activo); if (activo && componentes.length === 0) setComponentes([{ id: `componente-${Date.now()}`, nombre: '', cantidad: 1, ubicacion: '', funcionario: '', estadoConservacion: '', observaciones: '' }]); guardarBorradorDespuesDeCambio(); }} className="h-4 w-4 rounded border-line-strong text-brand-text focus:ring-brand/20" />Este bien tiene piezas</label>
-                  </div>
-                  <input type="hidden" name="componentes" value={tieneComponentes ? JSON.stringify(componentes) : '[]'} readOnly />
-                  {tieneComponentes && <div className="mt-4 space-y-3">
-                    <input type="hidden" name="cantidadComponentes" value={componentes.length} readOnly />
-                    {errorComponentes && <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-xs font-semibold text-danger">{errorComponentes}</p>}
-                    {componentes.map((componente, indice) => <article key={componente.id} className="rounded-xl border border-line bg-surface-1 p-3.5 shadow-sm sm:p-4">
-                      <div className="mb-3 flex items-center justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[11px] font-black text-brand-text">{indice + 1}</span>
-                          <div className="min-w-0"><p className="text-xs font-extrabold text-content-1">Pieza {indice + 1}{componente.nombre ? ` · ${componente.nombre}` : ''}</p><p className="mt-0.5 truncate text-[10px] text-content-3">{componente.ubicacion || ubicacionTexto || 'Usa la ubicación del bien'} · {componente.funcionario || custodioTexto || 'Usa el responsable del bien'}</p></div>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
+                        <div>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Cuenta</label>
+                          <input name="cuenta" defaultValue={defecto('cuenta', bienEditing?.cuenta)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 11" />
                         </div>
-                        <button type="button" onClick={() => { setHayCambiosSinGuardar(true); setComponentes(prev => prev.filter((_, i) => i !== indice)); guardarBorradorDespuesDeCambio(); }} className="rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-danger hover:bg-danger-soft" aria-label={`Quitar pieza ${indice + 1}`}><i className="fa-solid fa-trash-can mr-1.5" aria-hidden="true" />Quitar</button>
-                      </div>
-                      <input type="hidden" name={`componente_${indice}_id`} value={componente.id} readOnly />
-                      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_130px]">
-                        <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">¿Qué pieza es?<input required maxLength={100} name={`componente_${indice}_nombre`} value={componente.nombre} onChange={event => actualizarComponente(indice, { nombre: event.target.value })} className={`${STYLES.input} mt-1.5 normal-case tracking-normal`} placeholder="Ej.: Silla, mesa, sofá" /></label>
-                        <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">¿Cuántas?<input required type="number" min="1" max="999" name={`componente_${indice}_cantidad`} value={componente.cantidad} onChange={event => actualizarComponente(indice, { cantidad: event.target.value })} className={`${STYLES.input} mt-1.5 normal-case tracking-normal`} /></label>
-                      </div>
-                      <details className="mt-3 rounded-lg border border-line/80 bg-surface-2/60 px-3 py-2.5" open={Boolean(componente.ubicacion || componente.funcionario || componente.estadoConservacion || componente.observaciones)}>
-                        <summary className="flex cursor-pointer list-none items-center gap-2 text-[11px] font-bold text-content-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-location-dot text-brand-text" aria-hidden="true" />Ubicación y responsable <span className="ml-auto text-[10px] font-medium text-content-3">Opcional</span></summary>
-                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">Ubicación de esta pieza<input maxLength={160} name={`componente_${indice}_ubicacion`} value={componente.ubicacion} onChange={event => actualizarComponente(indice, { ubicacion: event.target.value })} className={`${STYLES.input} mt-1.5 normal-case tracking-normal`} placeholder={ubicacionTexto || 'Vacío = usa la ubicación del bien'} /></label>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">Funcionario encargado<FiltroCombo name={`componente_${indice}_funcionario`} valor={funcionariosPadron.find(f => componente.funcionarioDoc && String(f.cedula || '') === componente.funcionarioDoc && normalizeStr(f.nombre) === normalizeStr(componente.funcionario))?.id || funcionariosPadron.find(f => normalizeStr(f.nombre) === normalizeStr(componente.funcionario))?.id || ''} opciones={funcionariosPadron.filter(f => f.id && f.nombre).map(f => ({ value: String(f.id), label: `${f.nombre} · CI ${f.cedula || 'sin registrar'}${f.ubicacion ? ` · ${f.ubicacion}` : ''}` }))} onElegir={valor => { const f = funcionariosPadron.find(item => String(item.id) === String(valor)); actualizarComponente(indice, f ? { funcionario: f.nombre, funcionarioDoc: String(f.cedula || ''), ubicacion: f.ubicacion || '' } : { funcionario: '', funcionarioDoc: '' }); }} etiquetaTodos="Usar responsable del bien" titulo={`Funcionario encargado de la pieza ${indice + 1}`} ancho="w-full" /><span className="mt-1 block normal-case font-medium tracking-normal">Al seleccionar se completa la ubicación del funcionario; puedes modificarla.</span></label>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-content-3 sm:col-span-2">Observación de esta pieza<textarea maxLength={300} name={`componente_${indice}_observaciones`} value={componente.observaciones} onChange={event => actualizarComponente(indice, { observaciones: event.target.value })} className={`${STYLES.input} mt-1.5 min-h-16 resize-y normal-case tracking-normal`} placeholder="Ej.: respaldo flojo, falta un accesorio…" /></label>
+                        <div>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Subcuenta</label>
+                          <input name="subcuenta" defaultValue={defecto('subcuenta', bienEditing?.subcuenta)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 01" />
                         </div>
-                      </details>
-                    </article>)}
-                    <button type="button" onClick={() => { setHayCambiosSinGuardar(true); setComponentes(prev => [...prev, { id: `componente-${Date.now()}-${prev.length}`, nombre: '', cantidad: 1, ubicacion: '', funcionario: '', estadoConservacion: '', observaciones: '' }]); guardarBorradorDespuesDeCambio(); }} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-brand/30 bg-surface-1 px-4 text-xs font-bold text-brand-text shadow-sm hover:bg-brand-soft"><i className="fa-solid fa-plus" aria-hidden="true" />Agregar otra pieza o grupo</button>
-                    <p className="text-[10px] leading-relaxed text-content-3">Si una pieza comparte ubicación y responsable con el bien, déjalos vacíos. Para piezas del mismo tipo en lugares distintos, registra un grupo separado.</p>
-                  </div>}
-                  {!tieneComponentes && <p className="mt-3 text-[11px] text-content-3">Desactivado para bienes individuales. No cambia la forma actual de registrar bienes simples.</p>}
-                </section>
-
-                {/* 3. VALORIZACIÓN Y CONTABILIDAD */}
-                <div id="bien-seccion-3" className="scroll-mt-24 p-5 rounded-2xl bg-surface-1 border border-line shadow-sm sm:p-6">
-                  <div className={`${SECTION.header}`}>
-                     <span className={`${SECTION.number}`}>3</span>
-                     <h3 className={`${SECTION.title}`}>Valor y Fecha de Incorporación</h3>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Valor de Adquisición (Gs.)</label>
-                        <input type="text" inputMode="numeric" name="valorUnitario" defaultValue={defecto('valorUnitario', bienEditing?.valorUnitario) ? formatearMiles(defecto('valorUnitario', bienEditing?.valorUnitario)) : ''} onInput={(e) => { e.target.value = formatearMiles(e.target.value); }} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 1.500.000" />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-1">Fecha de Adquisición</label>
-                        <input type="date" name="fechaAdquisicion" defaultValue={toInputDateFormat(bienEditing?.fechaAdquisicion)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}  onBlur={(e) => validarFecha(e.target.value)}/>
-                        {fechaAviso && (<p className="animate-fade-in mt-0.5 flex items-center gap-1 text-[10px] font-bold text-warn dark:text-amber-400"><i className="fa-solid fa-triangle-exclamation text-[9px]"></i>{fechaAviso}</p>)}
-                    </div>
-                    <div className="flex flex-col">
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-1">Vida Útil (Años)</label>
-                        <input type="number" name="vidaUtil" defaultValue={defecto('vidaUtil', bienEditing?.vidaUtil)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 5 o 10" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. ASIGNACIÓN, CUSTODIA Y UBICACIÓN */}
-                <div id="bien-seccion-4" className="scroll-mt-24 p-5 rounded-2xl bg-surface-1 border border-line shadow-sm sm:p-6">
-                  <div className={`${SECTION.header} justify-between`}>
-                      <div className="flex items-center gap-2">
-                         <span className={`${SECTION.number}`}>4</span>
-                         <h3 className={`${SECTION.title}`}>Custodio y Ubicación</h3>
+                        <div>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Analítico 1</label>
+                          <input name="analitico1" defaultValue={defecto('analitico1', bienEditing?.analitico1)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 001" />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Analítico 2</label>
+                          <input name="analitico2" defaultValue={defecto('analitico2', bienEditing?.analitico2)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 000" />
+                        </div>
                       </div>
 
-                      <label className="flex items-center gap-2 text-xs font-semibold text-content-2 dark:text-content-3 cursor-pointer">
-                        <input type="checkbox" name="hasQR" defaultChecked={restaurado ? restaurado.hasQR === 'on' : bienEditing?.hasQR} className="h-4 w-4 rounded border-line-strong text-brand-text focus:ring-brand/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" />
-                        <span>Etiqueta QR Impresa</span>
-                      </label>
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Rótulo / Código de Barra *</label>
+                        <input name="rotulo" required onBlur={(e) => validarRotulo(e.target.value)} onChange={(e) => validarRotulo(e.target.value)} defaultValue={defecto('rotulo', bienEditing?.rotulo)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 104523" />
+                        {rotuloError && (
+                          <p className="animate-fade-in mt-1 flex items-center gap-1.5 text-[11px] font-bold text-danger dark:text-rose-400">
+                            <i className="fa-solid fa-circle-exclamation text-[10px]"></i>{rotuloError}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* 3. VALORIZACIÓN Y CONTABILIDAD */}
+                    <div id="bien-seccion-3" className="rounded-2xl border border-line bg-surface-1 p-3.5 shadow-xs sm:p-4">
+                      <div className={`${SECTION.header} !mb-2.5`}>
+                        <span className={`${SECTION.number}`}>3</span>
+                        <h3 className={`${SECTION.title}`}>Valor y Fecha de Incorporación</h3>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Valor de Adquisición (Gs.)</label>
+                          <input type="text" inputMode="numeric" name="valorUnitario" defaultValue={defecto('valorUnitario', bienEditing?.valorUnitario) ? formatearMiles(defecto('valorUnitario', bienEditing?.valorUnitario)) : ''} onInput={(e) => { e.target.value = formatearMiles(e.target.value); }} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 1.500.000" />
+                        </div>
+                        <div className="flex flex-col">
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Fecha de Adquisición</label>
+                          <input type="date" name="fechaAdquisicion" defaultValue={toInputDateFormat(bienEditing?.fechaAdquisicion)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} onBlur={(e) => validarFecha(e.target.value)} />
+                          {fechaAviso && (<p className="animate-fade-in mt-0.5 flex items-center gap-1 text-[10px] font-bold text-warn dark:text-amber-400"><i className="fa-solid fa-triangle-exclamation text-[9px]"></i>{fechaAviso}</p>)}
+                        </div>
+                        <div className="flex flex-col">
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Vida Útil (Años)</label>
+                          <input type="number" name="vidaUtil" defaultValue={defecto('vidaUtil', bienEditing?.vidaUtil)} className={`${STYLES.input} tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Ej: 5 o 10" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* OBSERVACIONES */}
+                    <div className="flex flex-1 flex-col justify-between rounded-2xl border border-line bg-surface-1 p-3.5 shadow-xs sm:p-4">
+                      <div className="flex flex-1 flex-col">
+                        <label htmlFor="bien-observaciones" className="mb-1.5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-content-3">
+                          <i className="fa-solid fa-clipboard-list text-brand-text" aria-hidden="true" /> Observaciones del bien
+                        </label>
+                        <textarea
+                          id="bien-observaciones"
+                          name="observaciones"
+                          rows={2}
+                          maxLength={2000}
+                          defaultValue={defecto('observaciones', bienEditing?.observaciones || '')}
+                          onChange={event => setObservacionesTexto(event.target.value)}
+                          className={`${STYLES.input} flex-1 min-h-[64px] resize-none leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+                          placeholder="Describe el estado o cualquier detalle útil. Ej.: pantalla rota, requiere reparación, falta un accesorio..."
+                        />
+                      </div>
+                      <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <p className="text-[10px] text-content-3">Se incluye en Inventario y FC-03.</p>
+                        <span className="shrink-0 text-[10px] tabular-nums text-content-3">{observacionesTexto.length}/2000</span>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="mb-4">
-                    <div className="relative" ref={custodioDropdownRef}>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Funcionario responsable</label>
-                        <p className="mb-2 text-[11px] leading-relaxed text-content-3">Busca por nombre o cédula. Al seleccionarlo se completan sus datos.</p>
-                        <input
+                  {/* COLUMNA DERECHA */}
+                  <div className="flex flex-col gap-3">
+                    {/* 2. IDENTIFICACIÓN FÍSICA Y ESTADO */}
+                    <div id="bien-seccion-2" className="rounded-2xl border border-line bg-surface-1 p-3.5 shadow-xs sm:p-4">
+                      <div className={`${SECTION.header} !mb-2.5`}>
+                        <span className={`${SECTION.number}`}>2</span>
+                        <h3 className={`${SECTION.title}`}>Especificaciones del Activo</h3>
+                      </div>
+
+                      <div className="mb-2.5 relative" ref={descDropdownRef}>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Descripción General del Bien *</label>
+                        <textarea
+                          name="descripcion"
+                          required
+                          rows={2}
+                          defaultValue={defecto('descripcion', bienEditing?.descripcion)}
+                          onChange={(e) => { setDescTexto(e.target.value); setShowDescDropdown(true); }}
+                          onFocus={() => { if (normalizeStr(descTexto).length >= 3) setShowDescDropdown(true); }}
+                          className={`${STYLES.input} resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+                          placeholder="Escribe y elige una descripción similar para autocompletar..."
+                        ></textarea>
+                        {showDescDropdown && sugerenciasDesc.length > 0 && (
+                          <div className="absolute left-0 right-0 top-full mt-1.5 z-30 max-h-56 overflow-y-auto rounded-card bg-surface-1 dark:bg-surface-1 border border-line dark:border-zinc-700 shadow-2xl py-1 custom-scrollbar">
+                            <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-content-3">Coincidencias — clic para autocompletar</p>
+                            {sugerenciasDesc.map(b => (
+                              <button
+                                key={b.id}
+                                type="button"
+                                onClick={() => handleSelectDescripcion(b)}
+                                className="w-full text-left px-4 py-2.5 hover:bg-surface-2 dark:hover:bg-surface-1/5 transition-colors cursor-pointer"
+                              >
+                                <span className="block text-xs font-bold text-content-1 dark:text-zinc-100 truncate">{b.descripcion}</span>
+                                <span className="block text-[11px] text-content-3 mt-0.5 font-mono">
+                                  {[b.cuenta, b.subcuenta, b.analitico1, b.analitico2].filter(Boolean).join(' · ')}{b.valorUnitario ? ` · Gs. ${b.valorUnitario}` : ''}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        {bienesParecidos.length > 0 && (
+                          <div role="status" className="mt-2 rounded-control border border-warn/25 bg-warn-soft px-3 py-1.5 text-[11px] text-warn">
+                            <p className="font-bold"><i className="fa-solid fa-copy mr-1.5" aria-hidden="true" />Posible registro similar: <span className="font-mono">{bienesParecidos[0]?.bien?.rotulo || 'S/R'}</span></p>
+                          </div>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Estado de Conservación</label>
+                        <FiltroCombo
+                          name="estadoConservacion"
+                          valor={estadoConservacionTexto}
+                          onElegir={setEstadoConservacionTexto}
+                          opciones={ESTADOS_CONSERVACION}
+                          etiquetaTodos="Estado"
+                          titulo="Estado de conservación"
+                        />
+                      </div>
+                    </div>
+
+                    {/* 4. ASIGNACIÓN, CUSTODIA Y UBICACIÓN */}
+                    <div id="bien-seccion-4" className="flex flex-1 flex-col justify-between rounded-2xl border border-line bg-surface-1 p-3.5 shadow-xs sm:p-4">
+                      <div>
+                        <div className={`${SECTION.header} !mb-2.5 justify-between`}>
+                          <div className="flex items-center gap-2">
+                            <span className={`${SECTION.number}`}>4</span>
+                            <h3 className={`${SECTION.title}`}>Custodio y Ubicación</h3>
+                          </div>
+
+                          <label className="flex items-center gap-2 text-xs font-semibold text-content-2 cursor-pointer">
+                            <input type="checkbox" name="hasQR" defaultChecked={restaurado ? restaurado.hasQR === 'on' : bienEditing?.hasQR} className="h-4 w-4 rounded border-line-strong text-brand-text focus:ring-brand/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" />
+                            <span>Etiqueta QR Impresa</span>
+                          </label>
+                        </div>
+
+                        <div className="mb-2.5 relative" ref={custodioDropdownRef}>
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3">Funcionario responsable</label>
+                            {custodioTexto && <button type="button" onClick={() => {
+                              setHayCambiosSinGuardar(true);
+                              setCustodioTexto('');
+                              setShowCustodioDropdown(false);
+                              const form = bienFormRef.current;
+                              if (form?.elements['funcionarioDoc']) form.elements['funcionarioDoc'].value = '';
+                              if (form?.elements['funcionarioCargo']) form.elements['funcionarioCargo'].value = '';
+                            }} className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-semibold text-danger hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                              <i className="fa-solid fa-user-minus" aria-hidden="true" /> Quitar
+                            </button>}
+                          </div>
+                          <input
                             name="funcionario"
                             value={custodioTexto}
                             onChange={handleCustodioChange}
                             onFocus={() => setShowCustodioDropdown(true)}
                             className={`${STYLES.input} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
-                            placeholder="Escribe un nombre o número de cédula..."
+                            placeholder="Busca por nombre o número de cédula..."
                             autoComplete="off"
-                        />
-                        {custodioTexto && <button type="button" onClick={() => {
-                            setHayCambiosSinGuardar(true);
-                            setCustodioTexto('');
-                            setShowCustodioDropdown(false);
-                            const form = bienFormRef.current;
-                            if (form?.elements['funcionarioDoc']) form.elements['funcionarioDoc'].value = '';
-                            if (form?.elements['funcionarioCargo']) form.elements['funcionarioCargo'].value = '';
-                        }} className="mt-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-danger hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                            <i className="fa-solid fa-user-minus" aria-hidden="true" /> Quitar responsable
-                        </button>}
+                          />
 
-                        {/* Custom Dropdown Custodios */}
-                        {showCustodioDropdown && (
+                          {/* Custom Dropdown Custodios */}
+                          {showCustodioDropdown && (
                             <div className="absolute left-0 right-0 top-full mt-2 z-[80] max-h-52 overflow-y-auto rounded-2xl bg-surface-1 border border-line shadow-xl py-1 custom-scrollbar">
-                                <p className="sticky top-0 z-10 border-b border-line bg-surface-1 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-content-3">{custodioTexto.trim() ? `${filteredCustodios.length} coincidencia${filteredCustodios.length === 1 ? '' : 's'}` : 'Funcionarios de la dependencia'}</p>
-                                {filteredCustodios.map((f) => (
-                                    <button
-                                        type="button"
-                                        key={f.id || f.cedula}
-                                        onClick={() => handleSelectCustodio(f)}
-                                        className="w-full text-left px-4 py-3 hover:bg-brand-soft/50 transition-colors flex items-center gap-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                                    >
-                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-sm font-black text-brand-text">{(f.nombre || '?').trim().charAt(0).toUpperCase()}</span>
-                                        <div className="min-w-0 flex-1 pr-2">
-                                            <p className="text-xs font-bold text-content-1 group-hover:text-brand-text truncate">
-                                                {f.nombre}
-                                            </p>
-                                            <p className="text-[10px] text-content-3 truncate mt-0.5">
-                                                {f.cargo || 'Funcionario'} · {f.ubicacion || 'Sin departamento'}
-                                            </p>
-                                        </div>
-                                        <span className="shrink-0 rounded-lg border border-line bg-surface-2 px-2 py-1 text-[10px] font-mono tabular-nums text-content-2">CI {f.cedula || 'S/C'}</span>
-                                    </button>
-                                ))}
-                                {filteredCustodios.length === 0 && <p role="status" className="px-4 py-5 text-center text-xs font-medium text-content-3">No hay coincidencias. Prueba con otras palabras o la cédula.</p>}
+                              <p className="sticky top-0 z-10 border-b border-line bg-surface-1 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-content-3">{custodioTexto.trim() ? `${filteredCustodios.length} coincidencia${filteredCustodios.length === 1 ? '' : 's'}` : 'Funcionarios de la dependencia'}</p>
+                              {filteredCustodios.map((f) => (
+                                <button
+                                  type="button"
+                                  key={f.id || f.cedula}
+                                  onClick={() => handleSelectCustodio(f)}
+                                  className="w-full text-left px-4 py-3 hover:bg-brand-soft/50 transition-colors flex items-center gap-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                                >
+                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-sm font-black text-brand-text">{(f.nombre || '?').trim().charAt(0).toUpperCase()}</span>
+                                  <div className="min-w-0 flex-1 pr-2">
+                                    <p className="text-xs font-bold text-content-1 group-hover:text-brand-text truncate">
+                                      {f.nombre}
+                                    </p>
+                                    <p className="text-[10px] text-content-3 truncate mt-0.5">
+                                      {f.cargo || 'Funcionario'} · {f.ubicacion || 'Sin departamento'}
+                                    </p>
+                                  </div>
+                                  <span className="shrink-0 rounded-lg border border-line bg-surface-2 px-2 py-1 text-[10px] font-mono tabular-nums text-content-2">CI {f.cedula || 'S/C'}</span>
+                                </button>
+                              ))}
+                              {filteredCustodios.length === 0 && <p role="status" className="px-4 py-5 text-center text-xs font-medium text-content-3">No hay coincidencias. Prueba con otras palabras o la cédula.</p>}
                             </div>
-                        )}
-                    </div>
-                  </div>
+                          )}
+                        </div>
 
-                  {permitirCustodioAlternativo && <section className="mb-4 rounded-card border border-info/20 bg-info-soft/40 p-4" aria-label="Responsable alternativo por turnos">
-                    <div className="mb-3 flex items-start gap-2">
-                      <i className="fa-solid fa-people-arrows mt-0.5 text-info" aria-hidden="true" />
-                      <div>
-                        <p className="text-xs font-bold text-content-1">Responsable alternativo por turnos <span className="font-medium text-content-3">(opcional)</span></p>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-content-2">Para bienes compartidos en distintos turnos de una facultad. El FC-10 y la responsabilidad principal siguen a nombre del custodio designado arriba; este dato alternativo no genera otro FC-10.</p>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_180px]">
-                      <div className="relative" ref={alternativoDropdownRef}>
-                        <label htmlFor="funcionarioAlternativo" className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-content-3">Funcionario del otro turno</label>
-                        <input id="funcionarioAlternativo" name="funcionarioAlternativo" value={custodioAlternativoTexto} onChange={handleAlternativoChange} onFocus={() => setShowAlternativoDropdown(true)} autoComplete="off" className={`${STYLES.input} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Escribe o selecciona funcionario…" />
-                        {showAlternativoDropdown && <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-card border border-line bg-surface-1 py-1 shadow-2xl">
-                          {filteredAlternativos.map(f => <button key={f.id || f.cedula || f.nombre} type="button" onClick={() => handleSelectCustodioAlternativo(f)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                            <span className="min-w-0"><span className="block truncate text-xs font-semibold text-content-1">{f.nombre}</span><span className="block truncate text-[10px] text-content-3">{f.cargo || 'Funcionario'}</span></span>
-                            {f.cedula && <span className="shrink-0 font-mono text-[10px] text-content-3">{f.cedula}</span>}
-                          </button>)}
-                          {filteredAlternativos.length === 0 && <p role="status" className="px-3 py-3 text-center text-[11px] font-medium text-content-3">No hay coincidencias. Prueba con otras palabras o la cédula.</p>}
+                        {permitirCustodioAlternativo && <div className="mb-2.5 rounded-card border border-info/20 bg-info-soft/40 p-2.5" aria-label="Responsable alternativo por turnos">
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_140px]">
+                            <div className="relative" ref={alternativoDropdownRef}>
+                              <label htmlFor="funcionarioAlternativo" className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-content-3">Otro turno (opcional)</label>
+                              <input id="funcionarioAlternativo" name="funcionarioAlternativo" value={custodioAlternativoTexto} onChange={handleAlternativoChange} onFocus={() => setShowAlternativoDropdown(true)} autoComplete="off" className={`${STYLES.input} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Funcionario del otro turno…" />
+                              {showAlternativoDropdown && <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-card border border-line bg-surface-1 py-1 shadow-2xl">
+                                {filteredAlternativos.map(f => <button key={f.id || f.cedula || f.nombre} type="button" onClick={() => handleSelectCustodioAlternativo(f)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                                  <span className="min-w-0"><span className="block truncate text-xs font-semibold text-content-1">{f.nombre}</span><span className="block truncate text-[10px] text-content-3">{f.cargo || 'Funcionario'}</span></span>
+                                  {f.cedula && <span className="shrink-0 font-mono text-[10px] text-content-3">{f.cedula}</span>}
+                                </button>)}
+                                {filteredAlternativos.length === 0 && <p role="status" className="px-3 py-3 text-center text-[11px] font-medium text-content-3">No hay coincidencias.</p>}
+                              </div>}
+                            </div>
+                            <div>
+                              <label htmlFor="funcionarioAlternativoDoc" className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-content-3">C.I. alternativo</label>
+                              <input id="funcionarioAlternativoDoc" name="funcionarioAlternativoDoc" defaultValue={defecto('funcionarioAlternativoDoc', bienEditing?.funcionarioAlternativoDoc)} readOnly className={`${STYLES.input} tabular-nums bg-surface-3 text-content-3`} placeholder="Auto" />
+                            </div>
+                            <input name="funcionarioAlternativoCargo" type="hidden" defaultValue={defecto('funcionarioAlternativoCargo', bienEditing?.funcionarioAlternativoCargo)} />
+                          </div>
                         </div>}
                       </div>
-                      <div>
-                        <label htmlFor="funcionarioAlternativoDoc" className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-content-3">C.I. alternativo</label>
-                        <input id="funcionarioAlternativoDoc" name="funcionarioAlternativoDoc" defaultValue={defecto('funcionarioAlternativoDoc', bienEditing?.funcionarioAlternativoDoc)} readOnly className={`${STYLES.input} tabular-nums bg-surface-3 text-content-3`} placeholder="Auto-completado" />
-                      </div>
-                      <input name="funcionarioAlternativoCargo" type="hidden" defaultValue={defecto('funcionarioAlternativoCargo', bienEditing?.funcionarioAlternativoCargo)} />
-                    </div>
-                  </section>}
 
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                    <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">C.I. del custodio</label>
-                        <input name="funcionarioDoc" defaultValue={defecto('funcionarioDoc', bienEditing?.funcionarioDoc)} readOnly className={`${STYLES.input} tabular-nums bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Se completa al elegir" />
-                    </div>
-                    <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Cargo Funcional</label>
-                        <input name="funcionarioCargo" defaultValue={defecto('funcionarioCargo', bienEditing?.funcionarioCargo)} readOnly className={`${STYLES.input} bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Se completa al elegir" />
-                    </div>
-                    <div className="relative" ref={ubicacionDropdownRef}>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2">Ubicación Operativa</label>
-                        <input
+                      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+                        <div>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">C.I. del custodio</label>
+                          <input name="funcionarioDoc" defaultValue={defecto('funcionarioDoc', bienEditing?.funcionarioDoc)} readOnly className={`${STYLES.input} tabular-nums bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Auto" />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Cargo Funcional</label>
+                          <input name="funcionarioCargo" defaultValue={defecto('funcionarioCargo', bienEditing?.funcionarioCargo)} readOnly className={`${STYLES.input} bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Auto" />
+                        </div>
+                        <div className="relative" ref={ubicacionDropdownRef}>
+                          <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Ubicación Operativa</label>
+                          <input
                             name="ubicacion"
                             value={ubicacionTexto}
                             onChange={(e) => {
-                                setUbicacionTexto(e.target.value);
-                                setShowUbicacionDropdown(true);
+                              setUbicacionTexto(e.target.value);
+                              setShowUbicacionDropdown(true);
                             }}
                             onFocus={() => setShowUbicacionDropdown(true)}
                             className={`${STYLES.input} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
-                            placeholder="Oficina / Laboratorio..."
+                            placeholder="Oficina / Sala..."
                             autoComplete="off"
-                        />
+                          />
 
-                        {/* Custom Dropdown Ubicaciones */}
-                        {showUbicacionDropdown && filteredUbicaciones.length > 0 && (
-                            <div className="absolute left-0 right-0 top-full mt-2 z-[80] max-h-44 overflow-y-auto rounded-card bg-surface-1 dark:bg-surface-1 border border-line dark:border-zinc-800 shadow-xl py-1 divide-y divide-zinc-100 dark:divide-zinc-800/50">
-                                {filteredUbicaciones.map((ub) => (
-                                    <button
-                                        type="button"
-                                        key={ub}
-                                        onClick={() => handleSelectUbicacion(ub)}
-                                        className="w-full text-left px-4 py-2.5 hover:bg-surface-3 dark:hover:bg-surface-3/80 transition-colors flex items-center justify-between cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                                    >
-                                        <p className="text-xs font-bold text-content-1 dark:text-zinc-100 group-hover:text-brand-text dark:group-hover:text-blue-400 truncate">
-                                            {ub}
-                                        </p>
-                                        <i className="fa-solid fa-location-dot text-[10px] text-content-3 group-hover:text-brand-text"></i>
-                                    </button>
-                                ))}
+                          {/* Custom Dropdown Ubicaciones */}
+                          {showUbicacionDropdown && filteredUbicaciones.length > 0 && (
+                            <div className="absolute left-0 right-0 bottom-full mb-1.5 z-[80] max-h-44 overflow-y-auto rounded-card bg-surface-1 dark:bg-surface-1 border border-line shadow-xl py-1 divide-y divide-line/60">
+                              {filteredUbicaciones.map((ub) => (
+                                <button
+                                  type="button"
+                                  key={ub}
+                                  onClick={() => handleSelectUbicacion(ub)}
+                                  className="w-full text-left px-3.5 py-2 hover:bg-surface-3 transition-colors flex items-center justify-between cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                                >
+                                  <p className="text-xs font-bold text-content-1 group-hover:text-brand-text truncate">{ub}</p>
+                                  <i className="fa-solid fa-location-dot text-[10px] text-content-3 group-hover:text-brand-text"></i>
+                                </button>
+                              ))}
                             </div>
-                        )}
+                          )}
+                        </div>
+                      </div>
                     </div>
+
+                    {/* PIEZAS Y CONJUNTOS COMPACTO */}
+                    <section className="rounded-2xl border border-brand/20 bg-brand-soft/35 p-3 shadow-xs" aria-labelledby="bien-componentes-titulo">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-text"><i className="fa-solid fa-cubes-stacked text-xs" aria-hidden="true" /></span>
+                          <div className="min-w-0">
+                            <h3 id="bien-componentes-titulo" className="text-xs font-extrabold text-content-1">Piezas y conjuntos</h3>
+                            <p className="truncate text-[10px] text-content-3">Para juegos o equipos con partes en distinta ubicación.</p>
+                          </div>
+                        </div>
+                        <label className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-control border px-2.5 text-xs font-bold transition ${tieneComponentes ? 'border-brand/30 bg-brand-soft text-brand-text' : 'border-line bg-surface-1 text-content-2'}`}>
+                          <input type="checkbox" name="tieneComponentes" checked={tieneComponentes} onChange={event => { const activo = event.target.checked; setHayCambiosSinGuardar(true); setTieneComponentes(activo); if (activo && componentes.length === 0) setComponentes([{ id: `componente-${Date.now()}`, nombre: '', cantidad: 1, ubicacion: '', funcionario: '', estadoConservacion: '', observaciones: '' }]); guardarBorradorDespuesDeCambio(); }} className="h-3.5 w-3.5 rounded border-line-strong text-brand-text focus:ring-brand/20" />
+                          <span>Tiene piezas</span>
+                        </label>
+                      </div>
+                      <input type="hidden" name="componentes" value={tieneComponentes ? JSON.stringify(componentes) : '[]'} readOnly />
+                      {tieneComponentes && <div className="mt-2.5 max-h-48 space-y-2.5 overflow-y-auto pr-1 custom-scrollbar">
+                        <input type="hidden" name="cantidadComponentes" value={componentes.length} readOnly />
+                        {errorComponentes && <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-xs font-semibold text-danger">{errorComponentes}</p>}
+                        {componentes.map((componente, indice) => <article key={componente.id} className="rounded-xl border border-line bg-surface-1 p-3 shadow-xs">
+                          <div className="mb-2 flex items-center justify-between gap-2">
+                            <div className="flex min-w-0 items-center gap-2">
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[10px] font-black text-brand-text">{indice + 1}</span>
+                              <div className="min-w-0"><p className="text-xs font-extrabold text-content-1">Pieza {indice + 1}{componente.nombre ? ` · ${componente.nombre}` : ''}</p></div>
+                            </div>
+                            <button type="button" onClick={() => { setHayCambiosSinGuardar(true); setComponentes(prev => prev.filter((_, i) => i !== indice)); guardarBorradorDespuesDeCambio(); }} className="rounded-lg px-2 py-1 text-[11px] font-bold text-danger hover:bg-danger-soft" aria-label={`Quitar pieza ${indice + 1}`}><i className="fa-solid fa-trash-can mr-1" aria-hidden="true" />Quitar</button>
+                          </div>
+                          <input type="hidden" name={`componente_${indice}_id`} value={componente.id} readOnly />
+                          <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_110px]">
+                            <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">¿Qué pieza es?<input required maxLength={100} name={`componente_${indice}_nombre`} value={componente.nombre} onChange={event => actualizarComponente(indice, { nombre: event.target.value })} className={`${STYLES.input} mt-1 normal-case tracking-normal`} placeholder="Ej.: Silla, mesa, sofá" /></label>
+                            <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">¿Cuántas?<input required type="number" min="1" max="999" name={`componente_${indice}_cantidad`} value={componente.cantidad} onChange={event => actualizarComponente(indice, { cantidad: event.target.value })} className={`${STYLES.input} mt-1 normal-case tracking-normal`} /></label>
+                          </div>
+                          <details className="mt-2 rounded-lg border border-line/80 bg-surface-2/60 px-2.5 py-2" open={Boolean(componente.ubicacion || componente.funcionario || componente.estadoConservacion || componente.observaciones)}>
+                            <summary className="flex cursor-pointer list-none items-center gap-2 text-[11px] font-bold text-content-2"><i className="fa-solid fa-location-dot text-brand-text" aria-hidden="true" />Ubicación y responsable <span className="ml-auto text-[10px] font-medium text-content-3">Opcional</span></summary>
+                            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                              <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">Ubicación<input maxLength={160} name={`componente_${indice}_ubicacion`} value={componente.ubicacion} onChange={event => actualizarComponente(indice, { ubicacion: event.target.value })} className={`${STYLES.input} mt-1 normal-case tracking-normal`} placeholder={ubicacionTexto || 'Usa ubicación del bien'} /></label>
+                              <label className="text-[10px] font-bold uppercase tracking-wider text-content-3">Encargado<FiltroCombo name={`componente_${indice}_funcionario`} valor={funcionariosPadron.find(f => componente.funcionarioDoc && String(f.cedula || '') === componente.funcionarioDoc && normalizeStr(f.nombre) === normalizeStr(componente.funcionario))?.id || funcionariosPadron.find(f => normalizeStr(f.nombre) === normalizeStr(componente.funcionario))?.id || ''} opciones={funcionariosPadron.filter(f => f.id && f.nombre).map(f => ({ value: String(f.id), label: `${f.nombre} · CI ${f.cedula || 'sin registrar'}${f.ubicacion ? ` · ${f.ubicacion}` : ''}` }))} onElegir={valor => { const f = funcionariosPadron.find(item => String(item.id) === String(valor)); actualizarComponente(indice, f ? { funcionario: f.nombre, funcionarioDoc: String(f.cedula || ''), ubicacion: f.ubicacion || '' } : { funcionario: '', funcionarioDoc: '' }); }} etiquetaTodos="Usar responsable del bien" titulo={`Funcionario encargado de la pieza ${indice + 1}`} ancho="w-full" /></label>
+                              <label className="text-[10px] font-bold uppercase tracking-wider text-content-3 sm:col-span-2">Observación<textarea maxLength={300} name={`componente_${indice}_observaciones`} value={componente.observaciones} onChange={event => actualizarComponente(indice, { observaciones: event.target.value })} className={`${STYLES.input} mt-1 min-h-12 resize-none normal-case tracking-normal`} placeholder="Ej.: respaldo flojo…" /></label>
+                            </div>
+                          </details>
+                        </article>)}
+                        <button type="button" onClick={() => { setHayCambiosSinGuardar(true); setComponentes(prev => [...prev, { id: `componente-${Date.now()}-${prev.length}`, nombre: '', cantidad: 1, ubicacion: '', funcionario: '', estadoConservacion: '', observaciones: '' }]); guardarBorradorDespuesDeCambio(); }} className="inline-flex min-h-9 items-center gap-2 rounded-xl border border-brand/30 bg-surface-1 px-3 text-xs font-bold text-brand-text shadow-xs hover:bg-brand-soft"><i className="fa-solid fa-plus" aria-hidden="true" />Agregar otra pieza</button>
+                      </div>}
+                    </section>
                   </div>
                 </div>
-
               </div>
 
               {/* Footer Buttons */}
-              <div className="flex flex-wrap justify-end items-center gap-2 px-4 py-3 border-t border-line dark:border-zinc-800/80 shrink-0 z-10 sm:px-6 sm:py-4">
+              <div className="flex flex-wrap justify-end items-center gap-2 px-4 py-2.5 border-t border-line bg-surface-1 shrink-0 z-10 sm:px-5 sm:py-3">
                 <Button variante="ghost" tamano="md" onClick={solicitarCierre}>
                   Cancelar
                 </Button>

@@ -99,3 +99,77 @@ html, body, #root { background: var(--vs-bg); }
   .workspace-main { padding-top: .75rem !important; }
   .dashboard-stagger > header { padding: 1.2rem !important; border-radius: 1rem !important; }
 }
+
+/* Referencia dashboard: consola patrimonial clara, aireada y orientada a
+   tareas. La estructura de datos existente se conserva; solo cambia su
+   composición visual. */
+:root {
+  --ref-bg: #f3f7f7;
+  --ref-surface: #ffffff;
+  --ref-ink: #183b46;
+  --ref-muted: #6c8589;
+  --ref-line: #e1e9e8;
+  --ref-teal: #087b6f;
+  --ref-teal-soft: #e5f3f0;
+}
+.dark {
+  --ref-bg: #0c2028;
+  --ref-surface: #112e37;
+  --ref-ink: #effaf7;
+  --ref-muted: #a7c3bd;
+  --ref-line: #2b4f56;
+  --ref-teal: #62d8bf;
+  --ref-teal-soft: #16453f;
+}
+.workspace-main { background: var(--ref-bg) !important; }
+.dashboard-stagger { max-width: 1480px !important; gap: 1.1rem !important; }
+.dashboard-stagger > header {
+  min-height: 7.2rem;
+  padding: 1.4rem 1.5rem !important;
+  border: 0 !important;
+  border-radius: .85rem !important;
+  background: var(--ref-bg) !important;
+  box-shadow: none !important;
+}
+.dashboard-stagger > header::after { display: none; }
+.dashboard-stagger > header h1 { color: var(--ref-ink) !important; font-size: clamp(1.55rem, 2.4vw, 2.15rem) !important; letter-spacing: -.035em; }
+.dashboard-stagger > header p, .dashboard-stagger > header button, .dashboard-stagger > header > div:last-child > span { color: var(--ref-muted) !important; }
+.dashboard-stagger > header button, .dashboard-stagger > header > div:last-child > span { background: var(--ref-surface) !important; border-color: var(--ref-line) !important; border-radius: .55rem !important; }
+.dashboard-stagger > header > div:first-child > div:first-child { color: var(--ref-teal) !important; font-size: .65rem; }
+.dashboard-stagger > header > div:first-child > div:first-child span { background: var(--ref-teal) !important; }
+
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] {
+  border: 0 !important; border-radius: .85rem !important; background: transparent !important; box-shadow: none !important;
+}
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:first-child { display: none; }
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child { gap: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child > button {
+  min-height: 5rem; padding: 1rem 1.1rem; border: 1px solid var(--ref-line); border-radius: .8rem; background: var(--ref-surface); box-shadow: 0 5px 14px rgb(24 59 70 / .035);
+}
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child > button:hover { background: var(--ref-surface); border-color: color-mix(in srgb, var(--ref-teal) 45%, var(--ref-line)); transform: translateY(-1px); }
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child > button span:nth-of-type(2) { color: var(--ref-ink) !important; }
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child > button span:first-child { color: var(--ref-muted) !important; }
+
+.dashboard-workspaces-grid { grid-template-columns: minmax(0, 1.65fr) minmax(270px, .85fr) !important; gap: 1.1rem !important; }
+.dashboard-workspaces-grid > section,
+.dashboard-stagger > section[aria-label="Acciones rápidas"],
+.weekly-summary-card {
+  border: 1px solid var(--ref-line) !important; border-radius: .85rem !important; background: var(--ref-surface) !important; box-shadow: 0 5px 16px rgb(24 59 70 / .035) !important;
+}
+.dashboard-workspaces-grid > section > div:first-child,
+.dashboard-stagger > section[aria-label="Acciones rápidas"] > div:first-child,
+.weekly-summary-card > div:first-child { border-color: var(--ref-line) !important; }
+.dashboard-workspaces-grid > section[aria-label="Avance de asignación"] { background: var(--ref-teal-soft) !important; color: var(--ref-ink) !important; }
+.dashboard-workspaces-grid > section[aria-label="Avance de asignación"] :is(h2, p, span) { color: var(--ref-ink) !important; }
+.dashboard-workspaces-grid > section[aria-label="Avance de asignación"] [role="progressbar"] { background: color-mix(in srgb, var(--ref-teal) 15%, var(--ref-line)) !important; }
+.dashboard-workspaces-grid > section[aria-label="Avance de asignación"] [role="progressbar"] > span { background: var(--ref-teal) !important; }
+.weekly-summary-card { order: 5; }
+
+@media (max-width: 900px) {
+  .dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-workspaces-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 560px) {
+  .dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child { grid-template-columns: 1fr; }
+  .dashboard-stagger > header { padding-inline: .2rem !important; }
+}

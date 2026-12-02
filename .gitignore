@@ -4,3 +4,8 @@ dist/
 
 .vercel
 .env*
+
+# Herramientas locales de Impeccable; no forman parte del producto.
+.agents/
+.opencode/
+.codex/

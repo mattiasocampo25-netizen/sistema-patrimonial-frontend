@@ -406,16 +406,7 @@ export default function BienModal({
               </div>
             )}
             <form key={formKey} ref={bienFormRef} onSubmit={(e) => guardarConRevision(e, false)} onInputCapture={() => setHayCambiosSinGuardar(true)} onChange={() => { setHayCambiosSinGuardar(true); guardarBorrador(serializarForm(bienFormRef.current)); }} className="flex flex-col h-full overflow-hidden bg-surface-2/50 dark:bg-surface-2">
-              <div className="sticky top-0 z-40 border-b border-line bg-surface-1/95 px-4 py-2.5 backdrop-blur sm:px-7">
-                <nav aria-label="Secciones del formulario de bien" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {[['bien-seccion-1','1','Código'],['bien-seccion-2','2','Descripción'],['bien-seccion-3','3','Valor'],['bien-seccion-4','4','Asignación']].map(([id,nombre,titulo]) => (
-                    <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="flex min-h-10 items-center gap-2 rounded-xl border border-line bg-surface-1 px-3 text-left text-xs font-bold text-content-2 transition hover:border-brand/40 hover:bg-brand-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[10px] font-black text-brand-text">{nombre}</span>{titulo}
-                    </button>
-                  ))}
-                </nav>
-              </div>
-              <div className="grid grid-cols-1 gap-4 overflow-y-auto p-4 custom-scrollbar sm:p-5 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 overflow-y-auto p-3.5 custom-scrollbar sm:p-4 lg:grid-cols-2 lg:items-start">
                 {!isOnline && (
                   <section role="alert" className="rounded-2xl border border-amber-500/40 bg-amber-50 p-4 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
                     <div className="flex items-start gap-3">

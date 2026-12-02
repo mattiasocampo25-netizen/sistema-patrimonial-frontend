@@ -84,6 +84,8 @@ html, body, #root { background: var(--vs-bg); }
 .workspace-main .bg-brand:hover, .workspace-main button.bg-brand:hover { background: var(--vs-brand-dark) !important; }
 .workspace-main .text-brand, .workspace-main .text-brand-text { color: var(--vs-brand) !important; }
 .workspace-main .bg-brand-soft { background: var(--vs-brand-soft) !important; }
+.dashboard-metric-card::after { display: none !important; }
+.module-page-header { border-left: 0 !important; }
 
 .records-hero, .staff-hero, .users-hero, .help-hero, .summary-hero { border-radius: 1.25rem !important; background: linear-gradient(135deg, var(--vs-surface), var(--vs-brand-soft)) !important; border-color: var(--vs-line) !important; }
 .audit-hero, .approvals-workspace > section:first-child > section { background: linear-gradient(135deg, #0c3b47, #087f78) !important; border-radius: 1.3rem !important; }

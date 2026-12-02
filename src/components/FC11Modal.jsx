@@ -95,10 +95,9 @@ export default function FC11Modal({
                         </div>
 
                         {/* RESUMEN DE BIENES (Visible siempre) */}
-                        <div className="bg-surface-1 dark:bg-surface-1 border border-line/60 dark:border-line rounded-[20px] p-5 shadow-sm relative overflow-hidden">
-                            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
-                            <p className="pl-3 text-[10px] text-content-3 font-black uppercase tracking-widest mb-2">Bienes del expediente · verifica el estado de cada uno</p>
-                            <ul className="pl-3 divide-y divide-line">
+                        <div className="bg-amber-50/70 dark:bg-amber-400/[.07] border border-amber-300/60 dark:border-amber-300/20 rounded-[20px] p-5 shadow-sm relative overflow-hidden">
+                            <p className="text-[10px] text-amber-900 dark:text-amber-100 font-black uppercase tracking-widest mb-2">Bienes del expediente · verifica el estado de cada uno</p>
+                            <ul className="divide-y divide-amber-300/40 dark:divide-amber-300/15">
                               {bienesFC11.map(bien => <li key={bien.id} className="flex flex-wrap justify-between gap-2 py-2 text-sm">
                                 <span className="font-semibold text-content-1 dark:text-zinc-100">{bien.rotulo || 'Sin rótulo'} · {bien.descripcion || 'Sin descripción'}</span>
                                 <span className="font-bold text-ok tabular-nums">Gs. {formatCurrency(bien.valorUnitario || 0)}</span>

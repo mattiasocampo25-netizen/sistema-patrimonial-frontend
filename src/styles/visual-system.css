@@ -42,7 +42,9 @@ html, body, #root { background: var(--vs-bg); }
   box-shadow: 12px 0 36px rgb(7 29 39 / .16) !important;
   color: var(--vs-sidebar-ink) !important;
 }
-.sidebar-premium:has(button[aria-expanded="false"]) { width: 76px !important; }
+@media (min-width: 1024px) {
+  .sidebar-premium:has(button[aria-label="Expandir navegación"]) { width: 76px !important; }
+}
 .sidebar-premium > div:first-child { min-height: 88px; border-bottom: 1px solid rgb(255 255 255 / .12) !important; }
 .sidebar-premium > nav { padding: 1.1rem .9rem !important; }
 .sidebar-premium nav input { background: rgb(255 255 255 / .08) !important; border: 1px solid rgb(255 255 255 / .14) !important; color: var(--vs-sidebar-ink) !important; }
@@ -132,18 +134,20 @@ html, body, #root { background: var(--vs-bg); }
       "hero hero"
       "metrics metrics"
       "pending actions"
-      "assignment week"
-      "below below";
+      "assignment week";
     align-items: start;
   }
   .dashboard-stagger > header { grid-area: hero; }
   .dashboard-stagger > section[aria-label="Indicadores del inventario"] { grid-area: metrics; }
   .dashboard-stagger > .dashboard-workspaces-grid { display: contents !important; }
   .dashboard-stagger > .dashboard-workspaces-grid > section[aria-label="Trabajo pendiente"] { grid-area: pending; }
-  .dashboard-stagger > .dashboard-workspaces-grid > section[aria-label="Avance de asignación"] { grid-area: assignment; }
+  .dashboard-stagger > .dashboard-workspaces-grid > aside { grid-area: assignment; min-width: 0; }
   .dashboard-stagger > section[aria-label="Acciones rápidas"] { grid-area: actions; }
   .dashboard-stagger > .weekly-summary-card { grid-area: week; }
-  .dashboard-stagger > section:not([aria-label="Indicadores del inventario"]):not([aria-label="Acciones rápidas"]):not(.weekly-summary-card):not(.dashboard-workspaces-grid) { grid-area: below; }
+  .dashboard-stagger > section:not([aria-label="Indicadores del inventario"]):not([aria-label="Acciones rápidas"]):not(.weekly-summary-card),
+  .dashboard-stagger > details { grid-column: 1 / -1; }
+  .dashboard-stagger > section[aria-label="Acciones rápidas"] > div:last-child { grid-template-columns: 1fr; }
+  .weekly-summary-card > div:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .dashboard-stagger > header {
   min-height: 7.2rem;
@@ -164,7 +168,7 @@ html, body, #root { background: var(--vs-bg); }
   border: 0 !important; border-radius: .85rem !important; background: transparent !important; box-shadow: none !important;
 }
 .dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:first-child { display: none; }
-.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child { gap: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child { gap: 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child > button {
   min-height: 5rem; padding: 1rem 1.1rem; border: 1px solid var(--ref-line); border-radius: .8rem; background: var(--ref-surface); box-shadow: 0 5px 14px rgb(24 59 70 / .035);
 }
@@ -222,6 +226,15 @@ html, body, #root { background: var(--vs-bg); }
   --ux-accent-soft: #16473f;
 }
 html { background: var(--ux-bg); }
+:root, .dark {
+  --canvas: var(--ux-bg);
+  --surface-1: var(--ux-panel);
+  --surface-2: var(--ux-panel-muted);
+  --content-1: var(--ux-ink);
+  --content-2: var(--ux-ink);
+  --content-3: var(--ux-muted);
+  --line: var(--ux-line);
+}
 body { font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; background: var(--ux-bg); color: var(--ux-ink); }
 button, input, select, textarea { font-family: inherit; }
 
@@ -235,6 +248,8 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: 8px 0 22px rgb(11 46 56 / .08) !important;
 }
 .sidebar-premium > div:first-child { min-height: 76px; padding: .9rem 1rem !important; }
+.sidebar-premium nav { overflow-x: hidden; }
+.sidebar-premium .sidebar-wordmark { max-width: 100%; }
 .sidebar-premium > nav { padding: .9rem .7rem !important; }
 .sidebar-premium nav input { height: 2.25rem !important; border-radius: 7px !important; background: rgb(255 255 255 / .08) !important; }
 .sidebar-premium nav [data-tour^="nav-"] { min-height: 2.3rem; border-radius: 6px !important; font-size: .76rem !important; }
@@ -274,14 +289,17 @@ button, input, select, textarea { font-family: inherit; }
 .login-experience button[type="submit"] { border-radius: 7px !important; background: var(--ux-accent) !important; }
 
 .ui-toast, .sync-banner, .processing-card { border-radius: 10px !important; border-color: var(--ux-line) !important; }
-.modal-backdrop, [role="dialog"] > div { backdrop-filter: blur(8px); }
+.assignment-progress-card { background: var(--ux-accent-soft) !important; color: var(--ux-ink) !important; }
+.assignment-progress-card :is(h2, p, span) { color: var(--ux-ink) !important; }
+.assignment-progress-card [role="progressbar"] { background: var(--ux-line) !important; }
+.assignment-progress-card [role="progressbar"] > span { background: var(--ux-accent) !important; }
 
 @media (max-width: 1023px) {
-  .sidebar-premium { width: 76px !important; }
+  .sidebar-premium { width: 280px !important; max-width: 90vw; }
   .workspace-main { padding-inline: .9rem !important; }
 }
 @media (max-width: 640px) {
-  .sidebar-premium { width: 0 !important; }
+  .sidebar-premium { width: 280px !important; max-width: 90vw; }
   .workspace-main { padding: .75rem .7rem 5rem !important; }
   .dashboard-stagger { gap: .75rem !important; }
 }

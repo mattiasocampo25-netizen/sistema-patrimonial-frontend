@@ -1,0 +1,99 @@
+/* SIGEP visual system — single, deliberate layer loaded after legacy styles. */
+:root {
+  --vs-bg: #f5f7f6;
+  --vs-surface: #ffffff;
+  --vs-surface-2: #edf3f1;
+  --vs-ink: #102b38;
+  --vs-muted: #607879;
+  --vs-line: #d6e2de;
+  --vs-brand: #087f78;
+  --vs-brand-dark: #075d60;
+  --vs-brand-soft: #dff4ef;
+  --vs-accent: #e9a34d;
+  --vs-sidebar: #0d2a35;
+  --vs-sidebar-ink: #effaf6;
+  --vs-sidebar-muted: #9dc0ba;
+}
+
+.dark {
+  --vs-bg: #0b1c24;
+  --vs-surface: #112b34;
+  --vs-surface-2: #183942;
+  --vs-ink: #effaf6;
+  --vs-muted: #a8c2bc;
+  --vs-line: #2e535b;
+  --vs-brand: #55d6bd;
+  --vs-brand-dark: #2db39e;
+  --vs-brand-soft: #16453f;
+  --vs-accent: #f1bb74;
+  --vs-sidebar: #071d27;
+  --vs-sidebar-ink: #effaf6;
+  --vs-sidebar-muted: #94b7b0;
+}
+
+html, body, #root { background: var(--vs-bg); }
+.app-layout { background: var(--vs-bg) !important; color: var(--vs-ink) !important; }
+.app-layout-content { background: var(--vs-bg) !important; }
+
+.sidebar-premium {
+  width: 276px !important;
+  background: linear-gradient(180deg, #123a47 0%, var(--vs-sidebar) 70%) !important;
+  border: 0 !important;
+  box-shadow: 12px 0 36px rgb(7 29 39 / .16) !important;
+  color: var(--vs-sidebar-ink) !important;
+}
+.sidebar-premium > div:first-child { min-height: 88px; border-bottom: 1px solid rgb(255 255 255 / .12) !important; }
+.sidebar-premium > nav { padding: 1.1rem .9rem !important; }
+.sidebar-premium nav input { background: rgb(255 255 255 / .08) !important; border: 1px solid rgb(255 255 255 / .14) !important; color: var(--vs-sidebar-ink) !important; }
+.sidebar-premium nav [data-tour^="nav-"] { min-height: 2.8rem; color: var(--vs-sidebar-muted) !important; border-radius: .75rem !important; }
+.sidebar-premium nav [data-tour^="nav-"]:hover { background: rgb(85 214 189 / .12) !important; color: var(--vs-sidebar-ink) !important; }
+.sidebar-premium nav [aria-current="page"] { background: linear-gradient(90deg, rgb(85 214 189 / .24), rgb(85 214 189 / .08)) !important; color: var(--vs-sidebar-ink) !important; border: 0 !important; box-shadow: inset 3px 0 var(--vs-brand) !important; }
+.sidebar-premium nav [aria-current="page"] :is(i, span) { color: var(--vs-brand) !important; }
+.sidebar-premium .sidebar-profile { background: rgb(0 0 0 / .12) !important; border-top: 1px solid rgb(255 255 255 / .12) !important; }
+
+.topbar-premium {
+  min-height: 4.25rem !important;
+  background: color-mix(in srgb, var(--vs-surface) 92%, transparent) !important;
+  border-bottom: 1px solid var(--vs-line) !important;
+  box-shadow: 0 8px 24px rgb(16 43 56 / .05) !important;
+}
+.topbar-premium::before { width: .25rem; background: linear-gradient(var(--vs-accent), var(--vs-brand)); }
+.workspace-main { margin-top: 0 !important; padding: 1.35rem clamp(1rem, 2.6vw, 2.8rem) 3rem !important; background: var(--vs-bg) !important; }
+.workspace-main > div { max-width: 1500px !important; padding: 0 !important; }
+
+.dashboard-stagger > header {
+  min-height: 10rem; padding: 1.75rem 2rem !important; border: 1px solid var(--vs-line) !important;
+  border-radius: 1.35rem !important; background: linear-gradient(135deg, var(--vs-surface), var(--vs-brand-soft)) !important;
+  box-shadow: 0 14px 32px rgb(16 43 56 / .06) !important;
+}
+.dashboard-stagger > header h1 { color: var(--vs-ink) !important; font-size: clamp(1.7rem, 3vw, 2.7rem) !important; }
+.dashboard-stagger > header p, .dashboard-stagger > header button, .dashboard-stagger > header > div:last-child > span { color: var(--vs-muted) !important; }
+.dashboard-stagger > header button, .dashboard-stagger > header > div:last-child > span { background: var(--vs-surface) !important; border: 1px solid var(--vs-line) !important; }
+
+.workspace-main :is(.rounded-panel, .rounded-card, .users-table-panel, .staff-filter-panel, .inventory-command-surface) {
+  border-color: var(--vs-line) !important; background: var(--vs-surface) !important; box-shadow: 0 8px 24px rgb(16 43 56 / .055) !important;
+}
+.workspace-main :is(.rounded-panel, .rounded-card, .users-table-panel, .staff-filter-panel):hover { border-color: color-mix(in srgb, var(--vs-brand) 35%, var(--vs-line)) !important; }
+.workspace-main :is(h1, h2, h3, strong) { color: var(--vs-ink); }
+.workspace-main :is(p, label, span) { color: inherit; }
+.workspace-main :is(input, select, textarea) { background: var(--vs-surface) !important; color: var(--vs-ink) !important; border-color: var(--vs-line) !important; }
+.workspace-main :is(input, select, textarea):focus { border-color: var(--vs-brand) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--vs-brand) 18%, transparent) !important; }
+.workspace-main table thead th { background: var(--vs-surface-2) !important; color: var(--vs-muted) !important; border-color: var(--vs-line) !important; }
+.workspace-main table tbody tr:hover td { background: color-mix(in srgb, var(--vs-brand-soft) 65%, transparent) !important; }
+.workspace-main .bg-brand, .workspace-main button.bg-brand { background: var(--vs-brand) !important; color: #fff !important; }
+.workspace-main .bg-brand:hover, .workspace-main button.bg-brand:hover { background: var(--vs-brand-dark) !important; }
+.workspace-main .text-brand, .workspace-main .text-brand-text { color: var(--vs-brand) !important; }
+.workspace-main .bg-brand-soft { background: var(--vs-brand-soft) !important; }
+
+.records-hero, .staff-hero, .users-hero, .help-hero, .summary-hero { border-radius: 1.25rem !important; background: linear-gradient(135deg, var(--vs-surface), var(--vs-brand-soft)) !important; border-color: var(--vs-line) !important; }
+.audit-hero, .approvals-workspace > section:first-child > section { background: linear-gradient(135deg, #0c3b47, #087f78) !important; border-radius: 1.3rem !important; }
+.announcement-workspace .announcement-hero { background: linear-gradient(135deg, #0c3b47, #087f78) !important; border-radius: 1.3rem !important; }
+
+@media (max-width: 1023px) {
+  .app-layout-content { width: 100% !important; }
+  .workspace-main { padding-inline: .8rem !important; }
+}
+@media (max-width: 640px) {
+  .workspace-main { padding-top: .75rem !important; }
+  .dashboard-stagger > header { padding: 1.2rem !important; border-radius: 1rem !important; }
+}

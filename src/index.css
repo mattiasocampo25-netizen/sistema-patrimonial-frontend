@@ -3336,3 +3336,49 @@ body { background: var(--canvas) !important; }
   .inventory-view .inventory-header-main { grid-template-columns: minmax(0, 1fr) !important; }
   .inventory-view .inventory-view-count { margin-top: .5rem !important; }
 }
+
+/* Hotfix de precedencia de producción: estas reglas deben ser literalmente
+   las últimas para que ninguna capa visual histórica vuelva a dominar. */
+.app-layout { background: var(--canvas) !important; }
+.app-layout-content { min-width: 0 !important; width: auto !important; }
+.sidebar-premium {
+  width: 276px !important;
+  background: linear-gradient(180deg, #123b49 0%, #102b38 55%, #0c2430 100%) !important;
+  border-color: rgb(255 255 255 / .12) !important;
+  box-shadow: 10px 0 34px rgb(16 43 56 / .14) !important;
+}
+.sidebar-premium > div:first-child, .sidebar-premium > div:last-child {
+  border-color: rgb(255 255 255 / .12) !important;
+  background: transparent !important;
+}
+.sidebar-premium nav [data-tour^="nav-"] { color: #b9d0cb !important; }
+.sidebar-premium nav [data-tour^="nav-"]:hover { background: rgb(54 200 176 / .12) !important; color: #f5fbf8 !important; }
+.sidebar-premium nav [aria-current="page"] {
+  background: linear-gradient(90deg, rgb(54 200 176 / .24), rgb(54 200 176 / .08)) !important;
+  border-color: rgb(114 224 198 / .22) !important;
+  color: #f5fbf8 !important;
+  box-shadow: inset 3px 0 #72e0c6 !important;
+}
+.sidebar-premium nav [aria-current="page"] :is(i, span) { color: #72e0c6 !important; }
+.topbar-premium { background: rgb(255 255 255 / .94) !important; border-color: var(--line) !important; }
+.workspace-main { background: var(--canvas) !important; }
+.workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero, .approval-workspace > section:first-child) {
+  background: linear-gradient(135deg, var(--brand), #126271) !important;
+  border-color: transparent !important;
+  color: #f4fffc !important;
+}
+.workspace-main :where(.page-hero, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero, .approval-workspace > section:first-child) :where(h1, h2, h3, p, span) { color: #f4fffc !important; }
+
+@media (max-width: 1023px) {
+  .app-layout-content { width: 100% !important; min-width: 0 !important; }
+  .sidebar-premium { width: min(86vw, 320px) !important; }
+  .workspace-main { width: 100% !important; margin: 0 !important; }
+}
+
+.dark .topbar-premium { background: #102932 !important; border-color: rgb(157 207 199 / .18) !important; }
+.dark .sidebar-premium { background: linear-gradient(180deg, #0d303b 0%, #071d27 100%) !important; }
+.dark .workspace-main { background: #091a22 !important; }
+.dark .workspace-main :where(.rounded-card, .rounded-panel, .rounded-2xl, .rounded-xl, .module-page-header, .summary-hero, .staff-hero, .users-hero, .records-hero, .announcement-hero, .help-hero, .audit-hero) { border-color: rgb(157 207 199 / .18) !important; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 8px 24px rgb(0 0 0 / .18) !important; }
+.dark .workspace-main :where(input, select, textarea) { background: #102932 !important; color: #f1fbf7 !important; border-color: rgb(157 207 199 / .3) !important; }
+.dark .workspace-main :where(table thead th) { background: #163640 !important; color: #c1d8d2 !important; }
+.dark .workspace-main :where(table tbody tr:hover td) { background: #163640 !important; }

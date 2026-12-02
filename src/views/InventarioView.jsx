@@ -540,8 +540,7 @@ export default function InventarioView({
               autoFocus
               className="h-8 w-40 rounded-control border border-line dark:border-zinc-700/30 bg-surface-1 dark:bg-surface-3/50 px-3 text-xs font-medium text-content-1 dark:text-white placeholder:text-content-3 outline-none focus:border-zinc-900 dark:focus:border-zinc-400"
             />
-            <button onClick={guardarVistaActual} title="Guardar" aria-label="Guardar" className="flex h-8 w-8 items-center justify-center rounded-control bg-zinc-900 dark:bg-surface-1 text-white dark:text-zinc-100 cursor-pointer"
->
+            <button onClick={guardarVistaActual} title="Guardar" aria-label="Guardar" className="flex h-8 w-8 items-center justify-center rounded-control bg-brand text-content-inverse hover:bg-brand-hover cursor-pointer">
               <i className="fa-solid fa-check text-[11px]"></i>
             </button>
           </span>
@@ -674,7 +673,7 @@ export default function InventarioView({
                       onClick={() => alternarCol(k)}
                       className="w-full flex items-center gap-2.5 px-3 py-2 rounded-control text-xs font-semibold text-content-1 dark:text-zinc-200 hover:bg-surface-3 dark:hover:bg-surface-3/20 transition-colors cursor-pointer"
                     >
-                      <span className={'flex h-4 w-4 items-center justify-center rounded border' + (cols[k] ? 'bg-brand border-brand text-content-inverse' : 'border-line-strong dark:border-zinc-600 text-transparent')}>
+                      <span className={'flex h-4 w-4 items-center justify-center rounded border ' + (cols[k] ? 'bg-brand border-brand text-content-inverse' : 'border-line-strong dark:border-zinc-600 text-transparent')}>
                         <i className="fa-solid fa-check text-[9px]"></i>
                       </span>
                       {label}
@@ -810,7 +809,6 @@ export default function InventarioView({
                                 <p className="text-xs text-content-3 dark:text-content-3 mt-1 truncate"><i className="fa-solid fa-user-check text-ok text-[10px] mr-1"></i>{esBienLibreParaAsignar(item) ? 'Libre para asignar' : item.funcionario || 'Sin asignación'}</p>
                                 {item.funcionarioAlternativo && <p className="text-[10px] text-content-3 truncate"><i className="fa-solid fa-user-clock mr-1"></i>Otro turno: {item.funcionarioAlternativo}</p>}
                                 <p className="text-xs text-content-3 dark:text-content-3 truncate"><i className="fa-solid fa-location-dot text-danger text-[10px] mr-1"></i>{item.ubicacion || 'Sin ubicación'}</p>
-                                <ResumenObservacion bien={item} onClick={() => setObservacionAbierta({ rotulo: item.rotulo || 'Sin rótulo', texto: String(item.observaciones || '').trim(), ubicacion: item.ubicacion, funcionario: item.funcionario, fecha: item.modificadoEn || item.updated_at, usuario: item.modificadoPor })} />
                               </div>
                             </div>
                             <div className="flex items-center gap-1.5 mt-3 pt-3 border-t border-line dark:border-zinc-700/50">
@@ -985,7 +983,7 @@ export default function InventarioView({
                                       type="button"
                                       onClick={() => { setQrTargetBien(item); setIsBulkQR(false); setIsQRModalOpen(true); }}
                                       title={item.hasQR ? "Ver / Descargar Código QR" : "Generar Código QR"}
-                                      className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1 min-w-[76px] rounded-control text-[11px] font-semibold border transition-all cursor-pointer active:scale-95 ${ item.hasQR ? 'bg-zinc-900 text-white dark:bg-surface-1 dark:text-zinc-100 border-zinc-900 dark:border-white shadow-xs hover:opacity-85' : 'bg-surface-3 dark:bg-surface-3/50 text-content-3 dark:text-content-3 border-line dark:border-zinc-700/30 hover:border-zinc-400' }`}
+                                      className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1 min-w-[76px] rounded-control text-[11px] font-semibold border transition-all cursor-pointer active:scale-95 ${ item.hasQR ? 'bg-brand text-content-inverse border-brand shadow-xs hover:bg-brand-hover' : 'bg-surface-3 dark:bg-surface-3/50 text-content-3 border-line hover:border-brand/40' }`}
                                     >
                                       <i className="fa-solid fa-qrcode text-[10px]"></i>
                                       <span>{item.hasQR ? 'Con QR' : 'Sin QR'}</span>

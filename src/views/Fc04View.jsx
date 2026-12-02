@@ -18,7 +18,7 @@ export default function Fc04View({
   return (
     <div className="module-screen records-workspace flex flex-col flex-1 space-y-4 pb-12">
       <Card className="records-hero overflow-hidden border-brand/15 p-0 shadow-panel">
-        <div className="bg-gradient-to-r from-brand-soft/70 via-surface-1 to-surface-1 p-5 sm:p-6 dark:from-brand/10 dark:via-surface-1 dark:to-surface-1">
+        <div className="bg-surface-1 p-5 sm:p-6">
           <PageHeader
             titulo={'Registro Mensual FC-04'}
             descripcion={'Gestión contable de altas y bajas patrimoniales'}

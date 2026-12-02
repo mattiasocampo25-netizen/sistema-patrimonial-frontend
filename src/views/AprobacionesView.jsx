@@ -123,7 +123,7 @@ export default function AprobacionesView({
     <div className="module-screen approvals-workspace flex flex-col flex-1 space-y-4 pb-12">
       <Card className="p-0">
           <div className="p-5 sm:p-6">
-          <section className="relative isolate overflow-hidden rounded-[26px] bg-gradient-to-br from-[#211f1c] via-[#302a23] to-[#443522] p-5 text-white shadow-panel sm:p-7">
+          <section className="hero-institutional relative isolate overflow-hidden rounded-[26px] p-5 text-white shadow-panel sm:p-7">
             <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-24 h-64 w-64 rounded-full border border-white/10 bg-white/[0.035]" />
             <div className="relative flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-3xl">
@@ -175,7 +175,7 @@ export default function AprobacionesView({
             <label htmlFor="aprobaciones-search" className="sr-only">Buscar solicitud</label>
             <input id="aprobaciones-search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por bien, funcionario, solicitante o motivo…" className="h-10 w-full rounded-control border border-line bg-surface-2 px-3 text-sm text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />
             <div className="flex gap-1 rounded-control border border-line bg-surface-2 p-1" role="group" aria-label="Tipo de solicitud">
-              {[['todos', 'Todos'], ['BAJA_BIEN', 'Bienes'], ['BAJA_FUNCIONARIO', 'Funcionarios']].map(([id, label]) => <button key={id} type="button" aria-pressed={filtroTipo === id} onClick={() => setFiltroTipo(id)} className={`rounded px-3 text-xs font-semibold ${filtroTipo === id ? 'bg-surface-1 text-brand-text shadow-sm' : 'text-content-3 hover:text-content-1'}`}>{label}</button>)}
+              {[['todos', 'Todos'], ['BAJA_BIEN', 'Bienes'], ['BAJA_FUNCIONARIO', 'Funcionarios']].map(([id, label]) => <button key={id} type="button" aria-pressed={filtroTipo === id} onClick={() => setFiltroTipo(id)} className={`min-h-8 rounded px-3 py-1.5 text-xs font-semibold transition-colors ${filtroTipo === id ? 'bg-surface-1 text-brand-text shadow-sm' : 'text-content-3 hover:text-content-1'}`}>{label}</button>)}
             </div>
             <FiltroCombo valor={filtroDependencia} opciones={dependenciasSolicitud} onElegir={setFiltroDependencia} etiquetaTodos="Todas las dependencias" titulo="Filtrar por dependencia" ancho="min-w-[210px]" />
             <label className="flex h-10 items-center gap-2 rounded-control border border-line bg-surface-1 px-2 text-[10px] font-semibold text-content-3">Desde<input type="date" value={desde} max={hasta || undefined} onChange={e => setDesde(e.target.value)} aria-label="Solicitudes desde" className="w-[112px] bg-transparent text-xs text-content-1" /></label>

@@ -555,7 +555,7 @@ const valorOrgExplicito = (campo) => {
                                     {/* Firma 1: funcionario responsable */}
                                     <div className="p-5">
                                         <div className="flex items-center gap-2 mb-4">
-                                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 dark:bg-surface-1 text-white dark:text-content-1 text-[10px] font-black">1</span>
+                                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-content-inverse text-[10px] font-black">1</span>
                                             <div className="min-w-0">
                                                 <p className="text-xs font-bold text-content-1 dark:text-white leading-tight">Funcionario responsable</p>
                                                 <p className="text-[10px] text-content-3 dark:text-content-3">Recibe el bien y firma primero</p>
@@ -611,7 +611,7 @@ const valorOrgExplicito = (campo) => {
                                     {/* Firma 2: jefe inmediato */}
                                     <div className="p-5">
                                         <div className="flex items-center gap-2 mb-4">
-                                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 dark:bg-surface-1 text-white dark:text-content-1 text-[10px] font-black">2</span>
+                                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-content-inverse text-[10px] font-black">2</span>
                                             <div className="min-w-0">
                                                 <p className="text-xs font-bold text-content-1 dark:text-white leading-tight">Jefe inmediato</p>
                                                 <p className="text-[10px] text-content-3 dark:text-content-3">Firma despues del funcionario</p>

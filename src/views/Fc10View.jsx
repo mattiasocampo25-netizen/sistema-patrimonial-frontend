@@ -341,7 +341,7 @@ export default function Fc10View({
                       <button
                         onClick={() => ponerEnTramite(fc)}
                         disabled={poniendoEnTramite === fc.id}
-                        className="w-full inline-flex items-center justify-center gap-2 h-9 rounded-lg bg-zinc-800 dark:bg-surface-1 text-white dark:text-content-1 text-[11px] font-black uppercase tracking-wider motion active:scale-95 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500"
+                        className="w-full inline-flex items-center justify-center gap-2 h-9 rounded-control bg-brand text-content-inverse hover:bg-brand-hover text-[11px] font-black uppercase tracking-wider motion active:scale-95 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                       >
                         {poniendoEnTramite === fc.id
                           ? <><i className="fa-solid fa-circle-notch fa-spin text-[10px]"></i> Activando...</>

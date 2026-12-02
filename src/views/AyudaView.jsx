@@ -114,7 +114,7 @@ export default function AyudaView({ setTourPaso, STYLES, version = APP_VERSION }
     <div className="module-screen help-workspace space-y-4 pb-12">
       {/* Encabezado */}
       <Card className="help-hero overflow-hidden border-brand/15 p-0 shadow-panel">
-        <div className="bg-gradient-to-r from-brand-soft/70 via-surface-1 to-surface-1 p-5 sm:p-6 dark:from-brand/10 dark:via-surface-1 dark:to-surface-1">
+        <div className="bg-surface-1 p-5 sm:p-6">
           <PageHeader
             titulo="Ayuda y guía de uso"
             descripcion="Respuestas prácticas para gestionar el inventario, las actas y las firmas."
@@ -239,7 +239,7 @@ export default function AyudaView({ setTourPaso, STYLES, version = APP_VERSION }
             </h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-blue-50 dark:bg-blue-900/20 text-brand dark:text-blue-400">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand-text">
                   <i className="fa-solid fa-envelope text-sm"></i>
                 </div>
                 <div>

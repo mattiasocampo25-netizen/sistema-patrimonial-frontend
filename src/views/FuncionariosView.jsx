@@ -40,7 +40,7 @@ export default function FuncionariosView({
 
       {/* CABECERA DE SECCIÓN */}
       <div className="space-y-4">
-        <section className="staff-hero rounded-panel p-4 sm:p-6">
+        <section className="staff-hero rounded-panel border border-line bg-surface-1 p-4 shadow-card sm:p-6">
           <div className="staff-hero-content">
             <p className="mb-2 text-label font-extrabold uppercase tracking-[0.18em] text-brand-text">Directorio institucional</p>
             <PageHeader

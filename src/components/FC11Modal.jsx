@@ -90,7 +90,7 @@ export default function FC11Modal({
                         {/* BARRA DE PROGRESO WIZARD */}
                         <div className="flex gap-2">
                             {[1, 2].map(i => (
-                                <div key={i} className={`h-2 flex-1 rounded-full motion duration-[var(--dur-slow)] ${step >= i ? 'bg-surface-1 dark:bg-surface-2' : 'bg-surface-3 dark:bg-surface-1/5'}`}></div>
+                                <div key={i} className={`h-2 flex-1 rounded-full motion duration-[var(--dur-slow)] ${step >= i ? 'bg-brand' : 'bg-surface-3'}`}></div>
                             ))}
                         </div>
 

@@ -275,7 +275,7 @@ export default function FichaBienModal({ isOpen, onClose, bien, eventos, fc10Lis
                         variante="danger"
                         tamano="xs"
                         onClick={() => onEliminarFoto(f)}
-                        className="absolute top-1 right-1 h-6 w-6 hidden group-hover/foto:flex"
+                        className="absolute top-1 right-1 h-6 w-6 flex opacity-90 sm:opacity-0 sm:group-hover/foto:opacity-100 focus:opacity-100"
                       />
                     )}
                   </div>
@@ -300,7 +300,7 @@ export default function FichaBienModal({ isOpen, onClose, bien, eventos, fc10Lis
                   const icono = TIPO_ICONO[ev.tipo] || TIPO_ICONO.otro;
                   return (
                     <li key={i} className="relative pl-6 pb-5 last:pb-1">
-                      <span className={`absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-surface-3 dark:bg-surface-1/5 ring-4 ring-white dark:ring-zinc-900`}></span>
+                      <span className="absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-surface-3 ring-4 ring-surface-1"></span>
                       <div className="rounded-card border border-line dark:border-white/10 bg-surface-2/60 dark:bg-surface-1/[0.03] px-3.5 py-3 hover:border-line dark:hover:border-white/20 transition-colors">
                         <div className="flex items-center gap-2.5">
                           <Badge tono={tono} icono={icono} className="shrink-0">

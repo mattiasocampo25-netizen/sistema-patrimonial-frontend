@@ -51,7 +51,7 @@ export default function Fc11View({
           <div className="flex flex-wrap gap-2 items-center">
             <PeriodSelector selectedYear={fc10Year} setSelectedYear={setFc10Year} selectedMonth={fc10Month} setSelectedMonth={setFc10Month} />
             <div className="flex gap-1 rounded-control border border-line bg-surface-2 p-1" role="group" aria-label="Filtrar FC-11 por estado">
-              {[['todos', 'Todos'], ['pendientes', 'Pendientes'], ['completados', 'Archivados']].map(([id, label]) => <button key={id} type="button" aria-pressed={filtroEstado === id} onClick={() => setFiltroEstado(id)} className={`rounded px-3 text-xs font-semibold ${filtroEstado === id ? 'bg-surface-1 text-brand-text shadow-sm' : 'text-content-3 hover:text-content-1'}`}>{label}</button>)}
+              {[['todos', 'Todos'], ['pendientes', 'Pendientes'], ['completados', 'Archivados']].map(([id, label]) => <button key={id} type="button" aria-pressed={filtroEstado === id} onClick={() => setFiltroEstado(id)} className={`min-h-8 rounded px-3 py-1.5 text-xs font-semibold transition-colors ${filtroEstado === id ? 'bg-surface-1 text-brand-text shadow-sm' : 'text-content-3 hover:text-content-1'}`}>{label}</button>)}
             </div>
             <label className="sr-only" htmlFor="fc11-search">Buscar FC-11</label>
             <input id="fc11-search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar bien, número, receptor…" className="h-10 min-w-[190px] flex-1 rounded-control border border-line bg-surface-1 px-3 text-sm text-content-1 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" />

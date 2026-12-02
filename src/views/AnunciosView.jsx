@@ -64,8 +64,8 @@ export default function AnunciosView({
   return (
     <div className="module-screen announcement-workspace space-y-4 pb-12 font-sans">
       {/* Encabezado con métricas */}
-      <Card className="announcement-hero overflow-hidden border-brand/15 p-0 shadow-panel">
-        <div className="bg-gradient-to-r from-brand-soft/70 via-surface-1 to-surface-1 p-5 sm:p-6 dark:from-brand/10 dark:via-surface-1 dark:to-surface-1">
+      <Card className="announcement-hero overflow-hidden border-line p-0 shadow-panel">
+        <div className="hero-institutional p-5 text-white sm:p-6">
           <PageHeader
             titulo={'Anuncios del Sistema'}
             descripcion={'Comunicados oficiales del desarrollador a todos o a un usuario específico'}

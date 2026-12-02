@@ -130,7 +130,7 @@ export default function RestoreBackupModal({ restore }) {
           {hayAnalisis && (
             <section>
               <label className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3">
-                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-zinc-900 dark:bg-surface-1 text-[10px] text-white dark:text-content-1">2</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-brand text-[10px] text-content-inverse">2</span>
                 Qué va a cambiar
               </label>
 
@@ -224,7 +224,7 @@ export default function RestoreBackupModal({ restore }) {
           {hayAnalisis && hayCambios && (
             <section>
               <label className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3">
-                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-zinc-900 dark:bg-surface-1 text-[10px] text-white dark:text-content-1">3</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-brand text-[10px] text-content-inverse">3</span>
                 Cómo restaurar
               </label>
               <div className="grid gap-2 sm:grid-cols-2">

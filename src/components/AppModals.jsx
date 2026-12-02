@@ -755,7 +755,7 @@ export default function AppModals({
                       setConfirmBackupModal(false);
                       handleExportBackupGeneral();
                     }}
-                    className="flex-1 h-10 px-4 rounded-control text-[13px] font-bold text-white bg-zinc-900 hover:bg-zinc-700 dark:bg-surface-1 dark:text-content-1 dark:hover:bg-surface-3 shadow-sm motion cursor-pointer focus-visible:ring-2 focus-visible:ring-brand outline-none"
+                    className="flex-1 h-10 px-4 rounded-control text-[13px] font-bold bg-brand text-content-inverse hover:bg-brand-hover shadow-sm motion cursor-pointer focus-visible:ring-2 focus-visible:ring-brand outline-none"
                   >
                     <i className="fa-solid fa-download mr-1.5 text-xs"></i> Sí, Descargar
                   </button>
@@ -805,7 +805,7 @@ export default function AppModals({
                         executeProcessFuncionariosCSV(file);
                       }
                     }}
-                    className="flex-1 h-10 px-4 rounded-control text-[13px] font-bold text-white bg-zinc-900 hover:bg-zinc-700 dark:bg-surface-1 dark:text-content-1 dark:hover:bg-surface-3 shadow-sm motion cursor-pointer focus-visible:ring-2 focus-visible:ring-brand outline-none"
+                    className="flex-1 h-10 px-4 rounded-control text-[13px] font-bold bg-brand text-content-inverse hover:bg-brand-hover shadow-sm motion cursor-pointer focus-visible:ring-2 focus-visible:ring-brand outline-none"
                   >
                     <i className="fa-solid fa-check mr-1.5 text-xs"></i> Sí, Continuar
                   </button>
@@ -817,7 +817,7 @@ export default function AppModals({
           {showChangelog && (
             <Dialogo className={STYLES.modalOverlay}>
                 <div className={STYLES.modalContent + " max-w-md overflow-hidden"}>
-                    <div className="px-6 py-8 sm:px-8 text-center relative overflow-hidden bg-[#211e1a]">
+                    <div className="hero-institutional px-6 py-8 sm:px-8 text-center relative overflow-hidden">
                         <div className="absolute -top-20 left-1/2 -translate-x-1/2 h-48 w-[22rem] rounded-full bg-violet-500/20 blur-3xl pointer-events-none"></div>
                         <div className="relative z-10">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 px-3 py-1 text-[11px] font-bold text-emerald-300 uppercase tracking-[0.18em] mb-4">
@@ -844,7 +844,7 @@ export default function AppModals({
                                 try { localStorage.setItem('unp_last_version', mantenimiento?.ultima_version || ''); } catch {}
                                 setShowChangelog(false);
                             }}
-                            className="w-full inline-flex items-center justify-center gap-2 rounded-control bg-zinc-900 dark:bg-surface-1 px-6 h-11 text-[13px] font-bold text-white dark:text-content-1 motion hover:bg-zinc-700 dark:hover:bg-surface-3 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-brand outline-none"
+                            className="w-full inline-flex items-center justify-center gap-2 rounded-control bg-brand text-content-inverse hover:bg-brand-hover px-6 h-11 text-[13px] font-bold motion active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-brand outline-none"
                         >
                             Entendido, continuar al sistema
                         </button>

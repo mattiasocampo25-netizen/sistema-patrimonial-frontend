@@ -26,7 +26,7 @@ export function Field({ label, hint, error, requerido, htmlFor, className = '', 
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       {label ? (
-        <label htmlFor={controlId} className="text-label font-semibold text-content-2 uppercase tracking-wide">
+        <label htmlFor={controlId} className="label cursor-pointer px-0 pb-0 text-label font-semibold text-content-2">
           {label}
           {requerido ? (
             <span className="text-danger ml-0.5" aria-hidden="true">*</span>
@@ -49,7 +49,7 @@ export function Field({ label, hint, error, requerido, htmlFor, className = '', 
 }
 
 const CAMPOS =
-  'w-full bg-surface-1 text-content-1 border border-line rounded-control px-3.5 text-body ' +
+  'input input-bordered w-full bg-surface-1 text-content-1 border border-line rounded-control px-3.5 text-body ' +
   'placeholder:text-content-3 transition-[border-color,box-shadow,background-color] ' +
   'duration-[var(--dur-fast)] ease-[var(--ease-standard)] ' +
   'focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none ' +

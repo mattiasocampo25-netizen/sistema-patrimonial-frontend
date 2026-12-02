@@ -20,7 +20,7 @@ export function Table({
 }) {
   const tabla = (
     <table
-      className={`w-full text-left border-collapse ${className}`}
+      className={`table w-full text-left border-collapse ${className}`}
       style={minWidth ? { minWidth: typeof minWidth === 'number' ? `${minWidth}px` : minWidth } : undefined}
       {...resto}
     >
@@ -40,7 +40,7 @@ export function Table({
 export function THead({ className = '', children, sticky = true, ...resto }) {
   return (
     <thead
-      className={`${sticky ? 'sticky top-0 z-10 bg-surface-2/95 backdrop-blur-md' : 'bg-surface-2'} border-b border-line text-[10px] font-extrabold text-content-2 uppercase tracking-[0.1em] ${className}`}
+      className={`${sticky ? 'sticky top-0 z-10 bg-surface-2/95 backdrop-blur-md' : 'bg-surface-2'} border-b border-line text-[10px] font-extrabold text-content-2 tracking-[0.04em] ${className}`}
       {...resto}
     >
       {children}

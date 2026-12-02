@@ -291,12 +291,12 @@ export default function InventarioView({
   if (filtroPendiente) chips.push({ id: 'pend', label: PENDIENTE_LABELS[filtroPendiente] || filtroPendiente, limpiar: limpiarPag(() => setFiltroPendiente('')) });
   const hayFiltroActivo = chips.length > 0;
   return (
-<div className="inventory-view inventory-stagger min-w-0 space-y-4 pb-12 font-sans text-content-1 dark:text-content-1">
+<div className="inventory-view inventory-stagger min-w-0 space-y-3 pb-6 font-sans text-content-1 dark:text-content-1">
 
   {/* 1. ENCABEZADO Y ACCIONES PRINCIPALES */}
   <Card className="relative z-10 overflow-visible border-brand/15 p-0 shadow-panel">
-    <div className="inventory-header bg-gradient-to-r from-brand-soft/70 via-surface-1 to-surface-1 px-4 py-4 sm:px-5 sm:py-4 dark:from-brand/10 dark:via-surface-1 dark:to-surface-1">
-      <div className="inventory-header-main">
+    <div className="inventory-header bg-surface-1 px-4 py-3 sm:px-5 sm:py-3.5">
+      <div className="inventory-header-main flex flex-wrap items-center justify-between gap-3">
         <div className="inventory-header-content min-w-0">
           <p className="mb-1 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-text"><i className="fa-solid fa-layer-group" aria-hidden="true" /> Gestión patrimonial</p>
           <PageHeader
@@ -306,12 +306,12 @@ export default function InventarioView({
             className="!mb-0 !p-0"
           />
         </div>
-        <div className="inventory-view-count flex items-center gap-2 rounded-xl border border-line px-3 py-2 shadow-xs">
-          <span className="inventory-view-count-icon flex h-8 w-8 items-center justify-center rounded-lg"><i className="fa-solid fa-boxes-stacked text-xs" aria-hidden="true" /></span>
-          <span className="inventory-view-count-copy"><span className="inventory-view-count-label block text-[10px] font-semibold uppercase tracking-wide">{hayFiltroActivo ? 'Bienes en esta vista' : 'Bienes registrados'}</span><span className="inventory-view-count-value block text-sm font-extrabold tabular-nums">{(hayFiltroActivo ? filteredBienes.length : stats.totalItems).toLocaleString('es-PY')}</span></span>
+        <div className="inventory-view-count flex shrink-0 items-center gap-2.5 rounded-xl border border-line bg-surface-2/70 px-3 py-2">
+          <span className="inventory-view-count-icon flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand-text"><i className="fa-solid fa-boxes-stacked text-xs" aria-hidden="true" /></span>
+          <span className="inventory-view-count-copy"><span className="inventory-view-count-label block text-[10px] font-semibold uppercase tracking-wide text-content-3">{hayFiltroActivo ? 'En vista' : 'Registrados'}</span><span className="inventory-view-count-value block text-base font-black leading-tight tabular-nums text-content-1">{(hayFiltroActivo ? filteredBienes.length : stats.totalItems).toLocaleString('es-PY')}</span></span>
         </div>
       </div>
-      <div className="inventory-filter-pills mt-3 flex flex-wrap gap-2 border-t border-line pt-3" role="group" aria-label="Filtros rápidos del inventario">
+      <div className="inventory-filter-pills mt-2.5 flex flex-wrap gap-2 border-t border-line pt-2.5" role="group" aria-label="Filtros rápidos del inventario">
         {[
           { id: '', label: 'Todos', value: stats.totalItems, icon: 'fa-boxes-stacked' },
           { id: 'libresParaAsignar', label: 'Libres para asignar', value: stats.libresParaAsignar, icon: 'fa-box-open' },

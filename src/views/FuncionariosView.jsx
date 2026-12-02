@@ -36,7 +36,7 @@ export default function FuncionariosView({
   };
   const funcionariosVisibles = funcionariosPurosDependencia?.length || 0;
   return (
-    <div className="module-screen staff-workspace flex flex-col flex-1 space-y-4 pb-12">
+    <div className="module-screen staff-workspace flex flex-col flex-1 space-y-3.5 pb-6">
 
       {/* CABECERA DE SECCIÓN */}
       <div className="space-y-4">

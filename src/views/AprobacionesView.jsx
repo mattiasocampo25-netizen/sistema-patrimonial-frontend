@@ -120,10 +120,10 @@ export default function AprobacionesView({
   ];
 
   return (
-    <div className="module-screen approvals-workspace flex flex-col flex-1 space-y-4 pb-12">
+    <div className="module-screen approvals-workspace flex flex-col flex-1 space-y-3.5 pb-6">
       <Card className="p-0">
-          <div className="p-5 sm:p-6">
-          <section className="hero-institutional relative isolate overflow-hidden rounded-[26px] p-5 text-white shadow-panel sm:p-7">
+          <div className="p-4 sm:p-5">
+          <section className="hero-institutional relative isolate overflow-hidden rounded-[26px] p-4 text-white shadow-panel sm:p-5">
             <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-24 h-64 w-64 rounded-full border border-white/10 bg-white/[0.035]" />
             <div className="relative flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-3xl">

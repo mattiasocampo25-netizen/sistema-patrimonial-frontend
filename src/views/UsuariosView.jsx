@@ -27,7 +27,7 @@ export default function UsuariosView({
   const totalAdministracion = usuariosList.filter(u => ['admin', 'dev'].includes(rolNormalizado(u))).length;
   const totalFuncionarios = usuariosList.filter(u => ['user', 'inventory_viewer'].includes(rolNormalizado(u))).length;
   return (
-    <div className="module-screen users-workspace flex flex-col flex-1 space-y-4 pb-12">
+    <div className="module-screen users-workspace flex flex-col flex-1 space-y-3.5 pb-6">
       <section className="users-hero rounded-panel p-4 sm:p-6">
         <div className="users-hero-content">
           <p className="mb-2 text-label font-extrabold uppercase tracking-[0.18em] text-brand-text">Seguridad y acceso</p>

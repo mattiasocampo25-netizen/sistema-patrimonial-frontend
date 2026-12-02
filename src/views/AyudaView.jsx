@@ -111,7 +111,7 @@ export default function AyudaView({ setTourPaso, STYLES, version = APP_VERSION }
   ];
 
   return (
-    <div className="module-screen help-workspace space-y-4 pb-12">
+    <div className="module-screen help-workspace space-y-3.5 pb-6">
       {/* Encabezado */}
       <Card className="help-hero overflow-hidden border-brand/15 p-0 shadow-panel">
         <div className="bg-surface-1 p-5 sm:p-6">

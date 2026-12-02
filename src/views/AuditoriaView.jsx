@@ -141,7 +141,7 @@ export default function AuditoriaView({
     return grupos;
   }, []);
   return (
-    <div className="module-screen audit-workspace flex flex-col flex-1 space-y-4 pb-12">
+    <div className="module-screen audit-workspace flex flex-col flex-1 space-y-3.5 pb-6">
       <section className="audit-hero hero-institutional relative isolate overflow-hidden rounded-panel px-5 py-6 text-white shadow-panel sm:px-8 sm:py-7">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full border border-white/10 bg-white/[0.04]" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-32 h-64 w-64 rounded-full border border-white/[0.08]" />

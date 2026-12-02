@@ -1,158 +1,20 @@
-import React, { useState, useMemo, useLayoutEffect, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import AnimatedNumber from '../components/AnimatedNumber';
-import SimpleBar from '../components/SimpleBar';
+
 import { pendienteDeFirma } from '../utils/fc10Firmas';
-import { Card } from '../components/ui';
+
 import { getLogoPorDependencia } from '../utils/helpers';
 import { useResumenDependencias } from '../hooks/useResumenDependencias';
 import useScopedPreference from '../hooks/useScopedPreference';
-import { crearEventosAgenda, fechaAgenda } from '../utils/agenda';
-import { supabase } from '../supabaseClient';
+
+
 
 const WIDGETS_INICIALES = { metricas: true, pendientes: true, accesos: true, tendencias: true, agenda: true };
 const ACCESOS_INICIALES = ['nuevo', 'importar', 'exportar', 'qr', 'fc03'];
-const WIDGETS_DASHBOARD = [['metricas', 'Métricas'], ['pendientes', 'Pendientes'], ['accesos', 'Accesos'], ['tendencias', 'Tendencias'], ['agenda', 'Agenda']];
+const WIDGETS_DASHBOARD = [['metricas', 'Métricas'], ['pendientes', 'Pendientes'], ['accesos', 'Accesos'], ['tendencias', 'Tendencias']];
 const normalizarWidgets = value => ({ ...WIDGETS_INICIALES, ...(value && typeof value === 'object' ? value : {}) });
 const normalizarAccesos = value => Array.isArray(value) ? value.filter(id => ACCESOS_INICIALES.includes(id)) : ACCESOS_INICIALES;
-
-function claveDia(fecha) {
-  return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;
-}
-
-function inicioSemana(fecha = new Date()) {
-  const copia = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
-  const dia = (copia.getDay() + 6) % 7;
-  copia.setDate(copia.getDate() - dia);
-  return copia;
-}
-
-function ResumenSemanal({ dependenciaActual, onVerAuditoria }) {
-  const [eventos, setEventos] = useState([]);
-  const [cargando, setCargando] = useState(true);
-  const periodo = useMemo(() => { const inicio = inicioSemana(); const fin = new Date(inicio); fin.setDate(fin.getDate() + 5); fin.setHours(23, 59, 59, 999); return { inicio, fin }; }, []);
-  useEffect(() => {
-    let activo = true;
-    const cargar = async () => {
-      setCargando(true);
-      let consulta = supabase.from('auditoria').select('accion, usuario, dependencia, fecha').gte('fecha', periodo.inicio.toISOString()).lte('fecha', periodo.fin.toISOString()).order('fecha', { ascending: false }).limit(500);
-      if (dependenciaActual) consulta = consulta.eq('dependencia', dependenciaActual);
-      const { data } = await consulta;
-      if (activo) { setEventos(data || []); setCargando(false); }
-    };
-    cargar();
-    return () => { activo = false; };
-  }, [dependenciaActual, periodo]);
-  const resumen = useMemo(() => {
-    const contar = patrones => eventos.filter(evento => patrones.some(patron => String(evento.accion || '').toUpperCase().includes(patron))).length;
-    return { creaciones: contar(['CREACION', 'ALTA']), modificaciones: contar(['MODIFICACION']), asignaciones: contar(['TRASLADO', 'ASIGNACION', 'FC10_']), bajas: contar(['BAJA', 'ELIMINACION']), aprobaciones: contar(['APROBACION', 'APROBAR']), usuarios: new Set(eventos.map(evento => evento.usuario).filter(Boolean)).size, inicio: periodo.inicio, fin: periodo.fin };
-  }, [eventos, periodo]);
-  const rango = `${resumen.inicio.toLocaleDateString('es-PY', { day: '2-digit', month: 'short' })} – ${resumen.fin.toLocaleDateString('es-PY', { day: '2-digit', month: 'short' })}`;
-  return <section className="weekly-summary-card rounded-panel border border-line bg-surface-1 p-4 shadow-card sm:p-5" aria-labelledby="resumen-semanal-titulo">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-text"><i className="fa-solid fa-calendar-week" aria-hidden="true" /></span><div><h2 id="resumen-semanal-titulo" className="text-sm font-extrabold text-content-1">Resumen de la semana</h2><p className="text-xs text-content-3">Actividad registrada · {rango}</p></div></div>
-      <button type="button" onClick={onVerAuditoria} className="rounded-lg border border-line px-3 py-2 text-xs font-bold text-brand-text hover:bg-brand-soft">Ver actividad</button>
-    </div>
-    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-      {[['Creaciones', resumen.creaciones, 'fa-plus'], ['Modificaciones', resumen.modificaciones, 'fa-pen'], ['Asignaciones', resumen.asignaciones, 'fa-arrows-rotate'], ['Bajas', resumen.bajas, 'fa-file-circle-minus'], ['Aprobaciones', resumen.aprobaciones, 'fa-check'], ['Usuarios activos', resumen.usuarios, 'fa-users']].map(([label, valor, icono]) => <div key={label} className="rounded-xl border border-line bg-surface-2/60 px-3 py-2.5 transition-colors hover:border-brand/25"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-content-3"><i className={`fa-solid ${icono} text-brand-text`} aria-hidden="true" />{label}</div><strong className="mt-1 block text-lg font-extrabold tabular-nums text-content-1">{cargando ? '…' : valor}</strong></div>)}
-    </div>
-  </section>;
-}
-
-function AgendaPatrimonial({ bienes, fc10List, dependenciaActual, onAbrirBien, onAbrirFC10 }) {
-  const [mes, setMes] = useState(() => {
-    const hoy = new Date();
-    return new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-  });
-  const [diaSeleccionado, setDiaSeleccionado] = useState(() => claveDia(new Date()));
-  const eventos = useMemo(() => crearEventosAgenda(bienes, fc10List, dependenciaActual), [bienes, fc10List, dependenciaActual]);
-  const eventosPorDia = useMemo(() => {
-    const mapa = new Map();
-    for (const evento of eventos) mapa.set(evento.fecha, [...(mapa.get(evento.fecha) || []), evento]);
-    return mapa;
-  }, [eventos]);
-
-  const anio = mes.getFullYear();
-  const numeroMes = mes.getMonth();
-  const inicio = (new Date(anio, numeroMes, 1).getDay() + 6) % 7;
-  const dias = new Date(anio, numeroMes + 1, 0).getDate();
-  const calendario = Array.from({ length: inicio + dias }, (_, indice) => indice < inicio ? null : new Date(anio, numeroMes, indice - inicio + 1));
-  const tituloMes = new Intl.DateTimeFormat('es-PY', { month: 'long', year: 'numeric' }).format(mes);
-  const eventosMes = eventos.filter((evento) => evento.fecha.startsWith(`${anio}-${String(numeroMes + 1).padStart(2, '0')}-`));
-  const eventosDia = eventosPorDia.get(diaSeleccionado) || [];
-  const hoy = claveDia(new Date());
-
-  const cambiarMes = (delta) => {
-    const nuevo = new Date(anio, numeroMes + delta, 1);
-    setMes(nuevo);
-    setDiaSeleccionado(claveDia(nuevo));
-  };
-
-  return (
-    <Card className="overflow-hidden p-0">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-control bg-brand-soft text-brand-text"><i className="fa-solid fa-calendar-days" aria-hidden="true" /></span>
-          <div>
-            <h2 className="text-sm font-bold text-content-1">Agenda patrimonial</h2>
-            <p className="mt-0.5 text-label text-content-3">Altas, asignaciones y fin de vida útil estimado</p>
-          </div>
-        </div>
-        <span className="rounded-full border border-line bg-surface-2 px-3 py-1.5 text-label font-semibold text-content-2">{eventosMes.length} {eventosMes.length === 1 ? 'hito' : 'hitos'} este mes</span>
-      </div>
-
-      <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(240px,0.85fr)]">
-        <section aria-label="Calendario mensual">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-bold capitalize text-content-1">{tituloMes}</h3>
-            <div className="flex items-center gap-1">
-              <button type="button" onClick={() => cambiarMes(-1)} aria-label="Mes anterior" className="flex h-8 w-8 items-center justify-center rounded-full text-content-2 hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-chevron-left text-xs" aria-hidden="true" /></button>
-              <button type="button" onClick={() => { const fecha = new Date(); setMes(new Date(fecha.getFullYear(), fecha.getMonth(), 1)); setDiaSeleccionado(claveDia(fecha)); }} className="h-8 rounded-full px-3 text-label font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-2 focus-visible:ring-brand">Hoy</button>
-              <button type="button" onClick={() => cambiarMes(1)} aria-label="Mes siguiente" className="flex h-8 w-8 items-center justify-center rounded-full text-content-2 hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand"><i className="fa-solid fa-chevron-right text-xs" aria-hidden="true" /></button>
-            </div>
-          </div>
-          <div className="grid grid-cols-7 gap-1 text-center">
-            {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((dia) => <span key={dia} className="py-1.5 text-[10px] font-bold uppercase tracking-wide text-content-3">{dia}</span>)}
-            {calendario.map((fecha, indice) => {
-              if (!fecha) return <span key={`vacio-${indice}`} aria-hidden="true" className="min-h-10" />;
-              const key = claveDia(fecha);
-              const cantidad = eventosPorDia.get(key)?.length || 0;
-              return (
-                <button key={key} type="button" onClick={() => setDiaSeleccionado(key)} aria-pressed={diaSeleccionado === key} aria-label={`${fecha.toLocaleDateString('es-PY', { dateStyle: 'full' })}${cantidad ? `, ${cantidad} ${cantidad === 1 ? 'actividad' : 'actividades'}` : ''}`} className={`relative flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-semibold tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-brand ${diaSeleccionado === key ? 'bg-brand text-content-inverse shadow-sm' : key === hoy ? 'bg-brand-soft text-brand-text' : 'text-content-2 hover:bg-surface-2'}`}>
-                  {fecha.getDate()}
-                  {cantidad > 0 && <span aria-hidden="true" className={`h-1 w-1 rounded-full ${diaSeleccionado === key ? 'bg-white' : 'bg-brand'}`} />}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-[10px] text-content-3">Las fechas se calculan con los datos registrados. El sistema no tiene campos de agenda manual de mantenimiento.</p>
-        </section>
-
-        <section className="min-w-0 border-t border-line pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0" aria-live="polite">
-          <h3 className="text-xs font-bold uppercase tracking-wide text-content-2">{fechaAgenda(diaSeleccionado)?.toLocaleDateString('es-PY', { dateStyle: 'full' }) || 'Actividades del día'}</h3>
-          {eventosDia.length === 0 ? (
-            <div className="mt-3 flex min-h-28 flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface-2/60 px-4 text-center">
-              <i className="fa-regular fa-calendar text-lg text-content-3" aria-hidden="true" />
-              <p className="mt-2 text-label font-medium text-content-3">No hay actividades registradas para este día.</p>
-            </div>
-          ) : (
-            <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto custom-scrollbar">
-              {eventosDia.map((evento, indice) => (
-                <li key={`${evento.tipo}-${evento.bienId || evento.fecha}-${indice}`}>
-                  <button type="button" onClick={() => evento.tipo === 'asignacion' ? onAbrirFC10(evento) : onAbrirBien(evento)} className="flex w-full items-start gap-2.5 rounded-xl p-2.5 text-left hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand">
-                    <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${evento.tipo === 'vencimiento' ? 'bg-warn-soft text-warn' : evento.tipo === 'asignacion' ? 'bg-info-soft text-info' : 'bg-brand-soft text-brand-text'}`} aria-hidden="true"><i className={`fa-solid ${evento.tipo === 'vencimiento' ? 'fa-hourglass-end' : evento.tipo === 'asignacion' ? 'fa-file-signature' : 'fa-box'}`} /></span>
-                    <span className="min-w-0 flex-1"><span className="block text-label font-bold text-content-1">{evento.titulo}</span><span className="mt-0.5 block truncate text-[10px] text-content-3">{evento.detalle}</span></span>
-                    <i className="fa-solid fa-arrow-up-right-from-square mt-1 text-[9px] text-content-3" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
-    </Card>
-  );
-}
 
 // Vista del panel principal (extraída de App.jsx, Fase 5).
 export default function DashboardView({
@@ -161,7 +23,7 @@ export default function DashboardView({
   setFiltroQR, setFiltroFC10, setFiltroPendiente, setFiltroAnio, setCurrentPage,
   setBienEditing, setIsBienModalOpen, fileInputRef, handleExportInventarioCSV,
   setIsBulkQR, setQrTargetBien, setIsQRModalOpen, openFC03Modal,
-  setFc10Year, setFc10Month,
+  setFc10Year: _setFc10Year, setFc10Month: _setFc10Month,
   fc10List, bienes, requestDependenciaChange
 }) {
   const actasPorFirmar = useMemo(() => (fc10List || [])
@@ -288,7 +150,7 @@ export default function DashboardView({
     : 0;
 
   return (
-    <div className="dashboard-stagger mx-auto w-full max-w-[1680px] space-y-4 pb-4">
+    <div className="dashboard-stagger mx-auto w-full max-w-[1680px] space-y-3 pb-2">
       <header className="flex flex-col justify-between gap-3 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div className="min-w-0">
           <div className="mb-3 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-text">

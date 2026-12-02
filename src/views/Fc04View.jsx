@@ -16,7 +16,7 @@ export default function Fc04View({
     return filteredFC04.filter(fc => [fc.numeroFormulario, fc.origenMovimiento, fc.observaciones, fc.id, ...(fc.bienes || []).map(b => `${b.rotulo || ''} ${b.descripcion || ''}`)].filter(Boolean).join(' ').toLocaleLowerCase('es').includes(q));
   }, [filteredFC04, busqueda]);
   return (
-    <div className="module-screen records-workspace flex flex-col flex-1 space-y-4 pb-12">
+    <div className="module-screen records-workspace flex flex-col flex-1 space-y-3.5 pb-6">
       <Card className="records-hero overflow-hidden border-brand/15 p-0 shadow-panel">
         <div className="bg-surface-1 p-5 sm:p-6">
           <PageHeader

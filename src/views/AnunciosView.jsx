@@ -62,7 +62,7 @@ export default function AnunciosView({
   }), [anunciosGrupos, busqueda, filtroAlcance]);
 
   return (
-    <div className="module-screen announcement-workspace space-y-4 pb-12 font-sans">
+    <div className="module-screen announcement-workspace space-y-3.5 pb-6 font-sans">
       {/* Encabezado con métricas */}
       <Card className="announcement-hero overflow-hidden border-line p-0 shadow-panel">
         <div className="hero-institutional p-5 text-white sm:p-6 [&_h1]:!text-white [&_p]:!text-white/80">

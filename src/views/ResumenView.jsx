@@ -48,7 +48,7 @@ export default function ResumenView({
   ];
 
   return (
-    <div className="module-screen space-y-5 pb-12">
+    <div className="module-screen space-y-4 pb-6">
       <section className="summary-hero rounded-panel border border-line bg-surface-1 p-5 shadow-card sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="min-w-0 flex-1">

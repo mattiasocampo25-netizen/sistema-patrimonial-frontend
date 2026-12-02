@@ -34,9 +34,9 @@ export default function Fc11View({
     else setErrorRegistro('No se pudo registrar. Revisa los datos o vuelve a intentar.');
   };
   return (
-    <div className="module-screen records-workspace flex flex-col flex-1 space-y-4 pb-12">
+    <div className="module-screen records-workspace flex flex-col flex-1 space-y-3.5 pb-6">
       <Card className="records-hero overflow-hidden border-brand/15 p-0 shadow-panel">
-        <div className="bg-gradient-to-r from-brand-soft/70 via-surface-1 to-surface-1 p-5 sm:p-6 dark:from-brand/10 dark:via-surface-1 dark:to-surface-1">
+        <div className="bg-surface-1 p-4 sm:p-5">
           <PageHeader
             titulo={'Autorizaciones de Traslado (FC-11)'}
             descripcion={'Movimientos y devoluciones. Los FC-11 pendientes de firma se mantienen visibles aunque cambies el periodo.'}

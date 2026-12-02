@@ -195,3 +195,96 @@ html, body, #root { background: var(--vs-bg); }
   .dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child { grid-template-columns: 1fr; }
   .dashboard-stagger > header { padding-inline: .2rem !important; }
 }
+
+/* Renovación integral: una interfaz de trabajo sobria, compacta y consistente. */
+:root {
+  --ux-bg: #f4f7f7;
+  --ux-panel: #ffffff;
+  --ux-panel-muted: #f7faf9;
+  --ux-ink: #173843;
+  --ux-muted: #6d858a;
+  --ux-line: #dce7e5;
+  --ux-accent: #087d70;
+  --ux-accent-strong: #056257;
+  --ux-accent-soft: #e5f3ef;
+  --ux-danger: #c64f54;
+  --ux-radius: 10px;
+}
+.dark {
+  --ux-bg: #0e2027;
+  --ux-panel: #142f38;
+  --ux-panel-muted: #183b43;
+  --ux-ink: #edf8f6;
+  --ux-muted: #a4bfba;
+  --ux-line: #2b4b52;
+  --ux-accent: #61d4bd;
+  --ux-accent-strong: #8be5d2;
+  --ux-accent-soft: #16473f;
+}
+html { background: var(--ux-bg); }
+body { font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; background: var(--ux-bg); color: var(--ux-ink); }
+button, input, select, textarea { font-family: inherit; }
+
+.app-layout, .app-layout-content, .workspace-main { background: var(--ux-bg) !important; color: var(--ux-ink) !important; }
+.workspace-main { padding: 1.25rem clamp(1rem, 2.2vw, 2.5rem) 3rem !important; }
+.workspace-main > div { max-width: 1440px !important; }
+
+.sidebar-premium {
+  width: 224px !important;
+  background: #103944 !important;
+  box-shadow: 8px 0 22px rgb(11 46 56 / .08) !important;
+}
+.sidebar-premium > div:first-child { min-height: 76px; padding: .9rem 1rem !important; }
+.sidebar-premium > nav { padding: .9rem .7rem !important; }
+.sidebar-premium nav input { height: 2.25rem !important; border-radius: 7px !important; background: rgb(255 255 255 / .08) !important; }
+.sidebar-premium nav [data-tour^="nav-"] { min-height: 2.3rem; border-radius: 6px !important; font-size: .76rem !important; }
+.sidebar-premium nav [aria-current="page"] { background: #1d5c5d !important; box-shadow: inset 3px 0 #65d5bf !important; }
+.sidebar-premium .sidebar-profile { padding: .8rem !important; background: #0d303a !important; }
+
+.topbar-premium { min-height: 3.6rem !important; background: var(--ux-panel) !important; border-bottom: 1px solid var(--ux-line) !important; box-shadow: none !important; }
+.topbar-premium::before { display: none; }
+.topbar-premium button { border-radius: 7px !important; }
+
+.workspace-main :is(.rounded-panel, .rounded-card, .users-table-panel, .staff-filter-panel, .inventory-command-surface, .staff-table-panel) {
+  border-radius: var(--ux-radius) !important;
+  border-color: var(--ux-line) !important;
+  background: var(--ux-panel) !important;
+  box-shadow: 0 2px 8px rgb(23 56 67 / .035) !important;
+}
+.workspace-main :is(.rounded-panel, .rounded-card, .users-table-panel, .staff-filter-panel, .inventory-command-surface, .staff-table-panel):hover { box-shadow: 0 4px 12px rgb(23 56 67 / .06) !important; }
+.workspace-main :is(input, select, textarea) { border-radius: 7px !important; background: var(--ux-panel) !important; border-color: var(--ux-line) !important; box-shadow: none !important; }
+.workspace-main :is(input, select, textarea):focus { border-color: var(--ux-accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ux-accent) 16%, transparent) !important; }
+.workspace-main table thead th { background: var(--ux-panel-muted) !important; color: var(--ux-muted) !important; }
+.workspace-main table tbody tr { border-color: var(--ux-line) !important; }
+.workspace-main table tbody tr:hover td { background: var(--ux-accent-soft) !important; }
+.workspace-main .bg-brand, .workspace-main button.bg-brand { background: var(--ux-accent) !important; }
+.workspace-main .bg-brand:hover, .workspace-main button.bg-brand:hover { background: var(--ux-accent-strong) !important; }
+
+.module-page-header, .records-hero, .staff-hero, .users-hero, .help-hero, .summary-hero { border-radius: var(--ux-radius) !important; border: 1px solid var(--ux-line) !important; background: var(--ux-panel) !important; box-shadow: 0 2px 8px rgb(23 56 67 / .035) !important; }
+.audit-hero, .announcement-workspace .announcement-hero { border-radius: var(--ux-radius) !important; background: #0e5960 !important; }
+
+.dashboard-stagger > header { min-height: 6.5rem; padding: 1.25rem 1.35rem !important; }
+.dashboard-stagger > header h1 { font-size: clamp(1.45rem, 2vw, 2rem) !important; }
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child > button { min-height: 6.1rem; border-radius: var(--ux-radius) !important; box-shadow: 0 2px 8px rgb(23 56 67 / .035) !important; }
+.dashboard-stagger > section[aria-label="Indicadores del inventario"] > div:last-child > button:hover { transform: none; }
+.dashboard-workspaces-grid > section[aria-label="Avance de asignación"] { background: var(--ux-accent-soft) !important; }
+
+.login-experience { border-radius: 12px !important; border-color: var(--ux-line) !important; box-shadow: 0 18px 48px rgb(23 56 67 / .12) !important; }
+.login-experience input { border-radius: 7px !important; border-color: var(--ux-line) !important; }
+.login-experience button[type="submit"] { border-radius: 7px !important; background: var(--ux-accent) !important; }
+
+.ui-toast, .sync-banner, .processing-card { border-radius: 10px !important; border-color: var(--ux-line) !important; }
+.modal-backdrop, [role="dialog"] > div { backdrop-filter: blur(8px); }
+
+@media (max-width: 1023px) {
+  .sidebar-premium { width: 76px !important; }
+  .workspace-main { padding-inline: .9rem !important; }
+}
+@media (max-width: 640px) {
+  .sidebar-premium { width: 0 !important; }
+  .workspace-main { padding: .75rem .7rem 5rem !important; }
+  .dashboard-stagger { gap: .75rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

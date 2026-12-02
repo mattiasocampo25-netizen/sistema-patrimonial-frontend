@@ -63,9 +63,9 @@
   --color-pastel-8: var(--pastel-8);
 
   /* --- Radios: una sola escala para toda la app --- */
-  --radius-control: 0.75rem;
-  --radius-card: 1rem;
-  --radius-panel: 1.25rem;
+  --radius-control: 0.7rem;
+  --radius-card: 1.1rem;
+  --radius-panel: 1.35rem;
   --radius-pill: 9999px;
   /* Radios de Tailwind alineados con la escala de componentes. */
   --radius-sm: 0.625rem;
@@ -76,9 +76,9 @@
   --radius-3xl: var(--radius-panel);
 
   /* --- Sombras: tres niveles de elevación --- */
-  --shadow-card: 0 2px 8px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
-  --shadow-panel: 0 12px 40px rgb(15 23 42 / 0.08), 0 4px 12px rgb(15 23 42 / 0.04);
-  --shadow-pop: 0 24px 64px rgb(15 23 42 / 0.12), 0 8px 20px rgb(15 23 42 / 0.06);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06);
+  --shadow-panel: 0 18px 48px rgb(15 23 42 / 0.1), 0 5px 14px rgb(15 23 42 / 0.05);
+  --shadow-pop: 0 28px 70px rgb(15 23 42 / 0.18), 0 8px 24px rgb(15 23 42 / 0.08);
 
   /* --- Movimiento --- */
   --dur-fast: 120ms;
@@ -111,10 +111,10 @@
   color-scheme: light;
 
   /* Fondo institucional neutro, superficies con separación clara */
-  --canvas: #f4faf9;
+  --canvas: #f6f7f4;
   --surface-1: #ffffff;
-  --surface-2: #f1f8f7;
-  --surface-3: #e5f1ef;
+  --surface-2: #eef3f0;
+  --surface-3: #e1ebe7;
   --surface-glass: rgb(255 255 255 / 0.9);
 
   /* Texto con excelente contraste */
@@ -124,23 +124,23 @@
   --content-inverse: #ffffff;
 
   /* Bordes sutiles */
-  --line: rgb(226 232 240 / .9);
-  --line-strong: #cbd5e1;
+  --line: rgb(208 220 216 / .95);
+  --line-strong: #b7cbc5;
 
   /* El sidebar comparte superficie, contraste y bordes con la barra superior. */
-  --sidebar: #ffffff;
-  --sidebar-content: #0f172a;
-  --sidebar-content-2: #475569;
-  --sidebar-content-3: #64748b;
-  --sidebar-line: #e2e8f0;
+  --sidebar: #102b38;
+  --sidebar-content: #f5fbf8;
+  --sidebar-content-2: #b9d0cb;
+  --sidebar-content-3: #789994;
+  --sidebar-line: rgb(255 255 255 / .12);
 
   /* Marca azul profesional */
-  --brand: #0f766e;
-  --brand-hover: #115e59;
-  --brand-soft: #e6f7f4;
-  --brand-text: #0f5f59;
-  --accent: #6366f1;
-  --accent-soft: #eef2ff;
+  --brand: #087f78;
+  --brand-hover: #06635f;
+  --brand-soft: #dff5ef;
+  --brand-text: #08645e;
+  --accent: #ef9d43;
+  --accent-soft: #fff0db;
 
   /* Estados */
   --danger: #dc2626;
@@ -149,8 +149,8 @@
   --warn-soft: #fffbeb;
   --ok: #059669;
   --ok-soft: #ecfdf5;
-  --info: #766042;
-  --info-soft: #f4eee4;
+  --info: #356c85;
+  --info-soft: #e6f1f6;
 
   /* Paleta pastel */
   --pastel-1: #d1fae5;

@@ -521,6 +521,96 @@ select:focus {
   color: #09090b;
 }
 
+/* -------------------------------------------------------------------------
+ * Rediseño SIGEP 2026
+ * Una capa transversal para que los módulos antiguos y nuevos compartan la
+ * misma atmósfera: navegación institucional oscura, lienzo marfil y acentos
+ * funcionales. No cambia la lógica ni los nombres de clase de los módulos.
+ * ------------------------------------------------------------------------- */
+.app-layout {
+  background:
+    radial-gradient(circle at 86% -10%, rgb(239 157 67 / .09), transparent 28rem),
+    var(--canvas);
+}
+
+.workspace-main {
+  background-color: transparent;
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / .55), transparent 42%),
+    radial-gradient(circle at 4% 0%, rgb(8 127 120 / .065), transparent 26rem);
+}
+
+.sidebar-premium {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sidebar);
+  background-image:
+    radial-gradient(circle at 18% 0%, rgb(55 191 169 / .2), transparent 19rem),
+    linear-gradient(180deg, #123b49 0%, #102b38 52%, #0c2430 100%);
+  border-color: rgb(255 255 255 / .12);
+  box-shadow: 10px 0 34px rgb(16 43 56 / .14);
+}
+
+.sidebar-premium::after {
+  content: "";
+  position: absolute;
+  inset: auto -5rem -7rem auto;
+  width: 16rem;
+  height: 16rem;
+  border: 1px solid rgb(239 157 67 / .18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgb(239 157 67 / .035), 0 0 0 4rem rgb(239 157 67 / .025);
+  pointer-events: none;
+}
+
+.topbar-premium {
+  min-height: 4.4rem;
+  border-bottom-color: var(--line);
+  background: rgb(255 255 255 / .88);
+  box-shadow: 0 1px 0 rgb(16 43 56 / .04), 0 10px 28px rgb(16 43 56 / .04);
+}
+
+.topbar-premium::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: .28rem;
+  background: linear-gradient(180deg, var(--accent), var(--brand));
+}
+
+.dashboard-metric-card,
+.ui-panel,
+.rounded-card,
+.rounded-panel {
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-metric-card:hover,
+.ui-panel:hover,
+.rounded-card:hover,
+.rounded-panel:hover {
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--line));
+  box-shadow: var(--shadow-panel);
+}
+
+.module-page-header {
+  border-left-color: var(--accent);
+  padding-left: 1rem;
+}
+
+table thead {
+  background: linear-gradient(90deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 45%, transparent));
+}
+
+table tbody tr { border-color: var(--line); }
+table tbody tr:hover { background: color-mix(in srgb, var(--brand-soft) 56%, transparent); }
+
+@media (max-width: 1023px) {
+  .topbar-premium { min-height: 4rem; }
+  .workspace-main { background-image: linear-gradient(135deg, rgb(255 255 255 / .7), transparent 42%); }
+}
+
 /* ============================================================================
  * ANIMACIONES DEL SISTEMA (definición centralizada)
  * Todas respetan prefers-reduced-motion.
@@ -1017,6 +1107,64 @@ html.font-lg { font-size: 18px; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
   animation: none !important;
   transition: none !important;
+}
+
+/* Composiciones por módulo: cada área conserva su función, pero tiene una
+   personalidad operativa propia dentro del mismo lenguaje visual. */
+.module-screen, .inventory-view { max-width: 1480px; margin-inline: auto; width: 100%; }
+.module-screen > :is(.records-hero, .staff-hero, .users-hero, .help-hero, .summary-hero, .announcement-hero),
+.inventory-view > .records-hero { position: relative; isolation: isolate; }
+.module-screen > :is(.records-hero, .staff-hero, .users-hero, .help-hero, .summary-hero)::after,
+.inventory-view > .records-hero::after {
+  content: ""; position: absolute; z-index: -1; width: 18rem; height: 18rem; right: -8rem; top: -10rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 50%;
+  box-shadow: 0 0 0 2rem color-mix(in srgb, var(--accent) 7%, transparent), 0 0 0 4rem color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.records-workspace .records-hero,
+.staff-workspace .staff-hero,
+.users-workspace .users-hero,
+.help-workspace .help-hero,
+.summary-hero {
+  border-color: color-mix(in srgb, var(--brand) 22%, var(--line)) !important;
+  background: linear-gradient(135deg, var(--surface-1), color-mix(in srgb, var(--brand-soft) 42%, var(--surface-1))) !important;
+}
+.records-workspace .records-hero > div:first-child,
+.help-workspace .help-hero > div:first-child { background: transparent !important; }
+
+.inventory-view > .overflow-hidden:first-child,
+.fc10-hero,
+.audit-workspace .audit-nav,
+.users-table-panel,
+.staff-filter-panel { border-radius: 1.25rem !important; }
+.inventory-view .inventory-command-surface { background: var(--surface-1) !important; }
+.inventory-view .inventory-item-card { border-radius: 1rem !important; background: var(--surface-1) !important; }
+.inventory-view .inventory-item-card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgb(16 43 56 / .1) !important; }
+
+.audit-workspace .audit-hero,
+.approvals-workspace > section:first-child > section {
+  background: linear-gradient(135deg, #0c3946, #087f78 58%, #126271) !important;
+  box-shadow: 0 18px 42px rgb(8 127 120 / .18) !important;
+}
+.audit-workspace .audit-tab[aria-selected="true"] { background: linear-gradient(135deg, var(--brand), #126271) !important; }
+.approvals-workspace .rounded-\[26px\] { border-radius: 1.35rem !important; }
+
+.users-summary-tile {
+  border: 1px solid var(--line) !important; border-radius: 1rem !important; background: var(--surface-1) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.users-summary-icon { background: var(--brand-soft) !important; color: var(--brand-text) !important; }
+.users-summary-icon.users-summary-admin { background: var(--accent-soft) !important; color: var(--accent) !important; }
+
+.fc10-hero, .records-workspace .fc10-hero { background: linear-gradient(135deg, var(--surface-1), var(--surface-2)) !important; }
+.fc10-hero .bg-brand { background: var(--brand) !important; }
+.fc10-hero :where(button, .ui-button)[aria-pressed="true"] { box-shadow: 0 8px 18px var(--ui-glow); }
+
+.bien-qr-publico, main:has(.qr-public-card) { background: radial-gradient(circle at 85% 0%, rgb(239 157 67 / .1), transparent 22rem), var(--canvas) !important; }
+
+@media (max-width: 720px) {
+  .module-screen, .inventory-view { padding-inline: .75rem; }
+  .module-screen > :is(.records-hero, .staff-hero, .users-hero, .help-hero, .summary-hero) { border-radius: 1rem !important; }
+  .module-screen > :is(.records-hero, .staff-hero, .users-hero, .help-hero, .summary-hero)::after { width: 10rem; height: 10rem; right: -6rem; top: -6rem; }
 }
 .reduce-motion { scroll-behavior: auto !important; }
 .reduce-motion .login-rise { opacity: 1 !important; }
@@ -2192,7 +2340,24 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 .login-experience :where(button[type="submit"], .bg-brand):hover { background: var(--brand-hover) !important; }
 
 /* Final precedence layer for the unified UNP visual system. */
-.sidebar-premium { background: #f3f1ed !important; border-right: 1px solid #e7e5e0 !important; }
+.sidebar-premium {
+  background: linear-gradient(180deg, #123b49 0%, #102b38 55%, #0c2430 100%) !important;
+  border-right: 1px solid rgb(255 255 255 / .12) !important;
+  box-shadow: 10px 0 34px rgb(16 43 56 / .14) !important;
+}
+
+.topbar-premium {
+  height: auto !important;
+  min-height: 4.4rem;
+  background: rgb(255 255 255 / .9) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 10px 28px rgb(16 43 56 / .04) !important;
+}
+
+.workspace-main {
+  background-color: var(--canvas) !important;
+  background-image: linear-gradient(135deg, rgb(255 255 255 / .55), transparent 42%), radial-gradient(circle at 4% 0%, rgb(8 127 120 / .065), transparent 26rem) !important;
+}
 .sidebar-premium nav [aria-current="page"] { background: #fff !important; border: 1px solid #e2dfd9 !important; color: #18181b !important; }
 .sidebar-premium nav [aria-current="page"] :is(i, span) { color: #854d27 !important; }
 .topbar-premium { background: #f8f7f4 !important; border-bottom: 1px solid #e7e5e0 !important; }
@@ -2211,6 +2376,157 @@ body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
 .inventory-view .inventory-filter-pills > button { background: #fff !important; border-color: #cbd5e1 !important; color: #475569 !important; }
 .inventory-view .inventory-filter-pills > button[aria-pressed="true"], .inventory-view .inventory-filter-pills > button:hover { background: #7c4a27 !important; border-color: #7c4a27 !important; color: #fff !important; }
 .inventory-command-surface .ui-button:not(.bg-brand), .inventory-command-surface summary { background: #fff !important; border-color: #e2e8f0 !important; color: #475569 !important; }
+
+/* Última capa: neutraliza estilos heredados de la iteración anterior. */
+.sidebar-premium nav [aria-current="page"] {
+  background: color-mix(in srgb, var(--brand) 20%, transparent) !important;
+  border-color: rgb(255 255 255 / .16) !important;
+  color: var(--sidebar-content) !important;
+}
+.sidebar-premium nav [aria-current="page"] :is(i, span) { color: #72e0c6 !important; }
+.topbar-premium { background: rgb(255 255 255 / .9) !important; border-bottom-color: var(--line) !important; }
+.workspace-main { background: var(--canvas) !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand) { background: var(--brand) !important; }
+.workspace-main :where(.bg-brand, button.bg-brand, .ui-button.bg-brand):hover { background: var(--brand-hover) !important; }
+.workspace-main :where(table tbody tr) { border-bottom-color: var(--line) !important; }
+.workspace-main :where(table tbody tr:hover td) { background: color-mix(in srgb, var(--brand-soft) 56%, transparent) !important; }
+
+/* -------------------------------------------------------------------------
+ * Sistema visual final — superficies, iconos, acceso y estados.
+ * Esta capa se mantiene al final del archivo para evitar que los estilos
+ * históricos de módulos antiguos vuelvan a dominar la interfaz.
+ * ------------------------------------------------------------------------- */
+:root {
+  --ui-ink: #102b38;
+  --ui-muted: #5d7475;
+  --ui-glow: rgb(8 127 120 / .16);
+}
+
+.dark {
+  --canvas: #091a22;
+  --surface-1: #102932;
+  --surface-2: #163640;
+  --surface-3: #1e4650;
+  --line: rgb(157 207 199 / .18);
+  --line-strong: rgb(157 207 199 / .3);
+  --content-1: #f1fbf7;
+  --content-2: #c1d8d2;
+  --content-3: #91b2ab;
+  --brand: #36c8b0;
+  --brand-hover: #62dfc8;
+  --brand-soft: rgb(54 200 176 / .14);
+  --brand-text: #76e2cd;
+  --accent: #f6b866;
+  --accent-soft: rgb(246 184 102 / .15);
+  --sidebar: #071d27;
+}
+
+/* Controles: una sola silueta, una sola respuesta de foco. */
+:where(button, .ui-button, input, select, textarea, [role="button"]) {
+  transition: color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-standard);
+}
+
+:where(button, .ui-button):not(:disabled):hover { transform: translateY(-1px); }
+:where(button, .ui-button):not(:disabled):active { transform: translateY(0) scale(.985); }
+:where(input, select, textarea) {
+  border-color: var(--line) !important;
+  background: var(--surface-1) !important;
+  color: var(--content-1) !important;
+}
+:where(input, select, textarea):focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px var(--ui-glow) !important;
+}
+
+/* Iconografía: los iconos viven en contenedores con intención, no flotando. */
+.workspace-main :where(.fa-solid, .fa-regular, .fa-brands) { line-height: 1; }
+.workspace-main :where(.rounded-card, .rounded-panel, .rounded-xl, .rounded-2xl) > :where(i.fa-solid, i.fa-regular):first-child {
+  color: var(--brand-text);
+}
+.topbar-premium :where(i.fa-solid, i.fa-regular) { color: currentColor; }
+.sidebar-premium :where(i.fa-solid, i.fa-regular) { color: currentColor; }
+
+/* Login: primera impresión propia del producto, con marca y jerarquía claras. */
+.login-experience {
+  border-color: var(--line) !important;
+  border-radius: 1.6rem !important;
+  background: var(--surface-1) !important;
+  box-shadow: 0 30px 90px rgb(16 43 56 / .18) !important;
+}
+.login-experience aside {
+  background:
+    linear-gradient(145deg, rgb(10 39 53 / .83), rgb(8 105 97 / .74)),
+    url('/UNP-Site-Logo.png') center/cover !important;
+}
+.login-experience aside::after {
+  content: "";
+  position: absolute;
+  inset: auto -5rem -6rem auto;
+  width: 19rem;
+  height: 19rem;
+  border: 1px solid rgb(246 184 102 / .35);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgb(246 184 102 / .06), 0 0 0 4rem rgb(246 184 102 / .035);
+}
+.login-experience section { background: var(--surface-1) !important; }
+.login-experience input { min-height: 3.35rem !important; border-radius: .9rem !important; }
+.login-experience button[type="submit"] {
+  min-height: 3.35rem !important;
+  border-radius: .9rem !important;
+  background: linear-gradient(135deg, var(--brand), var(--brand-hover)) !important;
+  box-shadow: 0 14px 26px var(--ui-glow) !important;
+}
+.login-experience button[type="submit"]:hover { filter: saturate(1.08) brightness(1.03); }
+
+/* Avisos: lectura rápida y separación clara entre crear y consultar. */
+.announcement-workspace .announcement-hero {
+  border-radius: 1.4rem !important;
+  background: linear-gradient(135deg, var(--brand), #126271) !important;
+  border-color: transparent !important;
+  box-shadow: 0 18px 42px rgb(8 127 120 / .18) !important;
+}
+.announcement-workspace .announcement-hero :where(h1, h2, h3, p, span, i) { color: #f4fffc !important; }
+.announcement-workspace .announcement-compose {
+  border: 1px solid var(--line) !important;
+  border-radius: 1.25rem !important;
+  background: var(--surface-1) !important;
+}
+
+/* Mantenimiento: misma marca que el producto, sin parecer una pantalla ajena. */
+.maintenance-screen {
+  background: radial-gradient(circle at 15% 0%, rgb(54 200 176 / .18), transparent 28rem), #071d27 !important;
+}
+.maintenance-screen .maintenance-card { border-color: rgb(157 207 199 / .22) !important; background: rgb(16 41 50 / .72) !important; }
+.maintenance-screen .maintenance-status-dot { background: var(--accent) !important; box-shadow: 0 0 0 .3rem rgb(246 184 102 / .15) !important; }
+
+/* Modales: capa, cabecera y acciones consistentes. */
+[role="dialog"] { backdrop-filter: blur(8px); }
+[role="dialog"] > div {
+  border: 1px solid var(--line) !important;
+  border-radius: 1.35rem !important;
+  background: var(--surface-1) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+[role="dialog"] :where(header, .modal-header) { border-bottom-color: var(--line) !important; }
+
+/* Estados globales: menos ruido, más señal. */
+.skeleton, [aria-busy="true"] { background: linear-gradient(100deg, var(--surface-2), var(--surface-3), var(--surface-2)); background-size: 200% 100%; animation: sigep-shimmer 1.5s ease-in-out infinite; }
+.empty-state, [data-empty-state="true"] { border-color: var(--line) !important; background: color-mix(in srgb, var(--surface-2) 64%, transparent) !important; }
+
+@keyframes sigep-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
 .inventory-command-surface .ui-button:not(.bg-brand) i { color: #047857 !important; }
 .inventory-view .inventory-selection-bar { background: #fff !important; border-color: #e7e5e0 !important; }
 .login-experience aside { background: #1c1917 !important; }

@@ -333,7 +333,7 @@ export default function InventarioView({
 
       {/* Barra de Acciones Rápidas: secundarias con scroll, CTA primario siempre visible */}
       <div className="inventory-actions">
-      <div className="inventory-actions-scroll flex items-center gap-2 min-w-0 overflow-x-auto hide-scrollbar py-0.5 -my-0.5">
+      <div className="inventory-actions-scroll flex flex-wrap items-center gap-2 min-w-0 py-0.5">
         <button type="button" className="inventory-export-toggle inline-flex h-10 shrink-0 items-center gap-2 rounded-control border border-line bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-xs transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-expanded={mostrarImportExport} aria-controls="inventory-export-options" onClick={() => setMostrarImportExport(open => !open)}>Importar / Exportar <i className={`fa-solid fa-chevron-${mostrarImportExport ? 'up' : 'down'} text-[10px]`} aria-hidden="true" /></button>
 
         {ultimaExportacion && (

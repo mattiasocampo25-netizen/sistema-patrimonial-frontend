@@ -65,13 +65,13 @@ export default function AnunciosView({
     <div className="module-screen announcement-workspace space-y-4 pb-12 font-sans">
       {/* Encabezado con métricas */}
       <Card className="announcement-hero overflow-hidden border-line p-0 shadow-panel">
-        <div className="hero-institutional p-5 text-white sm:p-6">
+        <div className="hero-institutional p-5 text-white sm:p-6 [&_h1]:!text-white [&_p]:!text-white/80">
           <PageHeader
             titulo={'Anuncios del Sistema'}
             descripcion={'Comunicados oficiales del desarrollador a todos o a un usuario específico'}
             icono="fa-bullhorn"
             contador={(
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-surface-3 dark:bg-surface-1/10 text-content-2 dark:text-content-3 border border-line dark:border-white/10 whitespace-nowrap shrink-0">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-white/15 text-white border border-white/25 whitespace-nowrap shrink-0">
                 {totalEnviados} enviados
               </span>
             )}

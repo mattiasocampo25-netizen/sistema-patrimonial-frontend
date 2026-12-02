@@ -288,8 +288,8 @@ export default function DashboardView({
     : 0;
 
   return (
-    <div className="dashboard-stagger mx-auto w-full max-w-[1680px] space-y-6 pb-16">
-      <header className="flex flex-col justify-between gap-5 border-b border-line pb-5 sm:flex-row sm:items-end">
+    <div className="dashboard-stagger mx-auto w-full max-w-[1680px] space-y-4 pb-4">
+      <header className="flex flex-col justify-between gap-3 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div className="min-w-0">
           <div className="mb-3 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-text">
             <span className="h-1.5 w-7 rounded-full bg-brand" />
@@ -342,7 +342,7 @@ export default function DashboardView({
         </div>
       </header>
 
-      <ResumenSemanal dependenciaActual={dependenciaActual} onVerAuditoria={() => setActiveTab('auditoria')} />
+
       {widgets.metricas && (
         <section className="overflow-hidden rounded-panel border border-line bg-surface-1 shadow-card" aria-label="Indicadores del inventario" data-tour="dash-stats">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3.5">
@@ -482,35 +482,61 @@ export default function DashboardView({
       )}
 
       {widgets.tendencias && (
-        <details className="group overflow-hidden rounded-panel border border-line bg-surface-1 shadow-card">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-extrabold text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-            <span><span className="block text-[10px] uppercase tracking-[0.15em] text-brand-text">Evolución</span><span className="mt-1 block">Cobertura y actividad</span></span>
-            <i className="fa-solid fa-chevron-down text-content-3 transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="grid gap-5 border-t border-line bg-surface-2/40 p-4 sm:p-5 lg:grid-cols-2">
-            <section className="rounded-xl border border-line bg-surface-1 p-5">
-              <h2 className="text-xs font-extrabold uppercase tracking-wide text-content-1">Cobertura</h2>
-              <div className="mt-5 space-y-5">
-                {[{ label: 'FC-10', count: stats.withFc10, pct: stats.percFC10, icon: 'fa-file-signature', color: 'bg-emerald-500' }, { label: 'Etiquetado QR', count: stats.withQR, pct: stats.percQR, icon: 'fa-qrcode', color: 'bg-brand' }].map(row => (
-                  <div key={row.label}>
-                    <div className="mb-2 flex items-end justify-between gap-3"><span><span className="flex items-center gap-2 text-xs font-bold text-content-1"><i className={'fa-solid ' + row.icon + ' text-content-3'} aria-hidden="true" />{row.label}</span><span className="mt-1 block text-[10px] text-content-3">{Number(row.count || 0).toLocaleString('es-PY')} de {Number(stats.totalItems || 0).toLocaleString('es-PY')} bienes</span></span><span className="text-lg font-black tabular-nums text-content-1">{Number(row.pct || 0).toFixed(1)}%</span></div>
-                    <div className="h-2 overflow-hidden rounded-full bg-surface-3"><span className={'block h-full rounded-full transition-[width] duration-700 ' + row.color} style={{ width: Math.max(1.5, Number(row.pct || 0)) + '%' }} /></div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <section className="rounded-panel border border-line bg-surface-1 p-4 shadow-card">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xs font-extrabold uppercase tracking-wide text-content-1">Cobertura patrimonial</h2>
+              <span className="text-[11px] font-semibold text-content-3">{Number(stats.totalItems || 0).toLocaleString('es-PY')} bienes</span>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-4">
+              {[{ label: 'Con FC-10', count: stats.withFc10, pct: stats.percFC10, stroke: '#10b981' }, { label: 'Etiquetado QR', count: stats.withQR, pct: stats.percQR, stroke: 'var(--brand)' }].map(row => {
+                const pct = Math.min(100, Math.max(0, Number(row.pct || 0)));
+                const r = 28;
+                const c = 2 * Math.PI * r;
+                const offset = c - (pct / 100) * c;
+                return (
+                  <div key={row.label} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/50 p-3">
+                    <svg className="h-16 w-16 shrink-0 -rotate-90" viewBox="0 0 68 68" aria-hidden="true">
+                      <circle cx="34" cy="34" r={r} fill="none" stroke="var(--surface-3)" strokeWidth="7" />
+                      <circle cx="34" cy="34" r={r} fill="none" stroke={row.stroke} strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={offset} />
+                    </svg>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-bold text-content-2">{row.label}</span>
+                      <strong className="block text-xl font-black tabular-nums text-content-1">{pct.toFixed(1)}%</strong>
+                      <span className="block text-[10px] text-content-3 tabular-nums">{Number(row.count || 0).toLocaleString('es-PY')} bienes</span>
+                    </div>
                   </div>
-                ))}
-              </div>
-            </section>
-            <section className="rounded-xl border border-line bg-surface-1 p-5">
-              <div className="flex items-center justify-between"><h2 className="text-xs font-extrabold uppercase tracking-wide text-content-1">Actividad anual</h2><span className="text-[10px] font-semibold text-content-3">Adquisiciones y FC-10</span></div>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                <div><h3 className="mb-3 text-[10px] font-bold uppercase tracking-wide text-content-3">Adquisiciones</h3><div className="space-y-3">{timeStats.adqByYear.length === 0 ? <p className="py-3 text-center text-[11px] text-content-3">Sin adquisiciones.</p> : timeStats.adqByYear.map((item, index) => <SimpleBar key={item.year} label={item.year} value={item.count} max={timeStats.adqMax} colorClass={index === 0 ? 'bg-brand' : 'bg-slate-400'} bgClass="bg-surface-3" title={'Filtrar inventario por año ' + item.year} onClick={() => irInventario(() => setFiltroAnio(item.year))} />)}</div></div>
-                <div><h3 className="mb-3 text-[10px] font-bold uppercase tracking-wide text-content-3">Asignaciones FC-10</h3><div className="space-y-5"><SimpleBar label={'Actual (' + timeStats.currentMonthName + ')'} value={timeStats.asigCurrentMonth} max={timeStats.asigMax} colorClass="bg-emerald-500" bgClass="bg-surface-3" title="Ver asignaciones de este mes" onClick={() => { setFc10Year(timeStats.asigCurrent.year); setFc10Month(timeStats.asigCurrent.month); setActiveTab('fc10'); }} /><SimpleBar label={'Anterior (' + timeStats.prevMonthName + ')'} value={timeStats.asigPreviousMonth} max={timeStats.asigMax} colorClass="bg-slate-400" bgClass="bg-surface-3" title="Ver asignaciones del mes anterior" onClick={() => { setFc10Year(timeStats.asigPrev.year); setFc10Month(timeStats.asigPrev.month); setActiveTab('fc10'); }} /></div></div>
-              </div>
-            </section>
-          </div>
-        </details>
-      )}
+                );
+              })}
+            </div>
+          </section>
 
-      {widgets.agenda && <AgendaPatrimonial bienes={bienes} fc10List={fc10List} dependenciaActual={dependenciaActual} onAbrirBien={evento => irInventario(() => setFiltroAnio(evento.anioAdquisicion || evento.fecha.slice(0, 4)))} onAbrirFC10={evento => { setFc10Year(evento.fecha.slice(0, 4)); setFc10Month(evento.fecha.slice(5, 7)); setActiveTab('fc10'); }} />}
+          <section className="rounded-panel border border-line bg-surface-1 p-4 shadow-card">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xs font-extrabold uppercase tracking-wide text-content-1">Adquisiciones por año</h2>
+              <span className="text-[11px] font-semibold text-content-3">Gráfico vertical</span>
+            </div>
+            {timeStats.adqByYear.length === 0 ? (
+              <p className="py-8 text-center text-xs text-content-3">Sin adquisiciones registradas.</p>
+            ) : (
+              <div className="mt-3 flex h-28 items-end gap-2.5 pt-2">
+                {timeStats.adqByYear.slice(0, 6).map((item, index) => {
+                  const h = Math.max(12, Math.round((item.count / Math.max(1, timeStats.adqMax)) * 100));
+                  return (
+                    <button key={item.year} type="button" onClick={() => irInventario(() => setFiltroAnio(item.year))} title={`Filtrar inventario por año ${item.year}`} className="group flex flex-1 flex-col items-center gap-1.5 cursor-pointer">
+                      <span className="text-[10px] font-bold tabular-nums text-content-2 group-hover:text-brand-text">{item.count}</span>
+                      <div className="flex h-16 w-full items-end justify-center rounded-t-lg bg-surface-2/80 px-1">
+                        <span className={`w-full max-w-[32px] rounded-t-md transition-all group-hover:opacity-85 ${index === 0 ? 'bg-brand' : 'bg-brand/45'}`} style={{ height: `${h}%` }} />
+                      </div>
+                      <span className="text-[10px] font-bold tabular-nums text-content-3">{item.year}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
     </div>
   );
 }

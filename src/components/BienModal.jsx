@@ -374,7 +374,7 @@ export default function BienModal({
 
     return (
         <Dialogo className={STYLES.modalOverlay} onCerrar={solicitarCierre}>
-          <div className={STYLES.modalContent + " bien-modal-dialog max-w-5xl overflow-hidden !rounded-[24px] shadow-2xl"}>
+          <div className={STYLES.modalContent + " bien-modal-dialog max-w-6xl overflow-hidden !rounded-[24px] shadow-2xl"}>
 
             {/* Header */}
             <div className="bien-modal-header hero-institutional flex items-start justify-between gap-3 px-4 py-4 border-b border-white/15 text-white shrink-0 z-10 sm:items-center sm:px-6 sm:py-5">
@@ -415,7 +415,7 @@ export default function BienModal({
                   ))}
                 </nav>
               </div>
-              <div className="p-4 overflow-y-auto space-y-5 custom-scrollbar sm:p-7">
+              <div className="grid grid-cols-1 gap-4 overflow-y-auto p-4 custom-scrollbar sm:p-5 lg:grid-cols-2">
                 {!isOnline && (
                   <section role="alert" className="rounded-2xl border border-amber-500/40 bg-amber-50 p-4 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
                     <div className="flex items-start gap-3">

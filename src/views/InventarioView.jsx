@@ -311,15 +311,15 @@ export default function InventarioView({
           <span className="inventory-view-count-copy"><span className="inventory-view-count-label block text-[10px] font-semibold uppercase tracking-wide">{hayFiltroActivo ? 'Bienes en esta vista' : 'Bienes registrados'}</span><span className="inventory-view-count-value block text-sm font-extrabold tabular-nums">{(hayFiltroActivo ? filteredBienes.length : stats.totalItems).toLocaleString('es-PY')}</span></span>
         </div>
       </div>
-      <div className="inventory-filter-pills mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3" role="group" aria-label="Filtros rápidos del inventario">
+      <div className="inventory-filter-pills mt-3 flex flex-wrap gap-2 border-t border-line pt-3" role="group" aria-label="Filtros rápidos del inventario">
         {[
           { id: '', label: 'Todos', value: stats.totalItems, icon: 'fa-boxes-stacked' },
           { id: 'libresParaAsignar', label: 'Libres para asignar', value: stats.libresParaAsignar, icon: 'fa-box-open' },
           { id: 'observados', label: 'Con observación', value: stats.observados, icon: 'fa-triangle-exclamation' },
           { id: 'sinQR', label: 'Pendientes de QR', value: stats.withoutQR, icon: 'fa-qrcode' }
-        ].map(item => <button key={item.label} type="button" aria-pressed={item.id === 'sinQR' ? filtroQR === 'NO' : filtroPendiente === item.id && filtroQR !== 'NO'} onClick={() => { if (item.id === 'sinQR') { setFiltroQR(filtroQR === 'NO' ? 'ALL' : 'NO'); setFiltroPendiente(''); } else { setFiltroQR('ALL'); setFiltroPendiente(item.id); } setCurrentPage(1); }} className="inline-flex min-h-9 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white/85 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-pressed:border-white/60 aria-pressed:bg-white/20 aria-pressed:text-white">
-          <i className={`fa-solid ${item.icon} text-[11px]`} aria-hidden="true" />
-          <span>{item.label}</span><strong className="tabular-nums text-white">{Number(item.value || 0).toLocaleString('es-PY')}</strong>
+        ].map(item => <button key={item.label} type="button" aria-pressed={item.id === 'sinQR' ? filtroQR === 'NO' : filtroPendiente === item.id && filtroQR !== 'NO'} onClick={() => { if (item.id === 'sinQR') { setFiltroQR(filtroQR === 'NO' ? 'ALL' : 'NO'); setFiltroPendiente(''); } else { setFiltroQR('ALL'); setFiltroPendiente(item.id); } setCurrentPage(1); }} className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface-1/90 px-3 text-xs font-semibold text-content-2 shadow-xs transition hover:border-brand/35 hover:bg-brand-soft/60 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-content-inverse">
+          <i className={`fa-solid ${item.icon} text-[11px] opacity-80`} aria-hidden="true" />
+          <span>{item.label}</span><strong className="tabular-nums">{Number(item.value || 0).toLocaleString('es-PY')}</strong>
         </button>)}
       </div>
     </div>
@@ -334,7 +334,7 @@ export default function InventarioView({
       {/* Barra de Acciones Rápidas: secundarias con scroll, CTA primario siempre visible */}
       <div className="inventory-actions">
       <div className="inventory-actions-scroll flex items-center gap-2 min-w-0 overflow-x-auto hide-scrollbar py-0.5 -my-0.5">
-        <button type="button" className="inventory-export-toggle inline-flex h-10 shrink-0 items-center gap-2 rounded-control border border-content-3/20 bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-sm transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/10 dark:bg-[#1E1A16] dark:text-white/85 dark:hover:bg-[#2A241E]" aria-expanded={mostrarImportExport} aria-controls="inventory-export-options" onClick={() => setMostrarImportExport(open => !open)}>Importar / Exportar <i className={`fa-solid fa-chevron-${mostrarImportExport ? 'up' : 'down'} text-[10px]`} aria-hidden="true" /></button>
+        <button type="button" className="inventory-export-toggle inline-flex h-10 shrink-0 items-center gap-2 rounded-control border border-line bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-xs transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-expanded={mostrarImportExport} aria-controls="inventory-export-options" onClick={() => setMostrarImportExport(open => !open)}>Importar / Exportar <i className={`fa-solid fa-chevron-${mostrarImportExport ? 'up' : 'down'} text-[10px]`} aria-hidden="true" /></button>
 
         {ultimaExportacion && (
           <Button variante="subtle" icono="fa-rotate-right" onClick={onRepetirExport} title={`Repetir última exportación (${ultimaExportacion.formato.toUpperCase()}) con los filtros actuales`}>

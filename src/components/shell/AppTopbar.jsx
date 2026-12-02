@@ -124,30 +124,28 @@ export default function AppTopbar({
 
   return (
     <>
-      <header className="topbar-premium sticky top-0 z-[120] shrink-0 mx-0 mt-0 rounded-none border-x-0 border-t-0 backdrop-blur-xl shadow-none">
-        <div className="flex min-h-16 flex-wrap items-center gap-x-2 gap-y-0 px-3 sm:flex-nowrap sm:gap-3 sm:px-5">
+      <header className="topbar-premium sticky top-0 z-[120] shrink-0 mx-0 mt-0 border-b border-line bg-surface-glass backdrop-blur-xl">
+        <div className="flex min-h-[60px] flex-wrap items-center gap-x-2 gap-y-0 px-3 sm:flex-nowrap sm:gap-3 sm:px-5">
           {/* Menu (solo movil) */}
           <button
             type="button"
             onClick={() => setIsSidebarOpen(true)}
             aria-controls="sidebar-navigation"
             aria-expanded={!!isSidebarOpen}
-            className="order-1 sm:order-none lg:hidden h-10 w-10 shrink-0 rounded-control flex items-center justify-center text-content-2 hover:bg-surface-2 transition-[color,background-color,transform] duration-[var(--dur-fast)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="order-1 sm:order-none lg:hidden h-9 w-9 shrink-0 rounded-control flex items-center justify-center text-content-2 hover:bg-surface-2 transition-[color,background-color,transform] duration-[var(--dur-fast)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             title="Abrir menú"
             aria-label="Abrir menú"
           >
             <i className="fa-solid fa-bars" aria-hidden="true" />
           </button>
 
-          {/* Contexto: la dependencia en la que se esta trabajando.
-              Con `min-w-0` + `truncate`: en pantallas chicas se recorta en vez
-              de empujar el resto de la barra fuera de la pantalla. */}
+          {/* Contexto: dependencia y estado de sincronización */}
           <div className="order-3 flex w-full flex-none basis-full min-w-0 items-center gap-2 pb-2 sm:order-none sm:w-auto sm:flex-1 sm:basis-0 sm:pb-0">
-            <span className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-text" aria-hidden="true">
+            <span className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand-text" aria-hidden="true">
               <i className="fa-solid fa-building-columns text-xs" />
             </span>
             {isAdmin || isInventoryViewer ? (
-              <div className="min-w-0 flex-1 sm:max-w-[340px]">
+              <div className="min-w-0 flex-1 sm:max-w-[330px]">
                 <FiltroCombo
                   valor={dependenciaActual}
                   opciones={todasDependencias}
@@ -159,19 +157,20 @@ export default function AppTopbar({
                   etiquetaTodos="Selecciona una dependencia"
                   titulo={isAdmin ? 'Cambiar entorno de trabajo' : 'Consultar inventario de otra dependencia'}
                   ancho="w-full"
-                  className="!h-9 !rounded-full !border-transparent !bg-surface-2/70 font-semibold hover:!border-line hover:!bg-surface-2"
+                  compacto
+                  className="!h-9 !rounded-control !border-line !bg-surface-2 font-semibold text-content-1 hover:!border-line-strong hover:!bg-surface-3/70"
                 />
               </div>
             ) : (
               <span
                 title="Su cuenta está restringida a esta dependencia"
-                className="inline-flex items-center gap-2 h-10 min-w-0 max-w-full px-3 rounded-full bg-surface-2/70 border border-line text-body font-semibold text-content-2"
+                className="inline-flex items-center gap-2 h-9 min-w-0 max-w-full px-3 rounded-control bg-surface-2 border border-line text-body font-semibold text-content-1"
               >
-                <i className="fa-solid fa-lock text-[0.7em] shrink-0" aria-hidden="true" />
+                <i className="fa-solid fa-lock text-[0.7em] shrink-0 text-content-3" aria-hidden="true" />
                 <span className="truncate">{dependenciaActual}</span>
               </span>
             )}
-            <span title={estadoSync.title} role="status" aria-label={estadoSync.title} className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-2.5 text-label font-bold sm:px-2.5 xl:px-3 ${estadoSync.tone}`}>
+            <span title={estadoSync.title} role="status" aria-label={estadoSync.title} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-pill border px-2.5 text-[11px] font-bold ${estadoSync.tone}`}>
               <i className={`fa-solid ${estadoSync.icon}`} aria-hidden="true" />
               <span className="hidden max-sm:inline xl:inline">{estadoSync.label}</span>
             </span>
@@ -184,10 +183,10 @@ export default function AppTopbar({
                 type="button"
                 onClick={() => setActiveTab && setActiveTab('fc10')}
                 title={`${actasPorFirmarCount} actas con firmas pendientes`}
-                className="relative inline-flex items-center gap-2 h-10 px-3 rounded-full bg-brand-soft text-brand-text border border-brand/20 hover:bg-brand/10 transition-colors"
+                className="relative inline-flex items-center gap-1.5 h-9 px-3 rounded-control bg-warn-soft text-warn border border-warn/25 hover:brightness-95 transition-all"
               >
                 <i className="fa-solid fa-file-signature text-xs" aria-hidden="true" />
-                <span className="hidden sm:inline text-body font-bold tabular-nums">{actasPorFirmarCount}</span>
+                <span className="hidden sm:inline text-xs font-bold tabular-nums">{actasPorFirmarCount}</span>
               </button>
             ) : null}
 
@@ -196,7 +195,7 @@ export default function AppTopbar({
               onClick={() => setIsScannerOpen(true)}
               title="Escanear código QR"
               data-tour="scan"
-              className="hidden md:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-brand text-content-inverse font-bold shadow-sm shadow-brand/20 hover:bg-brand-hover hover:-translate-y-px transition-[background-color,transform,box-shadow]"
+              className="hidden md:inline-flex items-center gap-2 h-9 px-3.5 rounded-control bg-brand text-content-inverse text-xs font-bold shadow-xs hover:bg-brand-hover hover:-translate-y-px transition-[background-color,transform,box-shadow]"
             >
               <i className="fa-solid fa-qrcode text-xs" aria-hidden="true" />
               Escanear QR
@@ -205,17 +204,18 @@ export default function AppTopbar({
             <IconButton
               titulo="Escanear código QR"
               icono="fa-qrcode"
-              className="md:hidden rounded-full"
+              tamano="sm"
+              className="md:hidden"
               onClick={() => setIsScannerOpen(true)}
             />
 
-            <span aria-hidden="true" className="hidden sm:block w-px h-6 bg-line mx-1" />
+            <span aria-hidden="true" className="hidden sm:block w-px h-5 bg-line mx-1" />
 
             <IconButton
               titulo="Alternar tema claro / oscuro"
               icono={darkMode ? 'fa-sun' : 'fa-moon'}
+              tamano="sm"
               onClick={() => setDarkMode(!darkMode)}
-              className="rounded-full"
             />
 
             {/* Apariencia */}
@@ -223,10 +223,10 @@ export default function AppTopbar({
               <IconButton
                 titulo="Apariencia: texto, contraste y animaciones"
                 icono="fa-wand-magic-sparkles"
+                tamano="sm"
                 onClick={() => setMenuApariencia((v) => !v)}
                 aria-expanded={menuApariencia}
                 aria-haspopup="menu"
-                className="rounded-full"
               />
               {menuApariencia ? (
                 <div
@@ -289,13 +289,14 @@ export default function AppTopbar({
               <IconButton
                 titulo="Notificaciones"
                 icono="fa-bell"
+                tamano="sm"
                 onClick={() => setIsNotifOpen(!isNotifOpen)}
                 aria-expanded={isNotifOpen}
                 aria-haspopup="dialog"
-                className="relative rounded-full"
+                className="relative"
               />
               {unreadCount > 0 ? (
-                <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-danger pointer-events-none" aria-hidden="true" />
+                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-danger ring-2 ring-surface-1 pointer-events-none" aria-hidden="true" />
               ) : null}
 
               {isNotifOpen ? (
@@ -395,17 +396,17 @@ export default function AppTopbar({
             {/* Perfil */}
             <div className="flex items-center gap-2 pl-2 ml-1 border-l border-line">
               <div className="hidden xl:flex flex-col text-right leading-tight">
-                <span className="text-label font-bold text-content-3 uppercase tracking-[0.14em] mt-0.5">
+                <span className="text-[10px] font-bold text-content-3 uppercase tracking-[0.12em]">
                   {isAdmin ? (currentUser?.role === 'dev' ? 'Desarrollador' : 'Administrador') : isInventoryViewer ? 'Consulta de inventario' : 'Funcionario'}
                 </span>
               </div>
               <div
                 title={currentUser?.nombre || 'Usuario'}
-                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-control bg-brand text-content-inverse font-bold select-none"
+                className="hidden sm:flex h-9 w-9 items-center justify-center rounded-control bg-brand text-xs text-content-inverse font-bold select-none"
               >
                 {currentUser?.nombre ? currentUser.nombre.charAt(0).toUpperCase() : 'U'}
               </div>
-              <IconButton titulo="Cerrar sesión" icono="fa-power-off" variante="ghost" onClick={handleLogout} />
+              <IconButton titulo="Cerrar sesión" icono="fa-power-off" tamano="sm" variante="ghost" onClick={handleLogout} />
             </div>
           </div>
         </div>

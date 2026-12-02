@@ -129,7 +129,7 @@ export default function AppShell({
         />
 
         <ContextualMenuProvider>
-          <main id="contenido" tabIndex={-1} aria-label="Contenido principal" className="workspace-main mt-2 min-w-0 flex-1 overflow-y-auto bg-canvas custom-scrollbar sm:mt-3 lg:mt-4">
+          <main id="contenido" tabIndex={-1} aria-label="Contenido principal" className="workspace-main min-w-0 flex-1 overflow-y-auto bg-canvas custom-scrollbar">
             {children}
           </main>
         </ContextualMenuProvider>

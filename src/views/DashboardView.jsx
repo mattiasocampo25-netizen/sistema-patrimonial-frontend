@@ -48,13 +48,13 @@ function ResumenSemanal({ dependenciaActual, onVerAuditoria }) {
     return { creaciones: contar(['CREACION', 'ALTA']), modificaciones: contar(['MODIFICACION']), asignaciones: contar(['TRASLADO', 'ASIGNACION', 'FC10_']), bajas: contar(['BAJA', 'ELIMINACION']), aprobaciones: contar(['APROBACION', 'APROBAR']), usuarios: new Set(eventos.map(evento => evento.usuario).filter(Boolean)).size, inicio: periodo.inicio, fin: periodo.fin };
   }, [eventos, periodo]);
   const rango = `${resumen.inicio.toLocaleDateString('es-PY', { day: '2-digit', month: 'short' })} – ${resumen.fin.toLocaleDateString('es-PY', { day: '2-digit', month: 'short' })}`;
-  return <section className="weekly-summary-card rounded-2xl border border-brand/15 bg-surface-1 p-4 shadow-sm sm:p-5" aria-labelledby="resumen-semanal-titulo">
+  return <section className="weekly-summary-card rounded-panel border border-line bg-surface-1 p-4 shadow-card sm:p-5" aria-labelledby="resumen-semanal-titulo">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-text"><i className="fa-solid fa-calendar-week" aria-hidden="true" /></span><div><h2 id="resumen-semanal-titulo" className="text-sm font-extrabold text-content-1">Resumen de la semana</h2><p className="text-xs text-content-3">Actividad registrada · {rango}</p></div></div>
       <button type="button" onClick={onVerAuditoria} className="rounded-lg border border-line px-3 py-2 text-xs font-bold text-brand-text hover:bg-brand-soft">Ver actividad</button>
     </div>
-    <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {[['Creaciones', resumen.creaciones, 'fa-plus'], ['Modificaciones', resumen.modificaciones, 'fa-pen'], ['Asignaciones', resumen.asignaciones, 'fa-arrows-rotate'], ['Bajas', resumen.bajas, 'fa-file-circle-minus'], ['Aprobaciones', resumen.aprobaciones, 'fa-check'], ['Usuarios activos', resumen.usuarios, 'fa-users']].map(([label, valor, icono]) => <div key={label} className="rounded-xl border border-line bg-surface-2/60 px-3 py-2.5"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-content-3"><i className={`fa-solid ${icono} text-brand-text`} aria-hidden="true" />{label}</div><strong className="mt-1 block text-lg tabular-nums text-content-1">{cargando ? '…' : valor}</strong></div>)}
+    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+      {[['Creaciones', resumen.creaciones, 'fa-plus'], ['Modificaciones', resumen.modificaciones, 'fa-pen'], ['Asignaciones', resumen.asignaciones, 'fa-arrows-rotate'], ['Bajas', resumen.bajas, 'fa-file-circle-minus'], ['Aprobaciones', resumen.aprobaciones, 'fa-check'], ['Usuarios activos', resumen.usuarios, 'fa-users']].map(([label, valor, icono]) => <div key={label} className="rounded-xl border border-line bg-surface-2/60 px-3 py-2.5 transition-colors hover:border-brand/25"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-content-3"><i className={`fa-solid ${icono} text-brand-text`} aria-hidden="true" />{label}</div><strong className="mt-1 block text-lg font-extrabold tabular-nums text-content-1">{cargando ? '…' : valor}</strong></div>)}
     </div>
   </section>;
 }
@@ -295,7 +295,7 @@ export default function DashboardView({
             <span className="h-1.5 w-7 rounded-full bg-brand" />
             Centro de control patrimonial
           </div>
-          <h1 className="truncate font-display text-3xl font-black tracking-tight text-content-1 sm:text-4xl">
+          <h1 className="font-display text-2xl font-black tracking-tight text-content-1 sm:truncate sm:text-3xl lg:text-4xl">
             {saludoBienvenida}, {currentUser?.nombre || 'Usuario'}
           </h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-content-2">
@@ -418,22 +418,22 @@ export default function DashboardView({
         </section>
 
         <aside className="space-y-4">
-          <section className="assignment-progress-card rounded-panel border border-line p-5 text-white shadow-card" aria-label="Avance de asignación">
+          <section className="assignment-progress-card rounded-panel border border-white/10 p-5 text-white shadow-card" aria-label="Avance de asignación">
             <div className="flex items-start justify-between gap-4">
-              <div><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#e9c99e]">Responsables registrados</p><h2 className="mt-1 text-sm font-bold text-white">Avance de asignación</h2></div>
+              <div><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-teal-200">Responsables registrados</p><h2 className="mt-1 text-sm font-bold text-white">Avance de asignación</h2></div>
               {resumenActual?.asignados != null && totalBienesDashboard > 0 && <span className="font-display text-4xl font-black leading-none tabular-nums text-white">{Math.round(porcentajeVinculadoFuncionario)}%</span>}
             </div>
             {resumenActual?.asignados == null || !totalBienesDashboard ? (
               <div className="mt-5 rounded-xl bg-white/10 p-4">
                 <p className="text-xs leading-relaxed text-white/85">Aún no hay datos de asignación para mostrar. Revisa los bienes sin responsable o inicia una asignación.</p>
-                <button type="button" onClick={() => irInventario(() => setFiltroPendiente('libresParaAsignar'))} className="mt-3 inline-flex h-9 items-center gap-2 rounded-control bg-white px-3 text-xs font-bold text-[#075342] hover:bg-[#e8fff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Ver bienes por asignar <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+                <button type="button" onClick={() => irInventario(() => setFiltroPendiente('libresParaAsignar'))} className="mt-3 inline-flex h-9 items-center gap-2 rounded-control bg-white px-3.5 text-xs font-bold text-[#085c54] shadow-xs transition hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Ver bienes por asignar <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
               </div>
             ) : <>
             <div className="mt-5 grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-white/10 bg-white/5 p-3"><span className="block text-[9px] font-bold uppercase tracking-wide text-white/60">Con responsable</span><span className="mt-1 block text-lg font-black tabular-nums text-white">{resumenActual?.asignados == null ? '—' : bienesVinculadosFuncionario.toLocaleString('es-PY')}</span></div>
               <div className="rounded-xl border border-white/10 bg-white/5 p-3"><span className="block text-[9px] font-bold uppercase tracking-wide text-white/60">Sin responsable</span><span className="mt-1 block text-lg font-black tabular-nums text-white">{resumenActual?.asignados == null ? '—' : Math.max(0, totalBienesDashboard - bienesVinculadosFuncionario).toLocaleString('es-PY')}</span></div>
             </div>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/15" role={totalBienesDashboard ? 'progressbar' : undefined} aria-label="Avance de bienes con responsable" aria-valuemin={totalBienesDashboard ? 0 : undefined} aria-valuemax={totalBienesDashboard ? 100 : undefined} aria-valuenow={totalBienesDashboard ? Math.round(porcentajeVinculadoFuncionario) : undefined}><span className="block h-full rounded-full bg-[#e9c99e] transition-[width] duration-700" style={{ width: Math.min(100, Math.max(0, porcentajeVinculadoFuncionario)) + '%' }} /></div>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/15" role={totalBienesDashboard ? 'progressbar' : undefined} aria-label="Avance de bienes con responsable" aria-valuemin={totalBienesDashboard ? 0 : undefined} aria-valuemax={totalBienesDashboard ? 100 : undefined} aria-valuenow={totalBienesDashboard ? Math.round(porcentajeVinculadoFuncionario) : undefined}><span className="block h-full rounded-full bg-teal-300 transition-[width] duration-700" style={{ width: Math.min(100, Math.max(0, porcentajeVinculadoFuncionario)) + '%' }} /></div>
             <p className="mt-3 text-[10px] leading-relaxed text-white/60">Según el responsable guardado en inventario; independiente de las firmas FC-10.</p>
             </>}
           </section>

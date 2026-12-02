@@ -1,7 +1,8 @@
 /* ============================================================================
- * tokens.css — Sistema de diseño del SIGEP UNP (Premium)
+ * tokens.css — Sistema de diseño unificado SIGEP UNP
  * ============================================================================
- * Paleta refinada, sombras suaves, espaciado generoso y tipografía clara.
+ * Única fuente de verdad cromática, tipográfica, de radios, sombras y
+ * movimiento para modo claro, modo oscuro y modo alto contraste.
  * ========================================================================== */
 
 @theme inline {
@@ -37,7 +38,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
 
-  /* Alias historicos */
+  /* Alias históricos */
   --color-brand-primary: var(--brand);
   --color-brand-accent: var(--brand);
   --color-brand-light: var(--brand-soft);
@@ -62,27 +63,26 @@
   --color-pastel-7: var(--pastel-7);
   --color-pastel-8: var(--pastel-8);
 
-  /* --- Radios: una sola escala para toda la app --- */
-  --radius-control: 0.7rem;
-  --radius-card: 1.1rem;
-  --radius-panel: 1.35rem;
+  /* --- Radios --- */
+  --radius-control: 0.65rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
   --radius-pill: 9999px;
-  /* Radios de Tailwind alineados con la escala de componentes. */
-  --radius-sm: 0.625rem;
+  --radius-sm: 0.55rem;
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-control);
   --radius-xl: var(--radius-card);
   --radius-2xl: var(--radius-panel);
   --radius-3xl: var(--radius-panel);
 
-  /* --- Sombras: tres niveles de elevación --- */
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06);
-  --shadow-panel: 0 18px 48px rgb(15 23 42 / 0.1), 0 5px 14px rgb(15 23 42 / 0.05);
-  --shadow-pop: 0 28px 70px rgb(15 23 42 / 0.18), 0 8px 24px rgb(15 23 42 / 0.08);
+  /* --- Sombras --- */
+  --shadow-card: var(--shadow-card-val);
+  --shadow-panel: var(--shadow-panel-val);
+  --shadow-pop: var(--shadow-pop-val);
 
   /* --- Movimiento --- */
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
+  --dur-fast: 130ms;
+  --dur-base: 210ms;
   --dur-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -97,62 +97,54 @@
   --text-title: 1.0625rem;
   --text-display: 1.375rem;
 
-  /* Animaciones compartidas del producto */
-  --motion-fast: 160ms;
-  --motion-base: 240ms;
-  --motion-slow: 420ms;
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 380ms;
 }
 
 /* ============================================================================
- * Valores reales: claro y oscuro.
+ * Tema Claro — Alabastro institucional, pizarra profunda y verde petróleo UNP
  * ========================================================================== */
-
 :root {
   color-scheme: light;
 
-  /* Fondo institucional neutro, superficies con separación clara */
-  --canvas: #f6f7f4;
+  --canvas: #f2f6f5;
   --surface-1: #ffffff;
-  --surface-2: #eef3f0;
-  --surface-3: #e1ebe7;
-  --surface-glass: rgb(255 255 255 / 0.9);
+  --surface-2: #f6faf9;
+  --surface-3: #e7f0ee;
+  --surface-glass: rgb(255 255 255 / 0.90);
 
-  /* Texto con excelente contraste */
-  --content-1: #0f172a;
-  --content-2: #475569;
-  --content-3: #64748b;
+  --content-1: #0f2832;
+  --content-2: #3b5661;
+  --content-3: #5b757f;
   --content-inverse: #ffffff;
 
-  /* Bordes sutiles */
-  --line: rgb(208 220 216 / .95);
-  --line-strong: #b7cbc5;
+  --line: #dbe5e3;
+  --line-strong: #bbccc9;
 
-  /* El sidebar comparte superficie, contraste y bordes con la barra superior. */
-  --sidebar: #102b38;
-  --sidebar-content: #f5fbf8;
-  --sidebar-content-2: #b9d0cb;
-  --sidebar-content-3: #789994;
-  --sidebar-line: rgb(255 255 255 / .12);
+  --sidebar: #0d2b36;
+  --sidebar-content: #f4fbf9;
+  --sidebar-content-2: #b8d3ce;
+  --sidebar-content-3: #83a8a2;
+  --sidebar-line: rgb(255 255 255 / 0.11);
 
-  /* Marca azul profesional */
-  --brand: #087f78;
-  --brand-hover: #06635f;
-  --brand-soft: #dff5ef;
-  --brand-text: #08645e;
-  --accent: #ef9d43;
-  --accent-soft: #fff0db;
+  --brand: #087c72;
+  --brand-hover: #066159;
+  --brand-soft: #e0f3ef;
+  --brand-text: #066159;
+  --accent: #d9822b;
+  --accent-soft: #fef2de;
+  --ui-glow: rgb(8 124 114 / 0.16);
 
-  /* Estados */
   --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --warn: #d97706;
-  --warn-soft: #fffbeb;
+  --warn: #c26a06;
+  --warn-soft: #fff8eb;
   --ok: #059669;
   --ok-soft: #ecfdf5;
-  --info: #356c85;
-  --info-soft: #e6f1f6;
+  --info: #0284c7;
+  --info-soft: #eef8ff;
 
-  /* Paleta pastel */
   --pastel-1: #d1fae5;
   --pastel-2: #fed7aa;
   --pastel-3: #bfdbfe;
@@ -162,64 +154,105 @@
   --pastel-7: #dcfce7;
   --pastel-8: #fce7f3;
 
-  /* Sombras suaves y modernas */
-  --shadow-card: 0 2px 5px rgb(21 43 62 / 0.035), 0 1px 2px rgb(21 43 62 / 0.025);
-  --shadow-panel: 0 12px 28px rgb(21 43 62 / 0.075), 0 3px 8px rgb(21 43 62 / 0.035);
-  --shadow-pop: 0 24px 64px rgb(11 31 48 / 0.2), 0 8px 20px rgb(11 31 48 / 0.08);
+  --shadow-card-val: 0 1px 2px rgb(15 40 50 / 0.04), 0 6px 18px rgb(15 40 50 / 0.045);
+  --shadow-panel-val: 0 10px 28px rgb(15 40 50 / 0.08), 0 2px 8px rgb(15 40 50 / 0.04);
+  --shadow-pop-val: 0 24px 64px rgb(10 30 38 / 0.22), 0 8px 20px rgb(10 30 38 / 0.08);
+  --shadow-card: var(--shadow-card-val);
+  --shadow-panel: var(--shadow-panel-val);
+  --shadow-pop: var(--shadow-pop-val);
 }
 
+/* ============================================================================
+ * Tema Oscuro — Pizarra oceánica profunda y menta luminosa accesible
+ * ========================================================================== */
 .dark {
   color-scheme: dark;
 
-  /* Tono oscuro pizarra: menos negro puro, con separación clara entre capas. */
-  --canvas: #111110;
-  --surface-1: #1c1b19;
-  --surface-2: #252320;
-  --surface-3: #302d29;
-  --surface-glass: rgb(28 27 25 / 0.94);
+  --canvas: #09181f;
+  --surface-1: #10252f;
+  --surface-2: #15303c;
+  --surface-3: #1d3f4d;
+  --surface-glass: rgb(16 37 47 / 0.92);
 
-  --content-1: #f6f3ed;
-  --content-2: #d1c9bd;
-  --content-3: #b0a69a;
-  --content-inverse: #21180e;
+  --content-1: #eef8f6;
+  --content-2: #c4dcd7;
+  --content-3: #90b2ac;
+  --content-inverse: #061c24;
 
-  --line: #3a3631;
-  --line-strong: #554e46;
+  --line: rgb(152 204 196 / 0.16);
+  --line-strong: rgb(152 204 196 / 0.30);
 
-  --sidebar: #171614;
-  --sidebar-content: #f6f2eb;
-  --sidebar-content-2: #d1c7b9;
-  --sidebar-content-3: #aaa093;
-  --sidebar-line: #36322e;
+  --sidebar: #07161e;
+  --sidebar-content: #eef8f6;
+  --sidebar-content-2: #b8d3ce;
+  --sidebar-content-3: #7ea39d;
+  --sidebar-line: rgb(152 204 196 / 0.13);
 
-  --brand: #e8b979;
-  --brand-hover: #f1c993;
-  --brand-soft: #3a2d1d;
-  --brand-text: #f1c993;
-  --accent: #f1b66d;
-  --accent-soft: #3a2818;
+  --brand: #3ccbb4;
+  --brand-hover: #64e0cb;
+  --brand-soft: rgb(60 203 180 / 0.15);
+  --brand-text: #6ee4d0;
+  --accent: #f3b363;
+  --accent-soft: rgb(243 179 99 / 0.16);
+  --ui-glow: rgb(60 203 180 / 0.20);
 
   --danger: #f87171;
-  --danger-soft: #450a0a;
+  --danger-soft: rgb(248 113 113 / 0.15);
   --warn: #fbbf24;
-  --warn-soft: #451a03;
+  --warn-soft: rgb(251 191 36 / 0.14);
   --ok: #34d399;
-  --ok-soft: #022c22;
-  --info: #d8bb90;
-  --info-soft: #30291f;
+  --ok-soft: rgb(52 211 153 / 0.14);
+  --info: #38bdf8;
+  --info-soft: rgb(56 189 248 / 0.14);
 
   --pastel-1: #16342a;
   --pastel-2: #3a2617;
-  --pastel-3: #302b23;
+  --pastel-3: #1b2c40;
   --pastel-4: #36301a;
   --pastel-5: #271f3d;
-  --pastel-6: #2d2a24;
+  --pastel-6: #16343d;
   --pastel-7: #1d3319;
   --pastel-8: #3a1f2b;
 
-  --shadow-card: 0 2px 8px rgb(0 0 0 / 0.3);
-  --shadow-panel: 0 12px 40px rgb(0 0 0 / 0.4);
-  --shadow-pop: 0 24px 64px rgb(0 0 0 / 0.5);
+  --shadow-card-val: 0 2px 8px rgb(0 0 0 / 0.28);
+  --shadow-panel-val: 0 14px 36px rgb(0 0 0 / 0.38);
+  --shadow-pop-val: 0 24px 64px rgb(0 0 0 / 0.55);
+  --shadow-card: var(--shadow-card-val);
+  --shadow-panel: var(--shadow-panel-val);
+  --shadow-pop: var(--shadow-pop-val);
+}
+
+/* ============================================================================
+ * Alto Contraste — Claro y Oscuro
+ * ========================================================================== */
+.contrast-more {
+  --canvas: #ffffff;
+  --surface-1: #ffffff;
+  --surface-2: #f1f5f5;
+  --surface-3: #e1ebeb;
+  --content-1: #000000;
+  --content-2: #111827;
+  --content-3: #1f2937;
+  --line: #475569;
+  --line-strong: #0f172a;
+  --brand: #045952;
+  --brand-hover: #03413c;
+  --brand-text: #045952;
+}
+
+.dark.contrast-more {
+  --canvas: #03090c;
+  --surface-1: #0a181f;
+  --surface-2: #112630;
+  --surface-3: #193643;
+  --content-1: #ffffff;
+  --content-2: #f1f5f9;
+  --content-3: #e2e8f0;
+  --line: rgb(255 255 255 / 0.36);
+  --line-strong: rgb(255 255 255 / 0.65);
+  --brand: #5eead4;
+  --brand-hover: #99f6e4;
+  --brand-text: #99f6e4;
 }
 
 @layer components {
@@ -247,10 +280,13 @@
     border-radius: var(--radius-panel);
     background: var(--surface-1);
     box-shadow: var(--shadow-card);
-    transition: border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out);
+    transition: border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-out);
   }
 
-  .ui-panel:hover { border-color: color-mix(in srgb, var(--brand) 28%, var(--line)); box-shadow: var(--shadow-panel); }
+  .ui-panel:hover {
+    border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
+    box-shadow: var(--shadow-panel);
+  }
 }
 
 @layer base {

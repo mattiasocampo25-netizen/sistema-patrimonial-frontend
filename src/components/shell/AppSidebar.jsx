@@ -78,33 +78,52 @@ function ItemNav({ item, activo, onIr, solicitudes, t, compacta, favorito = fals
   return (
     <>
     <div className="group/item flex min-w-0 items-center gap-1">
-    <button
-      type="button"
-      onClick={() => onIr(item.id)}
-      aria-current={activo ? 'page' : undefined}
-      title={compacta ? t(item.label) : undefined}
-      onMouseEnter={ubicarTooltip}
-      onMouseLeave={() => setTooltip(null)}
-      onFocus={ubicarTooltip}
-      onBlur={() => setTooltip(null)}
-      data-tour={`nav-${item.id}`}
-      className={`group relative flex min-w-0 flex-1 items-center ${compacta ? 'gap-3 px-3 lg:justify-center lg:px-0' : 'gap-3 px-3'} min-h-11 rounded-xl text-body transition-[color,background-color,transform,box-shadow] duration-[var(--dur-fast)] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand ${ activo ? 'bg-brand-soft text-brand-text font-bold shadow-sm dark:bg-brand/15 dark:text-brand before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:rounded-r-full before:bg-brand' : 'text-sidebar-content-2 font-normal hover:bg-brand/5 dark:hover:bg-surface-1/[0.07] hover:text-sidebar-content' }`}
-    >
-      <span className={`flex items-center justify-center w-6 shrink-0 transition-transform duration-[var(--dur-fast)] group-hover:scale-110 ${activo ? 'text-brand-text' : 'text-sidebar-content-2 group-hover:text-sidebar-content'}`}>
-        <i className={`fa-solid ${item.icon} text-[13px] ${activo ? 'text-brand-text dark:text-brand' : ''}`} aria-hidden="true" />
-      </span>
-      <span className={`flex-1 text-left tracking-tight truncate ${compacta ? 'lg:hidden' : ''}`}>{t(item.label)}</span>
-
-      {item.id === 'aprobaciones' && solicitudes && solicitudes.length > 0 ? (
-        <span className="flex h-5 min-w-5 px-1 shrink-0 items-center justify-center rounded-pill text-label font-bold bg-danger-soft text-danger">
-          {solicitudes.length}
+      <button
+        type="button"
+        onClick={() => onIr(item.id)}
+        aria-current={activo ? 'page' : undefined}
+        title={compacta ? t(item.label) : undefined}
+        onMouseEnter={ubicarTooltip}
+        onMouseLeave={() => setTooltip(null)}
+        onFocus={ubicarTooltip}
+        onBlur={() => setTooltip(null)}
+        data-tour={`nav-${item.id}`}
+        className={`group relative flex min-w-0 flex-1 items-center ${compacta ? 'gap-3 px-3 lg:justify-center lg:px-0' : 'gap-2.5 px-3'} min-h-10 rounded-control text-body transition-[color,background-color,transform,box-shadow] duration-[var(--dur-fast)] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0] ${
+          activo
+            ? 'bg-white/[0.13] text-sidebar-content font-semibold shadow-xs before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-r-full before:bg-[#6ee4d0]'
+            : 'text-sidebar-content-2 font-medium hover:bg-white/[0.07] hover:text-sidebar-content'
+        }`}
+      >
+        <span className={`flex items-center justify-center w-5 shrink-0 transition-transform duration-[var(--dur-fast)] group-hover:scale-105 ${activo ? 'text-[#6ee4d0]' : 'text-sidebar-content-3 group-hover:text-sidebar-content'}`}>
+          <i className={`fa-solid ${item.icon} text-[13px]`} aria-hidden="true" />
         </span>
-      ) : null}
-    </button>
-    {onToggleFavorito && <button type="button" onClick={() => onToggleFavorito(item.id)} aria-label={`${favorito ? 'Quitar de' : 'Agregar a'} favoritos: ${t(item.label)}`} aria-pressed={favorito} title={`${favorito ? 'Quitar de' : 'Agregar a'} favoritos`} className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control text-xs transition-colors hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${favorito ? 'text-amber-500' : 'text-sidebar-content-3 hover:text-amber-500'} ${compacta ? 'lg:hidden' : ''}`}><i className={`fa-${favorito ? 'solid' : 'regular'} fa-star`} aria-hidden="true" /></button>}
+        <span className={`flex-1 text-left tracking-tight truncate ${compacta ? 'lg:hidden' : ''}`}>{t(item.label)}</span>
+
+        {item.id === 'aprobaciones' && solicitudes && solicitudes.length > 0 ? (
+          <span className="flex h-5 min-w-5 px-1.5 shrink-0 items-center justify-center rounded-pill text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 tabular-nums">
+            {solicitudes.length}
+          </span>
+        ) : null}
+      </button>
+      {onToggleFavorito && (
+        <button
+          type="button"
+          onClick={() => onToggleFavorito(item.id)}
+          aria-label={`${favorito ? 'Quitar de' : 'Agregar a'} favoritos: ${t(item.label)}`}
+          aria-pressed={favorito}
+          title={`${favorito ? 'Quitar de' : 'Agregar a'} favoritos`}
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-control text-[11px] transition-all hover:bg-white/10 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0] ${
+            favorito
+              ? 'text-amber-300 opacity-100'
+              : 'text-sidebar-content-3 opacity-0 group-hover/item:opacity-100 hover:text-amber-300'
+          } ${compacta ? 'lg:hidden' : ''}`}
+        >
+          <i className={`fa-${favorito ? 'solid' : 'regular'} fa-star`} aria-hidden="true" />
+        </button>
+      )}
     </div>
     {compacta && tooltip && createPortal(
-      <span aria-hidden="true" style={{ left: tooltip.left, top: tooltip.top, transform: 'translateY(-50%)' }} className="pointer-events-none fixed z-[100] whitespace-nowrap rounded-lg bg-zinc-950 px-3 py-2 text-xs font-semibold text-white shadow-xl animate-fade-in">
+      <span aria-hidden="true" style={{ left: tooltip.left, top: tooltip.top, transform: 'translateY(-50%)' }} className="pointer-events-none fixed z-[100] whitespace-nowrap rounded-control border border-white/15 bg-[#092028] px-3 py-1.5 text-xs font-semibold text-white shadow-pop animate-fade-in">
         {t(item.label)}
       </span>, document.body
     )}
@@ -119,9 +138,9 @@ function ItemHerramienta({ icono, titulo, onClick, badge, compacta }) {
       type="button"
       onClick={onClick}
       title={titulo}
-      className={`group relative flex w-full items-center ${compacta ? 'gap-3 px-3 lg:justify-center lg:px-0' : 'gap-3 px-3'} h-10 rounded-control text-body font-normal text-sidebar-content-2 hover:bg-brand/5 dark:hover:bg-surface-1/[0.06] hover:text-sidebar-content transition-[color,background-color,transform] duration-[var(--dur-fast)] hover:translate-x-0.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+      className={`group relative flex w-full items-center ${compacta ? 'gap-3 px-3 lg:justify-center lg:px-0' : 'gap-2.5 px-3'} h-9 rounded-control text-body font-medium text-sidebar-content-2 hover:bg-white/[0.07] hover:text-sidebar-content transition-[color,background-color,transform] duration-[var(--dur-fast)] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0]`}
     >
-      <span className="flex items-center justify-center w-6 shrink-0 text-sidebar-content-2 group-hover:text-sidebar-content">
+      <span className="flex items-center justify-center w-5 shrink-0 text-sidebar-content-3 group-hover:text-sidebar-content">
         <i className={`fa-solid ${icono} text-[13px]`} aria-hidden="true" />
       </span>
       <span className={`flex-1 text-left tracking-tight truncate ${compacta ? 'lg:hidden' : ''}`}>{titulo}</span>
@@ -252,22 +271,22 @@ export default function AppSidebar({
       ) : null}
 
       <aside
-        className={`sidebar-premium fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col bg-sidebar border border-sidebar-line shadow-panel shrink-0 transition-[width,transform,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)] lg:static lg:my-0 lg:ml-0 lg:rounded-none lg:translate-x-0 ${compacta ? 'lg:w-[76px]' : 'lg:w-[276px]'} ${ isSidebarOpen ? 'visible translate-x-0' : 'invisible -translate-x-full lg:visible' }`}
+        className={`sidebar-premium fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col bg-sidebar border-r border-sidebar-line shadow-panel shrink-0 transition-[width,transform,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)] lg:static lg:my-0 lg:ml-0 lg:rounded-none lg:translate-x-0 ${compacta ? 'lg:w-[76px]' : 'lg:w-[256px]'} ${ isSidebarOpen ? 'visible translate-x-0' : 'invisible -translate-x-full lg:visible' }`}
         id="sidebar-navigation"
         aria-label="Navegación principal"
       >
         {/* Identidad */}
-        <div className={`relative flex shrink-0 items-center border-b border-sidebar-line ${compacta ? 'min-h-[76px] px-5 py-4 lg:min-h-[100px] lg:flex-col lg:justify-center lg:gap-2 lg:px-2 lg:py-2' : 'min-h-[76px] px-5 py-4'}`}>
+        <div className={`relative flex shrink-0 items-center border-b border-sidebar-line ${compacta ? 'min-h-[72px] px-5 py-4 lg:min-h-[92px] lg:flex-col lg:justify-center lg:gap-2 lg:px-2 lg:py-2' : 'min-h-[72px] px-4 py-3.5'}`}>
           {appLogo ? (
             <div className={`flex min-w-0 items-center gap-3 ${compacta ? 'pr-8 lg:justify-center lg:pr-0' : 'pr-8'}`}>
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-sidebar-line bg-white p-1.5 shadow-card overflow-hidden">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-sidebar-line bg-white p-1.5 shadow-card overflow-hidden">
                 <img src={appLogo} alt="Logo Institucional" className="w-full h-full object-contain" />
               </div>
               <div className={`min-w-0 flex-1 animate-fade-in ${compacta ? 'lg:hidden' : ''}`}>
                 <h2 className="text-body font-bold tracking-tight leading-snug text-sidebar-content truncate">
                   Dpto. Bienes Patrimoniales
                 </h2>
-                <p className="text-label font-medium text-sidebar-content-3 uppercase tracking-[0.12em] mt-0.5 truncate">
+                <p className="text-[10px] font-medium text-sidebar-content-3 uppercase tracking-[0.12em] mt-0.5 truncate">
                   Universidad Nacional de Pilar
                 </p>
               </div>
@@ -276,10 +295,10 @@ export default function AppSidebar({
             <div className={`flex items-center gap-3 ${compacta ? 'pr-8 lg:justify-center lg:pr-0' : 'pr-8'}`}>
               {/* El logotipo acompaña el tono del sidebar en ambos temas. */}
               {compacta ? <>
-                <span className="hidden lg:flex h-10 w-10 items-center justify-center rounded-control border border-sidebar-line bg-surface-1/10 text-sm font-black tracking-tight text-sidebar-content" aria-label="Universidad Nacional de Pilar" title="Universidad Nacional de Pilar">UNP</span>
-                <span className="h-8 w-[150px] lg:hidden"><LogoInstitucional /></span>
+                <span className="hidden lg:flex h-10 w-10 items-center justify-center rounded-control border border-sidebar-line bg-white/10 text-sm font-black tracking-tight text-sidebar-content" aria-label="Universidad Nacional de Pilar" title="Universidad Nacional de Pilar">UNP</span>
+                <span className="h-8 w-[144px] lg:hidden"><LogoInstitucional /></span>
               </> : (
-                <span className="sidebar-wordmark h-9 w-[150px]"><LogoInstitucional /></span>
+                <span className="sidebar-wordmark h-8 w-[144px]"><LogoInstitucional /></span>
               )}
               {!compacta ? <div className="flex-1" /> : null}
             </div>
@@ -287,7 +306,7 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={onToggleCompacta}
-            className={`absolute hidden h-8 w-8 items-center justify-center rounded-control text-sidebar-content-2 transition-colors hover:bg-brand/10 hover:text-sidebar-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:inline-flex ${compacta ? 'lg:static lg:translate-x-0 lg:translate-y-0' : 'right-3 top-1/2 -translate-y-1/2'}`}
+            className={`hidden h-8 w-8 items-center justify-center rounded-control text-sidebar-content-2 transition-colors hover:bg-white/10 hover:text-sidebar-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0] lg:inline-flex ${compacta ? 'lg:static lg:translate-x-0 lg:translate-y-0' : 'absolute right-3 top-1/2 -translate-y-1/2'}`}
             title={compacta ? 'Expandir navegación' : 'Contraer navegación'}
             aria-label={compacta ? 'Expandir navegación' : 'Contraer navegación'}
             aria-expanded={!compacta}
@@ -297,7 +316,7 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={cerrar}
-            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-sidebar-content-2 transition-colors hover:bg-white/[0.08] hover:text-sidebar-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
+            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-sidebar-content-2 transition-colors hover:bg-white/[0.08] hover:text-sidebar-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0] lg:hidden"
             title="Cerrar menú"
             aria-label="Cerrar menú"
           >
@@ -308,16 +327,16 @@ export default function AppSidebar({
         {/* Navegación principal y utilidades dentro de un único menú desplazable */}
         <nav
           ref={navRef}
-          className={`flex-1 overflow-y-auto ${compacta ? 'px-3 py-4 space-y-4 lg:px-2 lg:space-y-3' : 'px-3 py-4 space-y-4'} custom-scrollbar ${desbordes.arriba ? 'nav-desborde-arriba' : ''} ${desbordes.abajo ? 'nav-desborde-abajo' : ''}`}
+          className={`flex-1 overflow-y-auto ${compacta ? 'px-2.5 py-3.5 space-y-3.5 lg:px-2 lg:space-y-3' : 'px-2.5 py-3.5 space-y-3.5'} custom-scrollbar ${desbordes.arriba ? 'nav-desborde-arriba' : ''} ${desbordes.abajo ? 'nav-desborde-abajo' : ''}`}
         >
           <div className={`relative ${compacta ? 'lg:hidden' : ''}`}>
             <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-sidebar-content-3" aria-hidden="true" />
-            <input ref={busquedaRef} type="search" value={busquedaModulos} onChange={event => setBusquedaModulos(event.target.value)} onKeyDown={event => { if (event.key === 'Escape') setBusquedaModulos(''); }} placeholder="Buscar módulo…" aria-label="Buscar módulo" className="h-10 w-full rounded-xl border border-sidebar-line bg-surface-1/5 pl-9 pr-9 text-xs text-sidebar-content placeholder:text-sidebar-content-3 outline-none transition focus:border-brand/60 focus:ring-2 focus:ring-brand/20" />
-            {busquedaModulos && <button type="button" onClick={() => { setBusquedaModulos(''); busquedaRef.current?.focus(); }} aria-label="Limpiar búsqueda de módulos" title="Limpiar búsqueda" className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-control text-sidebar-content-3 hover:bg-white/10 hover:text-sidebar-content"><i className="fa-solid fa-xmark text-xs" aria-hidden="true" /></button>}
+            <input ref={busquedaRef} type="search" value={busquedaModulos} onChange={event => setBusquedaModulos(event.target.value)} onKeyDown={event => { if (event.key === 'Escape') setBusquedaModulos(''); }} placeholder="Buscar módulo…" aria-label="Buscar módulo" className="h-9 w-full rounded-control border border-sidebar-line bg-white/[0.08] pl-8 pr-8 text-xs text-sidebar-content placeholder:text-sidebar-content-3 outline-none transition focus:border-[#6ee4d0]/60 focus:bg-white/[0.12] focus:ring-2 focus:ring-[#6ee4d0]/20" />
+            {busquedaModulos && <button type="button" onClick={() => { setBusquedaModulos(''); busquedaRef.current?.focus(); }} aria-label="Limpiar búsqueda de módulos" title="Limpiar búsqueda" className="absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-control text-sidebar-content-3 hover:bg-white/10 hover:text-sidebar-content"><i className="fa-solid fa-xmark text-xs" aria-hidden="true" /></button>}
           </div>
-          {compacta && <button type="button" onClick={() => { onToggleCompacta?.(); setTimeout(() => busquedaRef.current?.focus(), 120); }} title="Buscar módulo (expandir navegación)" aria-label="Buscar módulo" className="hidden h-10 w-full items-center justify-center rounded-xl text-sidebar-content-2 hover:bg-brand/10 hover:text-sidebar-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:flex"><i className="fa-solid fa-magnifying-glass text-sm" aria-hidden="true" /></button>}
+          {compacta && <button type="button" onClick={() => { onToggleCompacta?.(); setTimeout(() => busquedaRef.current?.focus(), 120); }} title="Buscar módulo (expandir navegación)" aria-label="Buscar módulo" className="hidden h-9 w-full items-center justify-center rounded-control text-sidebar-content-2 hover:bg-white/10 hover:text-sidebar-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0] lg:flex"><i className="fa-solid fa-magnifying-glass text-sm" aria-hidden="true" /></button>}
           {favoritosVisibles.length > 0 && <section className="space-y-1" aria-label="Favoritos">
-            <p className={`px-3 text-[9px] font-bold uppercase tracking-[0.13em] text-sidebar-content-3 ${compacta ? 'lg:hidden' : ''}`}>Favoritos</p>
+            <p className={`px-3 text-[9px] font-bold uppercase tracking-[0.14em] text-sidebar-content-3 ${compacta ? 'lg:hidden' : ''}`}>Favoritos</p>
             {favoritosVisibles.map(item => <ItemNav key={`fav-${item.id}`} item={item} activo={activeTab === item.id} onIr={irA} solicitudes={solicitudesBaja} t={t} compacta={compacta} favorito onToggleFavorito={alternarFavorito} />)}
           </section>}
           {gruposVisibles.map((grupo) => {
@@ -331,13 +350,13 @@ export default function AppSidebar({
                   aria-expanded={!!gruposAbiertos[grupo.titulo] || Boolean(terminoBusqueda)}
                   aria-controls={`nav-group-${grupo.titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                   title={compacta ? grupo.titulo : undefined}
-                  className={`group flex w-full items-center ${compacta ? 'justify-center' : 'gap-2 px-3'} h-8 rounded-control text-label font-semibold text-sidebar-content-3 hover:bg-brand/5 hover:text-sidebar-content motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+                  className={`group flex w-full items-center ${compacta ? 'justify-center' : 'gap-2 px-3'} h-7 rounded-control text-[10px] font-bold text-sidebar-content-3 hover:bg-white/[0.05] hover:text-sidebar-content motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0]`}
                 >
-                  <i className={`fa-solid ${grupo.icon} w-5 text-center text-[11px]`} aria-hidden="true" />
-                  <span className={`flex-1 text-left uppercase tracking-[0.13em] ${compacta ? 'lg:hidden' : ''}`}>{grupo.titulo}</span>
+                  <i className={`fa-solid ${grupo.icon} w-4 text-center text-[10px]`} aria-hidden="true" />
+                  <span className={`flex-1 text-left uppercase tracking-[0.14em] ${compacta ? 'lg:hidden' : ''}`}>{grupo.titulo}</span>
                   <i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${gruposAbiertos[grupo.titulo] || terminoBusqueda ? 'rotate-180' : ''} ${compacta ? 'lg:hidden' : ''}`} aria-hidden="true" />
                 </button>
-                {gruposAbiertos[grupo.titulo] || terminoBusqueda ? <div id={`nav-group-${grupo.titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className={`${compacta ? 'space-y-1' : 'ml-3 border-l border-sidebar-line pl-1.5 space-y-1'} animate-fade-in`}>
+                {gruposAbiertos[grupo.titulo] || terminoBusqueda ? <div id={`nav-group-${grupo.titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className={`${compacta ? 'space-y-1' : 'ml-2.5 border-l border-sidebar-line pl-1.5 space-y-0.5'} animate-fade-in`}>
                   {visibles.map((item) => (
                     <ItemNav
                       key={item.id}
@@ -355,15 +374,15 @@ export default function AppSidebar({
               </section>
             );
           })}
-          {terminoBusqueda && favoritosVisibles.length === 0 && gruposVisibles.length === 0 && <p role="status" className="rounded-xl border border-sidebar-line px-3 py-4 text-center text-xs text-sidebar-content-3">No se encontró ningún módulo con “{busquedaModulos}”.</p>}
+          {terminoBusqueda && favoritosVisibles.length === 0 && gruposVisibles.length === 0 && <p role="status" className="rounded-control border border-sidebar-line px-3 py-4 text-center text-xs text-sidebar-content-3">No se encontró ningún módulo con “{busquedaModulos}”.</p>}
           {isAdmin ? (
             <section className="space-y-1 border-t border-sidebar-line pt-3">
-              <button type="button" onClick={() => setUtilidadesAbiertas(abierta => !abierta)} aria-expanded={utilidadesAbiertas} aria-controls="sidebar-utilities" title={compacta ? 'Utilidades' : undefined} className={`group flex w-full items-center ${compacta ? 'justify-center' : 'gap-2 px-3'} h-8 rounded-control text-label font-semibold text-sidebar-content-3 hover:bg-brand/5 hover:text-sidebar-content motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}>
-                <i className="fa-solid fa-toolbox w-5 text-center text-[11px]" aria-hidden="true" />
-                <span className={`flex-1 text-left uppercase tracking-[0.13em] ${compacta ? 'lg:hidden' : ''}`}>Utilidades</span>
+              <button type="button" onClick={() => setUtilidadesAbiertas(abierta => !abierta)} aria-expanded={utilidadesAbiertas} aria-controls="sidebar-utilities" title={compacta ? 'Utilidades' : undefined} className={`group flex w-full items-center ${compacta ? 'justify-center' : 'gap-2 px-3'} h-7 rounded-control text-[10px] font-bold text-sidebar-content-3 hover:bg-white/[0.05] hover:text-sidebar-content motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ee4d0]`}>
+                <i className="fa-solid fa-toolbox w-4 text-center text-[10px]" aria-hidden="true" />
+                <span className={`flex-1 text-left uppercase tracking-[0.14em] ${compacta ? 'lg:hidden' : ''}`}>Utilidades</span>
                 <i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${utilidadesAbiertas ? 'rotate-180' : ''} ${compacta ? 'lg:hidden' : ''}`} aria-hidden="true" />
               </button>
-              {utilidadesAbiertas ? <div id="sidebar-utilities" className={`${compacta ? 'space-y-1' : 'ml-3 border-l border-sidebar-line pl-1.5 space-y-1'} animate-fade-in`}>
+              {utilidadesAbiertas ? <div id="sidebar-utilities" className={`${compacta ? 'space-y-1' : 'ml-2.5 border-l border-sidebar-line pl-1.5 space-y-0.5'} animate-fade-in`}>
                 <ItemHerramienta icono="fa-database" titulo="Copia de seguridad" compacta={compacta} onClick={() => { onExportBackup?.(); cerrar(); }} />
                 <ItemHerramienta icono="fa-clock-rotate-left" titulo="Restaurar respaldo" compacta={compacta} onClick={() => { onOpenRestore?.(); cerrar(); }} />
                 <ItemHerramienta icono="fa-building-columns" titulo="Dependencias" compacta={compacta} onClick={() => { onOpenDependencias?.(); cerrar(); }} />
@@ -372,16 +391,16 @@ export default function AppSidebar({
                   titulo="Mantenimiento"
                   compacta={compacta}
                   onClick={() => { onOpenMantenimiento?.(); cerrar(); }}
-                  badge={mantenimiento?.en_mantenimiento ? <span className="h-2 w-2 rounded-full bg-warn shrink-0" aria-label="Mantenimiento activo" /> : null}
+                  badge={mantenimiento?.en_mantenimiento ? <span className="h-2 w-2 rounded-full bg-amber-400 shrink-0" aria-label="Mantenimiento activo" /> : null}
                 />
               </div> : null}
             </section>
           ) : null}
         </nav>
 
-        <div className={`sidebar-profile shrink-0 border-t border-sidebar-line bg-sidebar ${compacta ? 'p-3 lg:px-2' : 'p-3.5'} `}>
-          <div className={`flex min-w-0 items-center gap-3 rounded-xl ${compacta ? 'lg:justify-center lg:px-0' : 'px-2 py-1.5'}`}>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white shadow-sm">
+        <div className={`sidebar-profile shrink-0 border-t border-sidebar-line bg-black/15 ${compacta ? 'p-2.5 lg:px-2' : 'p-3'}`}>
+          <div className={`flex min-w-0 items-center gap-2.5 rounded-control ${compacta ? 'lg:justify-center lg:px-0' : 'px-1.5 py-1'}`}>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-[#0c8f83] text-xs font-bold text-white shadow-sm">
               {(currentUser?.nombre || currentUser?.username || 'U').charAt(0).toUpperCase()}
             </span>
             <span className={`min-w-0 flex-1 ${compacta ? 'lg:hidden' : ''}`}>

@@ -23,7 +23,6 @@ export default function MobileNav({ activeTab, setActiveTab, setIsSidebarOpen, i
           >
             <span className="mobile-nav-icon-wrap">
               <i className={`fa-solid ${destino.icon}`} aria-hidden="true" />
-              {destino.id === 'fc10' && solicitudesBaja.length > 0 && <span className="mobile-nav-badge" aria-label={`${solicitudesBaja.length} solicitudes pendientes`}>{solicitudesBaja.length > 9 ? '9+' : solicitudesBaja.length}</span>}
             </span>
             <span>{destino.label}</span>
           </button>
@@ -36,7 +35,10 @@ export default function MobileNav({ activeTab, setActiveTab, setIsSidebarOpen, i
         aria-expanded={isSidebarOpen}
         className="mobile-nav-item"
       >
-        <span className="mobile-nav-icon-wrap"><i className="fa-solid fa-ellipsis" aria-hidden="true" /></span>
+        <span className="mobile-nav-icon-wrap">
+          <i className="fa-solid fa-ellipsis" aria-hidden="true" />
+          {solicitudesBaja.length > 0 && <span className="mobile-nav-badge" aria-label={`${solicitudesBaja.length} solicitudes pendientes`}>{solicitudesBaja.length > 9 ? '9+' : solicitudesBaja.length}</span>}
+        </span>
         <span>Más</span>
       </button>}
     </nav>

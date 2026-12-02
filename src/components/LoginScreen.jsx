@@ -57,36 +57,36 @@ export default function LoginScreen({
       </div>
 
       <div className="relative z-10 flex w-full max-w-5xl items-center justify-center">
-        <div className="login-card-in login-experience grid w-full overflow-hidden rounded-3xl border border-white/70 bg-surface-1 shadow-pop md:grid-cols-[.88fr_1.12fr]">
-            <aside className="relative hidden min-h-[500px] flex-col justify-between overflow-hidden bg-[#25211c] p-8 text-white md:flex lg:p-10">
+        <div className="login-card-in login-experience grid w-full overflow-hidden rounded-3xl border border-line bg-surface-1 shadow-pop md:grid-cols-[.88fr_1.12fr]">
+            <aside className="relative hidden min-h-[520px] flex-col justify-between overflow-hidden bg-[#0b2833] p-8 text-white md:flex lg:p-10">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-              <img src={rectoradoPilar} alt="" className="absolute inset-0 h-full w-full object-cover object-[58%_center] opacity-65" />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#1b1814]/75 via-[#27221b]/60 to-[#151311]/95" />
-              <div className="absolute -right-32 -top-28 h-96 w-96 rounded-full bg-brand/25 blur-3xl" />
-              <div className="absolute -bottom-36 -left-32 h-96 w-96 rounded-full bg-brand/15 blur-3xl" />
-              <div className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:42px_42px]" />
+              <img src={rectoradoPilar} alt="" className="absolute inset-0 h-full w-full object-cover object-[58%_center] opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#081f28]/80 via-[#0c3540]/72 to-[#071c24]/95" />
+              <div className="absolute -right-32 -top-28 h-96 w-96 rounded-full bg-teal-400/20 blur-3xl" />
+              <div className="absolute -bottom-36 -left-32 h-96 w-96 rounded-full bg-amber-400/15 blur-3xl" />
+              <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:42px_42px]" />
             </div>
             <div className="relative z-10 flex items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/50 bg-white p-2 shadow-card">
-                {appLogo ? <img src={appLogo} alt="Logo institucional UNP" className="h-full w-full object-contain" /> : <i className="fa-solid fa-building-columns text-xl text-teal-100" aria-hidden="true" />}
+              <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/40 bg-white p-2 shadow-card">
+                {appLogo ? <img src={appLogo} alt="Logo institucional UNP" className="h-full w-full object-contain" /> : <i className="fa-solid fa-building-columns text-xl text-[#087c72]" aria-hidden="true" />}
               </span>
               <span>
-                <span className="block text-sm font-bold tracking-wide">UNP · PATRIMONIO</span>
-                <span className="mt-0.5 block text-label font-medium uppercase tracking-[0.16em] text-slate-300">Universidad Nacional de Pilar</span>
+                <span className="block text-sm font-bold tracking-wide text-white">UNP · PATRIMONIO</span>
+                <span className="mt-0.5 block text-label font-medium uppercase tracking-[0.16em] text-teal-100/80">Universidad Nacional de Pilar</span>
               </span>
             </div>
 
             <div className="relative z-10 my-8 lg:my-10">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-200/20 bg-teal-300/10 px-3 py-1.5 text-label font-semibold text-teal-100">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-200/25 bg-teal-300/10 px-3 py-1.5 text-label font-semibold text-teal-100">
                 <i className="fa-solid fa-shield-halved" aria-hidden="true" /> Plataforma institucional
               </span>
-              <h1 className="max-w-md text-3xl font-bold leading-tight tracking-tight lg:text-4xl">Tu gestión patrimonial, en un solo lugar.</h1>
-              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">Inventario y trazabilidad por dependencia.</p>
+              <h1 className="max-w-md text-3xl font-bold leading-tight tracking-tight text-white lg:text-4xl">Tu gestión patrimonial, en un solo lugar.</h1>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-200/90">Inventario y trazabilidad por dependencia.</p>
             </div>
 
-            <div className="relative z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300" aria-hidden="true"><i className="fa-solid fa-lock" /></span>
-              <span><span className="block text-sm font-semibold">Acceso seguro</span><span className="mt-0.5 block text-xs text-slate-300">Solo para personal autorizado</span></span>
+            <div className="relative z-10 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300" aria-hidden="true"><i className="fa-solid fa-lock" /></span>
+              <span><span className="block text-sm font-semibold text-white">Acceso seguro</span><span className="mt-0.5 block text-xs text-slate-200/80">Solo para personal autorizado</span></span>
             </div>
           </aside>
 
@@ -147,7 +147,7 @@ export default function LoginScreen({
               </div>
 
               <label htmlFor="remember-username" className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs font-medium text-content-2">
-                <input id="remember-username" type="checkbox" checked={recordarUsuario} onChange={e => setRecordarUsuario(e.target.checked)} className="h-4 w-4 rounded border-line-strong text-brand-text focus:ring-brand" />
+                <input id="remember-username" type="checkbox" checked={recordarUsuario} onChange={e => setRecordarUsuario(e.target.checked)} className="h-4 w-4 rounded border-line-strong accent-[var(--brand)]" />
                 Recordar usuario <span className="text-content-3">(no guarda la contraseña)</span>
               </label>
 
@@ -268,7 +268,7 @@ export default function LoginScreen({
             </div>
             <button
               onClick={() => setShowRecoveryModal(false)}
-              className="mt-5 w-full py-3 rounded-xl bg-content-1 hover:bg-content-2 text-content-inverse text-sm font-bold motion cursor-pointer shadow-card active:scale-[0.98]"
+              className="mt-5 w-full py-2.5 rounded-control bg-brand hover:bg-brand-hover text-content-inverse text-sm font-bold motion cursor-pointer shadow-card active:scale-[0.98]"
             >
               Entendido
             </button>

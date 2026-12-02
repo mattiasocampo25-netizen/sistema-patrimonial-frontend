@@ -1694,7 +1694,7 @@ if (publicBienId) {
 
   return (
     <div className={`flex flex-col h-dvh overflow-hidden bg-canvas ${darkMode ? 'dark' : ''} transition-colors duration-[var(--dur-base)] text-base`} style={coloresPorDependencia(dependenciaActual, darkMode)}>
-      <a href="#contenido" className="skip-link px-4 py-2 rounded-control bg-zinc-900 dark:bg-surface-1 text-white dark:text-content-1 text-[13px] font-bold shadow-xl">{ti('app.saltar')}</a>
+      <a href="#contenido" className="skip-link px-4 py-2 rounded-control bg-brand text-content-inverse text-[13px] font-bold shadow-xl">{ti('app.saltar')}</a>
       <input type="file" accept=".csv" className="hidden" style={{ display: 'none' }} ref={fileInputRef} onChange={handleFileUpload} />
       <input type="file" accept=".csv" className="hidden" style={{ display: 'none' }} ref={fileInputFuncionariosRef} onChange={handleFileUploadFuncionarios} />
       
@@ -1723,7 +1723,7 @@ if (publicBienId) {
           // role="status": hace que un lector de pantalla anuncie el aviso
           // (antes no se anunciaba nada) y permite detectarlo en los tests.
           <div key={t.id} role={t.type === 'error' ? 'alert' : 'status'} aria-live={t.type === 'error' ? 'assertive' : 'polite'} className={`ui-toast ui-toast-${t.type || 'info'} pointer-events-auto flex items-center gap-3 px-4 py-3.5 min-w-[280px] max-w-[calc(100vw-2rem)] rounded-panel shadow-pop text-body font-semibold bg-surface-1/95 text-content-1 backdrop-blur-xl border border-line motion`}>
-            <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control shadow-inner ${ t.type === 'success' ? 'bg-ok-soft dark:bg-emerald-950/50 text-ok dark:text-emerald-400 border border-ok/25 dark:border-emerald-900/50' : t.type === 'error' ? 'bg-danger-soft dark:bg-rose-950/50 text-danger dark:text-rose-400 border border-danger/25 dark:border-rose-900/50' : t.type === 'warning' ? 'bg-warn-soft dark:bg-amber-950/50 text-warn dark:text-amber-400 border border-warn/25 dark:border-amber-900/50' : 'bg-blue-50 dark:bg-blue-950/50 text-brand dark:text-blue-400 border border-brand/25 dark:border-blue-900/50' }`}>
+            <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control shadow-inner ${ t.type === 'success' ? 'bg-ok-soft text-ok border border-ok/25' : t.type === 'error' ? 'bg-danger-soft text-danger border border-danger/25' : t.type === 'warning' ? 'bg-warn-soft text-warn border border-warn/25' : 'bg-info-soft text-info border border-info/25' }`}>
               <i className={`fa-solid ${ t.type === 'success' ? 'fa-circle-check text-sm' : t.type === 'error' ? 'fa-circle-exclamation text-sm' : t.type === 'warning' ? 'fa-triangle-exclamation text-sm' : 'fa-circle-info text-sm' }`}></i>
             </div>
             <span className="min-w-0 flex-1 leading-relaxed">{t.message}</span>

@@ -42,13 +42,13 @@ export default function BienQrPublicoView({ bien, autorizado, appLogo, publicBie
       </header>
 
       <Card className="mt-5 overflow-hidden border border-line shadow-card">
-        <section className="relative overflow-hidden bg-gradient-to-br from-brand to-brand-hover px-5 py-6 text-white sm:px-8 sm:py-8">
+        <section className="hero-institutional relative overflow-hidden px-5 py-6 text-white sm:px-8 sm:py-8">
           <div className="absolute -right-10 -top-16 h-56 w-56 rounded-full border-[28px] border-white/10" aria-hidden="true" />
           <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">Código patrimonial</p>
-              <h1 className="mt-2 break-all font-mono text-2xl font-black tracking-tight sm:text-4xl">{bien?.rotulo || (bien ? 'Sin rótulo' : 'Consultando…')}</h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">{bien?.descripcion || 'Consulta los datos registrados del bien.'}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-100/80">Código patrimonial</p>
+              <h1 className="mt-2 break-all font-mono text-2xl font-black tracking-tight text-white sm:text-4xl">{bien?.rotulo || (bien ? 'Sin rótulo' : 'Consultando…')}</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-100/90">{bien?.descripcion || 'Consulta los datos registrados del bien.'}</p>
             </div>
             {bien && <Badge tono={badgeEstado} icono={estado === 'De Baja' ? 'fa-triangle-exclamation' : 'fa-circle-check'}>{estado}</Badge>}
           </div>

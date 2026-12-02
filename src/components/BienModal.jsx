@@ -374,7 +374,7 @@ export default function BienModal({
 
     return (
         <Dialogo className={STYLES.modalOverlay} onCerrar={solicitarCierre}>
-          <div className={STYLES.modalContent + " bien-modal-dialog max-w-6xl overflow-hidden !rounded-[24px] shadow-2xl"}>
+          <div className={STYLES.modalContent + " bien-modal-dialog max-w-7xl overflow-hidden !rounded-[24px] shadow-2xl"}>
 
             {/* Header */}
             <div className="bien-modal-header hero-institutional flex items-start justify-between gap-3 px-4 py-4 border-b border-white/15 text-white shrink-0 z-10 sm:items-center sm:px-6 sm:py-5">
@@ -406,7 +406,7 @@ export default function BienModal({
               </div>
             )}
             <form key={formKey} ref={bienFormRef} onSubmit={(e) => guardarConRevision(e, false)} onInputCapture={() => setHayCambiosSinGuardar(true)} onChange={() => { setHayCambiosSinGuardar(true); guardarBorrador(serializarForm(bienFormRef.current)); }} className="flex flex-col h-full overflow-hidden bg-surface-2/50 dark:bg-surface-2">
-              <div className="grid grid-cols-1 gap-3 overflow-y-auto p-3.5 custom-scrollbar sm:p-4 lg:grid-cols-2 lg:items-start">
+              <div className="grid grid-cols-1 gap-3 overflow-y-auto p-3.5 custom-scrollbar sm:p-4 lg:grid-cols-3 lg:items-start">
                 {!isOnline && (
                   <section role="alert" className="rounded-2xl border border-amber-500/40 bg-amber-50 p-4 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
                     <div className="flex items-start gap-3">

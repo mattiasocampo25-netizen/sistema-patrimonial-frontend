@@ -36,12 +36,13 @@ html, body, #root { background: var(--vs-bg); }
 .app-layout-content { background: var(--vs-bg) !important; }
 
 .sidebar-premium {
-  width: 276px !important;
+  width: 224px !important;
   background: linear-gradient(180deg, #123a47 0%, var(--vs-sidebar) 70%) !important;
   border: 0 !important;
   box-shadow: 12px 0 36px rgb(7 29 39 / .16) !important;
   color: var(--vs-sidebar-ink) !important;
 }
+.sidebar-premium:has(button[aria-expanded="false"]) { width: 76px !important; }
 .sidebar-premium > div:first-child { min-height: 88px; border-bottom: 1px solid rgb(255 255 255 / .12) !important; }
 .sidebar-premium > nav { padding: 1.1rem .9rem !important; }
 .sidebar-premium nav input { background: rgb(255 255 255 / .08) !important; border: 1px solid rgb(255 255 255 / .14) !important; color: var(--vs-sidebar-ink) !important; }
@@ -123,6 +124,27 @@ html, body, #root { background: var(--vs-bg); }
 }
 .workspace-main { background: var(--ref-bg) !important; }
 .dashboard-stagger { max-width: 1480px !important; gap: 1.1rem !important; }
+@media (min-width: 901px) {
+  .dashboard-stagger {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, .72fr);
+    grid-template-areas:
+      "hero hero"
+      "metrics metrics"
+      "pending actions"
+      "assignment week"
+      "below below";
+    align-items: start;
+  }
+  .dashboard-stagger > header { grid-area: hero; }
+  .dashboard-stagger > section[aria-label="Indicadores del inventario"] { grid-area: metrics; }
+  .dashboard-stagger > .dashboard-workspaces-grid { display: contents !important; }
+  .dashboard-stagger > .dashboard-workspaces-grid > section[aria-label="Trabajo pendiente"] { grid-area: pending; }
+  .dashboard-stagger > .dashboard-workspaces-grid > section[aria-label="Avance de asignación"] { grid-area: assignment; }
+  .dashboard-stagger > section[aria-label="Acciones rápidas"] { grid-area: actions; }
+  .dashboard-stagger > .weekly-summary-card { grid-area: week; }
+  .dashboard-stagger > section:not([aria-label="Indicadores del inventario"]):not([aria-label="Acciones rápidas"]):not(.weekly-summary-card):not(.dashboard-workspaces-grid) { grid-area: below; }
+}
 .dashboard-stagger > header {
   min-height: 7.2rem;
   padding: 1.4rem 1.5rem !important;

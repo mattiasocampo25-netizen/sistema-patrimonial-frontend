@@ -57,7 +57,7 @@ export default function LoginScreen({
       </div>
 
       <div className="relative z-10 flex w-full max-w-5xl items-center justify-center">
-        <div className="login-card-in login-experience grid w-full overflow-hidden rounded-3xl border border-line bg-surface-1 shadow-pop md:grid-cols-[.88fr_1.12fr]">
+        <div className="login-card-in login-experience grid w-full overflow-hidden rounded-3xl border border-line bg-surface-1 shadow-pop md:grid-cols-[.94fr_1.06fr]">
             <aside className="relative hidden min-h-[520px] flex-col justify-between overflow-hidden bg-[#0b2833] p-8 text-white md:flex lg:p-10">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
               <img src={rectoradoPilar} alt="" className="absolute inset-0 h-full w-full object-cover object-[58%_center] opacity-60" />
@@ -90,7 +90,7 @@ export default function LoginScreen({
             </div>
           </aside>
 
-          <section className="min-w-0 bg-surface-1">
+          <section className="flex min-w-0 flex-col justify-between bg-surface-1">
           {/* Logo institucional prominente */}
           <div className="login-rise login-rise-1 flex items-center gap-3 border-b border-line px-6 py-5 md:hidden">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-soft text-brand-text ring-1 ring-brand/15">
@@ -125,7 +125,7 @@ export default function LoginScreen({
               <div className="login-rise login-rise-3 space-y-2 text-left">
                 <label htmlFor="user" className="block text-xs font-semibold uppercase tracking-wider text-content-2">Usuario</label>
                 <div className="relative group">
-                  <i className="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-xs text-content-3 group-focus-within:text-brand transition-colors"></i>
+                  <i className="fa-solid fa-user pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-content-3 group-focus-within:text-brand transition-colors"></i>
                   <input
                     type="text"
                     id="user"
@@ -140,7 +140,7 @@ export default function LoginScreen({
                     disabled={isProcessing}
                     aria-invalid={loginError || undefined}
                     aria-describedby={loginError ? 'login-error' : undefined}
-                    className="block w-full rounded-control border border-line bg-surface-2/70 pl-11 pr-4 py-3.5 text-sm font-medium text-content-1 caret-brand placeholder:text-content-3 focus:border-brand focus:bg-surface-1 focus-visible:ring-2 focus-visible:ring-brand/40 motion disabled:opacity-60 outline-none"
+                    className="block w-full rounded-control border border-line bg-surface-2/70 pl-10 pr-4 py-3.5 text-sm font-medium text-content-1 caret-brand placeholder:text-content-3 focus:border-brand focus:bg-surface-1 focus-visible:ring-2 focus-visible:ring-brand/40 motion disabled:opacity-60 outline-none"
                     placeholder="Escribe tu usuario"
                   />
                 </div>
@@ -163,7 +163,7 @@ export default function LoginScreen({
                   </button>
                 </div>
                 <div className="relative group">
-                  <i className="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-xs text-content-3 group-focus-within:text-brand transition-colors"></i>
+                  <i className="fa-solid fa-lock pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-content-3 group-focus-within:text-brand transition-colors"></i>
                   <input
                     type={showPassword ? "text" : "password"}
                     id="pass"
@@ -177,13 +177,13 @@ export default function LoginScreen({
                     disabled={isProcessing}
                     aria-invalid={loginError || undefined}
                     aria-describedby={loginError ? 'login-error' : undefined}
-                    className="block w-full rounded-control border border-line bg-surface-2/70 pl-11 pr-11 py-3.5 text-sm font-medium text-content-1 caret-brand placeholder:text-content-3 focus:border-brand focus:bg-surface-1 focus-visible:ring-2 focus-visible:ring-brand/40 motion disabled:opacity-60 outline-none"
+                    className="block w-full rounded-control border border-line bg-surface-2/70 pl-10 pr-11 py-3.5 text-sm font-medium text-content-1 caret-brand placeholder:text-content-3 focus:border-brand focus:bg-surface-1 focus-visible:ring-2 focus-visible:ring-brand/40 motion disabled:opacity-60 outline-none"
                     placeholder="••••••••"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 hover:text-brand-text transition-colors cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg text-content-3 hover:bg-surface-3 hover:text-brand-text transition-colors cursor-pointer"
                     title={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                     aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   >
@@ -213,7 +213,7 @@ export default function LoginScreen({
           </div>
 
           <div className="border-t border-line bg-surface-2/50 px-6 py-3 sm:px-9 md:px-10">
-            <div className="flex items-center justify-between gap-4 text-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-center sm:text-left">
               <Button
                 variante="ghost"
                 tamano="sm"

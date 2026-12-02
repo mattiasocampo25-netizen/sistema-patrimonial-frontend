@@ -390,7 +390,7 @@ export default function BienModal({
                 </div>
               </div>
 
-              <IconButton titulo="Cerrar" icono="fa-xmark" variante="ghost" tamano="sm" onClick={solicitarCierre} />
+              <IconButton titulo="Cerrar" icono="fa-xmark" variante="ghost" tamano="sm" onClick={solicitarCierre} className="text-white/85 hover:bg-white/15 hover:text-white" />
             </div>
 
             {esNuevo && hayBorrador && !restaurado && (

@@ -28,6 +28,17 @@ export const cargarConReintento = async (importador) => {
     try {
       if (!sessionStorage.getItem(CLAVE_REINTENTO)) {
         sessionStorage.setItem(CLAVE_REINTENTO, String(Date.now()));
+        // Un deploy puede dejar al navegador con un HTML/chunk de versiones
+        // distintas. Antes de recargar, retirar el SW y sus caches evita que
+        // el mismo hash inexistente vuelva a entrar por la ruta offline.
+        if ('serviceWorker' in navigator) {
+          const registros = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registros.map((registro) => registro.unregister()));
+        }
+        if ('caches' in window) {
+          const nombres = await caches.keys();
+          await Promise.all(nombres.map((nombre) => caches.delete(nombre)));
+        }
         window.location.reload();
       } else {
         // Ya se reintento una vez en esta sesión y el chunk sigue fallando:

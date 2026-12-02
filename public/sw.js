@@ -1,7 +1,7 @@
 // Service Worker: shell offline + actualización inmediata.
 // Navegaciones (HTML) siempre van a RED primero: evita HTML viejo con chunks nuevos (404).
 // Solo /assets con hash (inmutables) usan caché primero. API y CDN siempre a red.
-const VERSION = 'sigep-v3';
+const VERSION = 'sigep-v4';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

@@ -18,6 +18,42 @@ import { rolDesdeCargo } from './postgrest.js';
 export const DOMINIO_ACCESO = 'unp.edu.py';
 export const LIMITE_ENTRADA = 254;   // límite práctico de un email
 export const LIMITE_PASSWORD = 200;
+const CLAVE_PROTECCION_LOGIN = 'unp_login_guard_v1';
+const UMBRAL_BLOQUEO_LOGIN = 5;
+const MAX_BLOQUEO_LOGIN_MS = 15 * 60 * 1000;
+
+const leerProteccionLogin = () => {
+  try {
+    const valor = JSON.parse(localStorage.getItem(CLAVE_PROTECCION_LOGIN) || 'null');
+    return valor && Number.isFinite(valor.fallos) && Number.isFinite(valor.hasta)
+      ? valor
+      : { fallos: 0, hasta: 0 };
+  } catch {
+    return { fallos: 0, hasta: 0 };
+  }
+};
+
+/** Defensa de interfaz: ralentiza intentos repetidos en el mismo navegador. */
+export function estadoProteccionLogin(ahora = Date.now()) {
+  const estado = leerProteccionLogin();
+  if (estado.hasta <= ahora) return { bloqueado: false, fallos: estado.fallos, restanteMs: 0 };
+  return { bloqueado: true, fallos: estado.fallos, restanteMs: estado.hasta - ahora };
+}
+
+export function registrarFalloLogin(ahora = Date.now()) {
+  const anterior = leerProteccionLogin();
+  const fallos = anterior.fallos + 1;
+  const demora = fallos < UMBRAL_BLOQUEO_LOGIN
+    ? 0
+    : Math.min(MAX_BLOQUEO_LOGIN_MS, 15000 * (2 ** (fallos - UMBRAL_BLOQUEO_LOGIN)));
+  const siguiente = { fallos, hasta: ahora + demora };
+  try { localStorage.setItem(CLAVE_PROTECCION_LOGIN, JSON.stringify(siguiente)); } catch { /* defensa opcional */ }
+  return estadoProteccionLogin(ahora);
+}
+
+export function limpiarProteccionLogin() {
+  try { localStorage.removeItem(CLAVE_PROTECCION_LOGIN); } catch { /* opcional */ }
+}
 
 /**
  * Normaliza lo que el usuario tipea en el campo "Usuario (ID)".

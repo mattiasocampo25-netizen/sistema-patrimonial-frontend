@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { supabase } from '../supabaseClient';
 import { INACTIVITY_LIMIT_MS } from '../constants/appConstants';
 import { leerUsuarioLocal, registrarActividadLocal, sesionLocalExpirada, sesionMarcadaLocal } from '../utils/sesionLocal';
-import { normalizarEntradaAcceso, validarPassword, construirSesion } from '../utils/authInput';
+import { normalizarEntradaAcceso, validarPassword, construirSesion, estadoProteccionLogin, registrarFalloLogin, limpiarProteccionLogin } from '../utils/authInput';
 import { APP_VERSION } from '../utils/helpers';
 import { clearOfflineQueue } from '../services/offlineSyncService';
 
@@ -108,6 +108,13 @@ export function useAuthSession({ notify }) {
     // Se limpia el error previo: si no, la clase 'animate-shake' ya estaba
     // activa y la animacion no volvia a reproducirse en el siguiente intento.
     setLoginError(false);
+    const proteccion = estadoProteccionLogin();
+    if (proteccion.bloqueado) {
+      const segundos = Math.ceil(proteccion.restanteMs / 1000);
+      setLoginError(true);
+      notify(`Demasiados intentos. Esperá ${segundos} segundos antes de volver a intentar.`, 'warning');
+      return;
+    }
     setIsProcessing({ active: true, text: 'Verificando credenciales...' });
 
     // Validación y normalización antes de tocar la red: evita mandar basura a
@@ -135,12 +142,15 @@ export function useAuthSession({ notify }) {
         });
 
         if (errorAuth) {
+            const bloqueo = registrarFalloLogin();
             setLoginError(true);
             const msgAuth = String(errorAuth.message || '');
             if (/confirm/i.test(msgAuth)) {
                 notify("Cuenta sin confirmar. Pide al administrador que la confirme en Supabase.", "error");
             } else {
-                notify("Credenciales incorrectas. Verifique su usuario y contraseña.", "error");
+                notify(bloqueo.bloqueado
+                  ? 'Demasiados intentos. El acceso queda pausado temporalmente.'
+                  : "Credenciales incorrectas. Verifique su usuario y contraseña.", bloqueo.bloqueado ? 'warning' : 'error');
             }
             setIsProcessing({ active: false, text: '' });
             return;
@@ -162,6 +172,8 @@ export function useAuthSession({ notify }) {
         }
 
         const userSession = construirSesion(perfil);
+
+        limpiarProteccionLogin();
 
         localStorage.setItem('is_logged_in', 'true'); 
         localStorage.setItem('current_user', JSON.stringify(userSession)); 

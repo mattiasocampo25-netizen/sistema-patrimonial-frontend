@@ -12,6 +12,7 @@ export default function CommandPalette({
   const [query, setQuery] = useState('');
   const [sel, setSel] = useState(0);
   const inputRef = useRef(null);
+  const panelRef = useRef(null);
   const bienesPorId = useMemo(() => new Map((bienes || []).map(b => [String(b.id), b])), [bienes]);
 
   useEffect(() => {
@@ -111,6 +112,22 @@ export default function CommandPalette({
 
   useEffect(() => { setSel(0); }, [query]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const trap = (event) => {
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusables = Array.from(panelRef.current.querySelectorAll('input, button, [tabindex]:not([tabindex="-1"])'))
+        .filter(node => !node.disabled && node.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', trap, true);
+    return () => document.removeEventListener('keydown', trap, true);
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const ejecutar = (r) => {
@@ -121,6 +138,7 @@ export default function CommandPalette({
   return (
     <div className="fixed inset-0 z-[400] flex items-start justify-center p-4 pt-[12dvh] bg-slate-950/60 backdrop-blur-sm animate-fade-in" onClick={onClose}>
       <div
+        ref={panelRef}
         className="w-full max-w-xl rounded-panel bg-surface-1 border border-line shadow-pop overflow-hidden animate-slide-up"
         onClick={(e) => e.stopPropagation()}
         role="dialog" aria-label="Búsqueda global" aria-modal="true"

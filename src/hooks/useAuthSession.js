@@ -4,6 +4,7 @@ import { INACTIVITY_LIMIT_MS } from '../constants/appConstants';
 import { leerUsuarioLocal, registrarActividadLocal, sesionLocalExpirada, sesionMarcadaLocal } from '../utils/sesionLocal';
 import { normalizarEntradaAcceso, validarPassword, construirSesion } from '../utils/authInput';
 import { APP_VERSION } from '../utils/helpers';
+import { clearOfflineQueue } from '../services/offlineSyncService';
 
 // Sesión y autenticación (extraído de App.jsx, Fase 6).
 // Autosuficiente a propósito: incluye dependenciaActual, isProcessing y
@@ -61,6 +62,7 @@ export function useAuthSession({ notify }) {
 
   const handleLogout = useCallback(() => {
     try { supabase.auth.signOut({ scope: 'local' }); } catch {}
+    void clearOfflineQueue();
     localStorage.removeItem('is_logged_in');
     localStorage.removeItem('current_user');
     localStorage.removeItem('unp_session_last_activity');
@@ -76,6 +78,7 @@ export function useAuthSession({ notify }) {
     supabase.auth.getSession().then(async ({ data }) => {
       if (!vivo) return;
       if (!data.session || !sesionMarcadaLocal()) {
+        void clearOfflineQueue();
         localStorage.removeItem('is_logged_in');
         localStorage.removeItem('current_user');
         localStorage.removeItem('unp_session_last_activity');
@@ -89,6 +92,7 @@ export function useAuthSession({ notify }) {
     });
     const { data: sub } = supabase.auth.onAuthStateChange((evento) => {
       if (evento === 'SIGNED_OUT') {
+        void clearOfflineQueue();
         localStorage.removeItem('is_logged_in');
         localStorage.removeItem('current_user');
         localStorage.removeItem('unp_session_last_activity');

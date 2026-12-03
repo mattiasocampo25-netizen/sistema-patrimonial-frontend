@@ -859,7 +859,7 @@ export default function InventarioView({
                       )}
                     </div>
                     ) : (
-                    <div className="overflow-x-auto custom-scrollbar">
+                    <div className="table-scroll-region overflow-x-auto custom-scrollbar" role="region" aria-label="Inventario patrimonial" tabIndex={0}>
                       <Table sinContenedor minWidth={false} className="anim-rows w-full table-fixed text-left border-collapse min-w-[1180px]">
 
                         <colgroup>

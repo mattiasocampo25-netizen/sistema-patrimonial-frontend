@@ -11,8 +11,9 @@ import React from 'react';
 export function Table({
   className = '',
   contenedorClassName = '',
+  ariaLabel = 'Tabla de datos',
   children,
-  minWidth = 900,
+  minWidth = 720,
   // Las vistas que ya traen su propio contenedor con scroll pasan
   // sinContenedor: si no, habria dos barras de desplazamiento.
   sinContenedor = false,
@@ -21,7 +22,7 @@ export function Table({
   const tabla = (
     <table
       className={`table w-full text-left border-collapse ${className}`}
-      style={minWidth ? { minWidth: typeof minWidth === 'number' ? `${minWidth}px` : minWidth } : undefined}
+      style={minWidth ? { '--table-min-width': typeof minWidth === 'number' ? `${minWidth}px` : minWidth, minWidth: 'var(--table-min-width)' } : undefined}
       {...resto}
     >
       {children}
@@ -31,7 +32,12 @@ export function Table({
   if (sinContenedor) return tabla;
 
   return (
-    <div className={`overflow-x-auto custom-scrollbar ${contenedorClassName}`}>
+    <div
+      className={`table-scroll-region overflow-x-auto custom-scrollbar ${contenedorClassName}`}
+      role="region"
+      aria-label={ariaLabel}
+      tabIndex={0}
+    >
       {tabla}
     </div>
   );
@@ -40,7 +46,7 @@ export function Table({
 export function THead({ className = '', children, sticky = true, ...resto }) {
   return (
     <thead
-      className={`${sticky ? 'sticky top-0 z-10 bg-surface-2/95 backdrop-blur-md' : 'bg-surface-2'} border-b border-line text-[10px] font-extrabold text-content-2 tracking-[0.04em] ${className}`}
+      className={`${sticky ? 'sticky top-0 z-10 bg-surface-2/95 backdrop-blur-md' : 'bg-surface-2'} border-b border-line text-xs font-extrabold text-content-2 ${className}`}
       {...resto}
     >
       {children}

@@ -170,7 +170,7 @@ export default function AppTopbar({
                 <span className="truncate">{dependenciaActual}</span>
               </span>
             )}
-            <span title={estadoSync.title} role="status" aria-label={estadoSync.title} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-pill border px-2.5 text-[11px] font-bold ${estadoSync.tone}`}>
+            <span title={estadoSync.title} role="status" aria-live="polite" aria-label={estadoSync.title} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-pill border px-2.5 text-xs font-bold ${estadoSync.tone}`}>
               <i className={`fa-solid ${estadoSync.icon}`} aria-hidden="true" />
               <span className="hidden max-sm:inline xl:inline">{estadoSync.label}</span>
             </span>
@@ -183,6 +183,7 @@ export default function AppTopbar({
                 type="button"
                 onClick={() => setActiveTab && setActiveTab('fc10')}
                 title={`${actasPorFirmarCount} actas con firmas pendientes`}
+                aria-label={`${actasPorFirmarCount} actas con firmas pendientes`}
                 className="relative inline-flex items-center gap-1.5 h-9 px-3 rounded-control bg-warn-soft text-warn border border-warn/25 hover:brightness-95 transition-all"
               >
                 <i className="fa-solid fa-file-signature text-xs" aria-hidden="true" />

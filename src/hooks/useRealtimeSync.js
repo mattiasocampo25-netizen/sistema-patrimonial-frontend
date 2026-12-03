@@ -419,9 +419,11 @@ export function useRealtimeSync({
 
         const parseDirect = (resData) => {
             if (!resData) return [];
-            return resData.map(item => {
+            return resData.flatMap(item => {
                 if (item.data) {
-                    let parsed = typeof item.data === 'string' ? JSON.parse(item.data) : item.data;
+                    let parsed;
+                    try { parsed = typeof item.data === 'string' ? JSON.parse(item.data) : item.data; }
+                    catch (error) { console.warn('Registro JSON inválido omitido:', item.id, error); return []; }
                     return { id: item.id, ...parsed };
                 }
                 return item;
@@ -437,12 +439,12 @@ export function useRealtimeSync({
         setEstructurasDB(parseDirect(resEstructuras));
 
         const notifData = resAuditoria.data || [];
-        setNotificaciones(notifData.map(item => item.data ? (typeof item.data === 'string' ? JSON.parse(item.data) : item.data) : item));
+        setNotificaciones(parseDirect(notifData));
 
         setUsuariosList(resUsuarios || []);
 
         const funcsData = resFuncionarios || [];
-        setFuncionariosPadron(funcsData.map(item => item.data ? (typeof item.data === 'string' ? JSON.parse(item.data) : item.data) : item));
+        setFuncionariosPadron(parseDirect(funcsData));
 
         setDbError(false);
       })();
@@ -505,9 +507,11 @@ export function useRealtimeSync({
     setIsLoadingDocumentos(true);
     paginar().then(filas => {
       if (!vigente || solicitudDocumentoRef.current !== solicitud) return;
-      const registros = filas.map(item => {
+        const registros = filas.flatMap(item => {
         if (!item.data) return item;
-        const datos = typeof item.data === 'string' ? JSON.parse(item.data) : item.data;
+          let datos;
+          try { datos = typeof item.data === 'string' ? JSON.parse(item.data) : item.data; }
+          catch (error) { console.warn(`Registro ${modulo} inválido omitido:`, item.id, error); return []; }
         return { id: item.id, ...datos };
       });
       if (modulo === 'fc11') setFc11List(registros);
@@ -535,7 +539,7 @@ export function useRealtimeSync({
   // `cargarNotificaciones`, `sondearNotificaciones` y `fusionarNotificacion`
   // se decluan DESPUES de este efecto: listarlas aqui las usaria antes de
   // que existan (error de TDZ).
-          cargarNotificaciones();
+          cargarNotificaciones().catch(error => console.error('No se pudieron cargar las notificaciones:', error));
           const notifInterval = setInterval(() => { if (!document.hidden) sondearNotificaciones(); }, POLL_NOTIFICACIONES_MS);
           // Realtime de notificaciones desactivado en favor del sondeo: en el plan
           // free cada conexión y cada mensaje cuentan, y el sondeo cada 60 s

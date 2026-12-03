@@ -92,8 +92,10 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
-  --text-label: 0.6875rem;
-  --text-body: 0.8125rem;
+  /* 12px es el mínimo operativo para etiquetas; los metadatos muy
+   * secundarios pueden seguir usando clases explícitas más pequeñas. */
+  --text-label: 0.75rem;
+  --text-body: 0.875rem;
   --text-title: 1.0625rem;
   --text-display: 1.375rem;
 

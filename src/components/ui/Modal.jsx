@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback, useId } from 'react';
 import { createPortal } from 'react-dom';
 
 /**
@@ -41,6 +41,9 @@ export default function Modal({
 }) {
   const panelRef = useRef(null);
   const devolverFocoRef = useRef(null);
+  const modalId = useId();
+  const tituloId = titulo ? `modal-title-${modalId}` : undefined;
+  const descripcionId = descripcion ? `modal-description-${modalId}` : undefined;
 
   // Escape cierra y el foco queda atrapado dentro del dialogo.
   const onTecla = useCallback(
@@ -104,7 +107,8 @@ export default function Modal({
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={typeof titulo === 'string' ? titulo : undefined}
+        aria-labelledby={tituloId}
+        aria-describedby={descripcionId}
         tabIndex={-1}
         onKeyDown={onTecla}
         className={`w-full ${TAMANOS[tamano] || TAMANOS.md} bg-surface-1 text-content-1 rounded-t-panel sm:rounded-panel border border-line shadow-pop flex flex-col max-h-[92dvh] outline-none animate-scale-in ${className}`}
@@ -118,8 +122,8 @@ export default function Modal({
                 </span>
               ) : null}
               <div className="min-w-0">
-                {titulo ? <h2 className="font-display text-title font-extrabold text-content-1 truncate">{titulo}</h2> : null}
-                {descripcion ? <p className="text-label text-content-2 mt-0.5">{descripcion}</p> : null}
+                {titulo ? <h2 id={tituloId} className="font-display text-title font-extrabold text-content-1 truncate">{titulo}</h2> : null}
+                {descripcion ? <p id={descripcionId} className="text-label text-content-2 mt-0.5">{descripcion}</p> : null}
               </div>
             </div>
             {onCerrar ? (

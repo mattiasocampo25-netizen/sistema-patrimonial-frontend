@@ -8,6 +8,16 @@ import {
 
 const QUEUE_KEY = 'pending_offline_actions';
 
+// La cola puede contener datos patrimoniales y personales. Nunca debe cruzar
+// una sesión: al cerrar sesión se elimina de forma explícita.
+export const clearOfflineQueue = async () => {
+  try {
+    await mutarCola(() => []);
+  } catch (error) {
+    console.error('❌ No se pudo limpiar la cola offline:', error);
+  }
+};
+
 export const esFalloDeConexion = (error) => {
   const texto = `${error?.name || ''} ${error?.message || error || ''}`.toLowerCase();
   return error instanceof TypeError || /failed to fetch|networkerror|network request failed|load failed|fetch failed|internet disconnected|connection (?:was )?lost/.test(texto);

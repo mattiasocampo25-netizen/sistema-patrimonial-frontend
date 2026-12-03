@@ -120,6 +120,40 @@ html.density-compact table th { letter-spacing: 0.04em; }
   background-clip: padding-box;
 }
 
+/* En móvil hace explícito que la tabla continúa fuera del viewport. El
+ * mensaje solo aparece cuando el contenedor recibe foco, para no competir
+ * visualmente con el contenido en escritorio. */
+.table-scroll-region:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+@media (max-width: 639px) {
+  .table-scroll-region {
+    position: relative;
+  }
+
+  .table-scroll-region::after {
+    content: 'Deslizá horizontalmente para ver más';
+    position: sticky;
+    left: 0.75rem;
+    bottom: 0.5rem;
+    display: block;
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    margin: 0.5rem auto;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+    color: var(--content-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    pointer-events: none;
+  }
+}
+
 .sidebar-premium .custom-scrollbar {
   scrollbar-color: rgb(255 255 255 / 0.18) transparent;
 }
@@ -139,7 +173,6 @@ html.density-compact table th { letter-spacing: 0.04em; }
 }
 
 .sidebar-premium {
-  position: relative;
   background: linear-gradient(180deg, #103542 0%, var(--sidebar) 68%, #091f28 100%);
   border-color: var(--sidebar-line);
   box-shadow: 8px 0 28px rgb(8 24 32 / 0.12);
@@ -193,6 +226,7 @@ html.density-compact table th { letter-spacing: 0.04em; }
     box-shadow: 0 -8px 24px rgb(10 30 38 / 0.08);
     backdrop-filter: blur(18px);
   }
+  .mobile-nav--restricted { grid-template-columns: minmax(0, 1fr); }
   .dark .mobile-nav { box-shadow: 0 -8px 24px rgb(0 0 0 / 0.25); }
   .mobile-nav-item {
     position: relative;
@@ -310,7 +344,8 @@ select:-webkit-autofill:focus {
 }
 @media (max-width: 1023px) {
   .inventory-selection-bar {
-    bottom: 4.5rem;
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    max-height: min(34vh, 14rem);
   }
 }
 

@@ -23,7 +23,7 @@ import { useAuthSession } from './hooks/useAuthSession';
 import { useRealtimeSync } from './hooks/useRealtimeSync';
 import { useFcModals } from './hooks/useFcModals';
 import { useRestoreBackup } from './hooks/useRestoreBackup';
-import AppModals from './components/AppModals';
+const AppModals = lazyConReintento(() => import('./components/AppModals'));
 import RestoreBackupModal from './components/RestoreBackupModal';
 import NombreArchivoModal from './components/NombreArchivoModal';
 import { registrarDialogoNombreArchivo } from './utils/fileNames.js';
@@ -141,14 +141,17 @@ export default function App() {
     window.addEventListener('sigep-auditoria-no-registrada', avisarFalloAuditoria);
     return () => window.removeEventListener('sigep-auditoria-no-registrada', avisarFalloAuditoria);
   }, [addToast]);
-  const [appLogo, _setAppLogo] = useState(() => localStorage.getItem('logoOficial'));
+  const [appLogo, _setAppLogo] = useState(() => {
+    try { return localStorage.getItem('logoOficial'); } catch { return null; }
+  });
   
   
   // Modo oscuro: 3 estados posibles. Sin elección guardada, sigue la preferencia
   // del sistema (prefers-color-scheme) y se actualiza solo si el usuario la cambia
   // mientras la app está abierta. Antes caía siempre en `true` (oscuro).
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('theme');
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch { /* almacenamiento bloqueado */ }
     if (saved === 'dark') return true;
     if (saved === 'light') return false;
     try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch { return true; }
@@ -584,11 +587,15 @@ export default function App() {
         const objetivo = bienes.filter(x => ids.includes(x.id));
         let fallos = 0;
         for (const b of objetivo) {
-          const r = await supabase.from('bens').update(conSello({ data: { ...b, estadoConservacion: 'De Baja' } })).eq('id', b.id);
-          if (r.error) fallos++;
+          const r = await supabase.from('bens').update(conSello({ data: { ...b, estadoConservacion: 'De Baja' } })).eq('id', b.id).select('id, data, updated_at');
+          if (r.error || !r.data?.length) fallos++;
         }
         if (fallos > 0) throw new Error(`${fallos} de ${objetivo.length} bienes no se pudieron actualizar`);
-        setBienes(prev => prev.map(b => (ids.includes(b.id) ? { ...b, estadoConservacion: 'De Baja' } : b)));
+        setBienes(prev => prev.map(b => {
+          if (!ids.includes(b.id)) return b;
+          const actualizado = objetivo.find(x => x.id === b.id);
+          return { ...b, estadoConservacion: 'De Baja', ...(actualizado || {}) };
+        }));
         await registrarAuditoria({
           usuario: currentUser?.username || 'Admin', dependencia: dependenciaActual,
           accion: 'ELIMINACION_O_BAJA', entidad: 'BIEN', entidadId: `${ids.length} bienes`,
@@ -740,7 +747,9 @@ export default function App() {
     return base;
   }, [isAdmin, esDesarrollador]);
   useEffect(() => {
-    if (isAuthenticated && localStorage.getItem('tour_visto_v1') !== '1') {
+    let visto = '0';
+    try { visto = localStorage.getItem('tour_visto_v1') || '0'; } catch { /* ignore */ }
+    if (isAuthenticated && visto !== '1') {
       const t = setTimeout(() => setTourPaso(0), 900);
       return () => clearTimeout(t);
     }

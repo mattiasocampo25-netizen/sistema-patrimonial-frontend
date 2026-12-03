@@ -290,27 +290,27 @@ export default function LoginScreen({
               </div>
             </div>
             <div className="space-y-3">
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { window.location.href = '/ayuda'; setShowAyudaModal(false); }}>
+              <button type="button" className="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { window.location.href = '/ayuda'; setShowAyudaModal(false); }}>
                 <i className="fa-solid fa-book-open mt-0.5 text-brand-text shrink-0 text-lg"></i>
                 <div>
                   <p className="text-sm font-semibold text-content-1">Guía de uso del sistema</p>
                   <p className="text-[11px] text-content-3">Inventario, actas, firmas y trazabilidad QR</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { setShowRecoveryModal(true); setShowAyudaModal(false); }}>
+              </button>
+              <button type="button" className="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { setShowRecoveryModal(true); setShowAyudaModal(false); }}>
                 <i className="fa-solid fa-headset mt-0.5 text-brand-text shrink-0 text-lg"></i>
                 <div>
                   <p className="text-sm font-semibold text-content-1">Soporte técnico</p>
                   <p className="text-[11px] text-content-3">Escríbenos a patrimonio@unp.edu.py</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { setShowAyudaModal(false); }}>
+              </button>
+              <button type="button" className="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { setShowAyudaModal(false); }}>
                 <i className="fa-solid fa-keyboard mt-0.5 text-brand-text shrink-0 text-lg"></i>
                 <div>
                   <p className="text-sm font-semibold text-content-1">Atajos de teclado</p>
                   <p className="text-[11px] text-content-3">Ctrl+K para búsqueda global, / para inventario, ? para atajos</p>
                 </div>
-              </div>
+              </button>
             </div>
             <div className="mt-5 pt-3 border-t border-line">
               <button

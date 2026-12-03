@@ -24,11 +24,11 @@ export const RADIUS = {
 
 // Tipografía (utilities de Tailwind como strings)
 export const TYPO = {
-  label: 'block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2',
-  labelSm: 'block text-[10px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-1.5',
+  label: 'block text-xs font-bold text-content-3 dark:text-content-3 mb-2',
+  labelSm: 'block text-xs font-bold text-content-3 dark:text-content-3 mb-1.5',
   field: 'text-sm font-medium text-content-1 dark:text-white',
-  fieldSm: 'text-[11px] font-medium text-content-1 dark:text-white',
-  caption: 'text-[11px] text-content-3 dark:text-content-3',
+  fieldSm: 'text-xs font-medium text-content-1 dark:text-white',
+  caption: 'text-xs text-content-3 dark:text-content-3',
   heading: 'font-display text-lg font-extrabold tracking-tight text-content-1 dark:text-white',
   headingSm: 'font-display text-sm font-bold tracking-tight text-content-1 dark:text-white',
 };
@@ -57,8 +57,8 @@ export const CARD = {
 
 // Formularios
 export const FORM = {
-  label: 'block text-[11px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-2',
-  labelSm: 'block text-[10px] font-bold uppercase tracking-wider text-content-3 dark:text-content-3 mb-1.5',
+  label: 'block text-xs font-bold text-content-3 dark:text-content-3 mb-2',
+  labelSm: 'block text-xs font-bold text-content-3 dark:text-content-3 mb-1.5',
   inputBase: 'block w-full rounded-control border border-line bg-surface-1 py-3 px-4 text-body text-content-1 placeholder:text-content-3 focus:border-brand focus:bg-surface-1 focus:ring-4 focus:ring-brand/10 font-medium transition-[border-color,box-shadow,background-color] duration-[var(--dur-fast)] outline-none disabled:bg-surface-2 disabled:text-content-3 disabled:cursor-not-allowed',
 };
 

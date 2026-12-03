@@ -10,7 +10,7 @@ const DESTINOS = [
 export default function MobileNav({ activeTab, setActiveTab, setIsSidebarOpen, isSidebarOpen = false, solicitudesBaja = [], isInventoryViewer = false }) {
   const destinos = isInventoryViewer ? DESTINOS.filter(destino => destino.id === 'inventario') : DESTINOS;
   return (
-    <nav className="mobile-nav lg:hidden" aria-label="Navegación rápida">
+    <nav className={`mobile-nav lg:hidden ${isInventoryViewer ? 'mobile-nav--restricted' : ''}`} aria-label="Navegación rápida">
       {destinos.map((destino) => {
         const activo = activeTab === destino.id;
         return (

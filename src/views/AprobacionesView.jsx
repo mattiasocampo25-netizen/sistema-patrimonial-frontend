@@ -186,7 +186,7 @@ export default function AprobacionesView({
       </Card>
 
       <div className={`bg-surface-1 dark:bg-surface-1 border border-line/70 dark:border-line rounded-panel shadow-sm overflow-hidden ${listaFiltrada.length ? 'flex-1 min-h-[400px]' : ''}`}>
-        <div className="overflow-x-auto custom-scrollbar">
+        <div className="table-scroll-region overflow-x-auto custom-scrollbar" role="region" aria-label="Solicitudes de aprobación" tabIndex={0}>
           <Table sinContenedor minWidth={false} className="w-full text-left border-collapse min-w-[700px]">
             <THead>
               <TRow className="text-[10px] sm:text-[11px] font-semibold text-content-3 dark:text-content-3 uppercase tracking-widest">

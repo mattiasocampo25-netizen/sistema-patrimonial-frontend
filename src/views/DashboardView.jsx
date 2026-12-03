@@ -150,7 +150,7 @@ export default function DashboardView({
     : 0;
 
   return (
-    <div className="dashboard-stagger mx-auto w-full max-w-[1680px] space-y-3 pb-2">
+    <div className="dashboard-stagger w-full max-w-[1680px] space-y-3 pb-2">
       <header className="flex flex-col justify-between gap-3 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div className="min-w-0">
           <div className="mb-3 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-text">
@@ -231,7 +231,7 @@ export default function DashboardView({
         </section>
       )}
 
-      <div className="dashboard-workspaces-grid grid items-start gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,.8fr)]">
+      <div className="dashboard-workspaces-grid grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,.8fr)]">
         <section className="overflow-hidden rounded-panel border border-line bg-surface-1 shadow-card" aria-label="Trabajo pendiente" data-tour="dash-pendientes">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
             <div>

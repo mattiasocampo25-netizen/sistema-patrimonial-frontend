@@ -172,6 +172,17 @@ html.density-compact table th { letter-spacing: 0.04em; }
   color: var(--content-1);
 }
 
+/* En móvil/tablet la barra lateral es un overlay: el contenido no debe
+ * reservar su ancho mientras permanece fuera de pantalla. */
+.app-layout-content {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .app-layout-content { width: auto; }
+}
+
 .sidebar-premium {
   background: linear-gradient(180deg, #103542 0%, var(--sidebar) 68%, #091f28 100%);
   border-color: var(--sidebar-line);

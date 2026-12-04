@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { APP_VERSION } from '../utils/helpers';
 import Dialogo from './ui/Dialogo';
 import Button from './ui/Button';
@@ -28,25 +28,48 @@ export default function LoginScreen({
     try { return Boolean(localStorage.getItem('unp_login_usuario_recordado')); } catch { return false; }
   });
   const [capsLock, setCapsLock] = useState(false);
+  const captchaRef = useRef(null);
+  const captchaWidgetId = useRef(null);
   useEffect(() => {
     window.__sigepTurnstileSuccess = token => setCaptchaToken(token);
     window.__sigepTurnstileExpired = () => setCaptchaToken('');
     window.__sigepTurnstileError = () => setCaptchaToken('');
+    const renderCaptcha = () => {
+      if (!window.turnstile || !captchaRef.current || captchaWidgetId.current !== null) return;
+      captchaWidgetId.current = window.turnstile.render(captchaRef.current, {
+        sitekey: '0x4AAAAAAGfjGsExggIFOI0_',
+        theme: darkMode ? 'dark' : 'light',
+        size: 'flexible',
+        appearance: 'always',
+        callback: window.__sigepTurnstileSuccess,
+        'expired-callback': window.__sigepTurnstileExpired,
+        'error-callback': window.__sigepTurnstileError
+      });
+    };
     const existing = document.querySelector('script[data-turnstile-script]');
     if (!existing) {
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
       script.async = true;
       script.defer = true;
+      script.onload = renderCaptcha;
       script.dataset.turnstileScript = 'true';
       document.head.appendChild(script);
+    } else if (window.turnstile) {
+      window.turnstile.ready(renderCaptcha);
+    } else {
+      existing.addEventListener('load', renderCaptcha, { once: true });
     }
     return () => {
+      if (window.turnstile && captchaWidgetId.current !== null) {
+        window.turnstile.remove(captchaWidgetId.current);
+      }
+      captchaWidgetId.current = null;
       delete window.__sigepTurnstileSuccess;
       delete window.__sigepTurnstileExpired;
       delete window.__sigepTurnstileError;
     };
-  }, [setCaptchaToken]);
+  }, [darkMode, setCaptchaToken]);
 
   useEffect(() => {
     try {
@@ -229,14 +252,8 @@ export default function LoginScreen({
                 {isProcessing ? 'Verificando…' : 'Acceder'}
               </Button>
               <div
-                className="cf-turnstile flex min-h-[65px] justify-center"
-                data-sitekey="0x4AAAAAAGfjGsExggIFOI0_"
-                data-theme={darkMode ? 'dark' : 'light'}
-                data-size="flexible"
-                data-appearance="always"
-                data-callback="__sigepTurnstileSuccess"
-                data-expired-callback="__sigepTurnstileExpired"
-                data-error-callback="__sigepTurnstileError"
+                ref={captchaRef}
+                className="flex min-h-[65px] justify-center"
                 aria-label="Verificación de seguridad"
               />
               <p className="-mt-2 text-center text-[11px] leading-relaxed text-content-3">Acceso solo para usuarios autorizados.</p>

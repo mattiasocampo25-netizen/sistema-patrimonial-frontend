@@ -111,7 +111,7 @@ export default function LoginScreen({
             </div>
             <div className="relative z-10 flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/40 bg-white p-2 shadow-card">
-                {appLogo ? <img src={appLogo} alt="Logo institucional UNP" className="h-full w-full object-contain" /> : <i className="fa-solid fa-building-columns text-xl text-[#087c72]" aria-hidden="true" />}
+                <img src={appLogo || '/publiclogo_unp.png'} alt="Logo de la Universidad Nacional de Pilar" className="h-full w-full object-contain" />
               </span>
               <span>
                 <span className="block text-sm font-bold tracking-wide text-white">UNP · PATRIMONIO</span>
@@ -121,7 +121,7 @@ export default function LoginScreen({
 
             <div className="relative z-10 my-8 lg:my-10">
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-200/25 bg-teal-300/10 px-3 py-1.5 text-label font-semibold text-teal-100">
-                <i className="fa-solid fa-shield-halved" aria-hidden="true" /> Plataforma institucional
+                <i className="fa-solid fa-shield-halved" aria-hidden="true" /> Acceso institucional
               </span>
               <h1 className="max-w-md text-3xl font-bold leading-tight tracking-tight text-white lg:text-4xl">Tu gestión patrimonial, en un solo lugar.</h1>
               <p className="mt-4 max-w-sm text-sm leading-6 text-slate-200/90">Inventario y trazabilidad por dependencia.</p>
@@ -137,15 +137,11 @@ export default function LoginScreen({
           {/* Logo institucional prominente */}
           <div className="login-rise login-rise-1 flex items-center gap-3 border-b border-line px-6 py-5 md:hidden">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-soft text-brand-text ring-1 ring-brand/15">
-              {appLogo ? (
-                <img src={appLogo} alt="Logo UNP Patrimonio" className="h-full w-full object-contain" />
-              ) : (
-                <i className="fa-solid fa-university text-xl"></i>
-              )}
+              <img src={appLogo || '/publiclogo_unp.png'} alt="Logo de la Universidad Nacional de Pilar" className="h-full w-full object-contain" />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="block text-sm font-bold tracking-tight text-content-1">UNP <span className="font-medium text-content-3">· Patrimonio</span></span>
-              <span className="mt-0.5 block text-label font-medium text-content-2">Sistema de Gestión Patrimonial</span>
+              <span className="block text-sm font-bold tracking-tight text-content-1">UNP · Patrimonio</span>
+              <span className="mt-0.5 block text-label font-medium text-content-2">Universidad Nacional de Pilar</span>
             </div>
           </div>
 
@@ -191,7 +187,7 @@ export default function LoginScreen({
 
               <label htmlFor="remember-username" className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs font-medium text-content-2">
                 <input id="remember-username" type="checkbox" checked={recordarUsuario} onChange={e => setRecordarUsuario(e.target.checked)} className="h-4 w-4 rounded border-line-strong accent-[var(--brand)]" />
-                Recordar usuario <span className="text-content-3">(no guarda la contraseña)</span>
+                <span>Recordar usuario</span><span className="text-content-3">No guarda la contraseña</span>
               </label>
 
               <div className="login-rise login-rise-3 space-y-2 text-left">
@@ -254,7 +250,7 @@ export default function LoginScreen({
               <div
                 ref={captchaRef}
                 className="flex min-h-[65px] justify-center"
-                aria-label="Verificación de seguridad"
+                aria-label="Verificación de seguridad para iniciar sesión"
               />
               <p className="-mt-2 text-center text-[11px] leading-relaxed text-content-3">Acceso solo para usuarios autorizados.</p>
             </form>
@@ -273,7 +269,7 @@ export default function LoginScreen({
               </Button>
               <button type="button" onClick={() => setShowPrivacidadModal(true)} className="rounded-control px-2 py-2 text-xs font-semibold text-content-2 hover:bg-surface-3 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Privacidad</button>
               <span className="text-xs font-medium tracking-tight text-content-3">
-                © {new Date().getFullYear()} UNP · v{version}
+                © {new Date().getFullYear()} Universidad Nacional de Pilar · v{version}
               </span>
             </div>
           </div>

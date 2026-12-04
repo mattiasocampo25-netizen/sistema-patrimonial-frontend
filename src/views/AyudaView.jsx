@@ -111,10 +111,10 @@ export default function AyudaView({ setTourPaso, STYLES, version = APP_VERSION }
   ];
 
   return (
-    <div className="module-screen help-workspace space-y-3.5 pb-6">
+    <div className="module-screen help-workspace mx-auto w-full max-w-7xl space-y-3.5 pb-10">
       {/* Encabezado */}
       <Card className="help-hero overflow-hidden border-brand/15 p-0 shadow-panel">
-        <div className="bg-surface-1 p-5 sm:p-6">
+        <div className="bg-gradient-to-br from-surface-1 via-surface-1 to-brand-soft/40 p-5 sm:p-7">
           <PageHeader
             titulo="Ayuda y guía de uso"
             descripcion="Respuestas prácticas para gestionar el inventario, las actas y las firmas."
@@ -133,7 +133,7 @@ export default function AyudaView({ setTourPaso, STYLES, version = APP_VERSION }
       </Card>
 
       {/* Navegación de secciones */}
-      <div role="tablist" aria-label="Secciones de ayuda" className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-card border border-line bg-surface-2 p-1 hide-scrollbar">
+      <div role="tablist" aria-label="Secciones de ayuda" className="sticky top-2 z-20 flex w-fit max-w-full gap-1 overflow-x-auto rounded-card border border-line bg-surface-2/95 p-1 shadow-sm backdrop-blur-md hide-scrollbar">
         {SECCIONES.map(s => (
           <button
             key={s.id}

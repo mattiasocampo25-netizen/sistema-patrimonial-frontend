@@ -45,14 +45,14 @@ export default function LoginScreen({
       });
     };
     const existing = document.querySelector('script[data-turnstile-script]');
-    if (window.turnstile) renderCaptcha();
+    if (window.turnstile) window.turnstile.ready(renderCaptcha);
     else if (!existing) {
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
       script.defer = true;
       script.dataset.turnstileScript = 'true';
-      script.onload = renderCaptcha;
+      script.onload = () => window.turnstile?.ready(renderCaptcha);
       document.head.appendChild(script);
     } else existing.addEventListener('load', renderCaptcha, { once: true });
     return () => {

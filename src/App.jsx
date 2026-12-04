@@ -1695,6 +1695,22 @@ if (publicBienId) {
 
   // 2. LUEGO EL RESTO DE VALIDACIONES (Mantenimiento global, Login, etc.)
 
+  // La guía de uso también debe estar disponible antes de autenticarse.
+  // El enlace del Centro de Ayuda del login apunta a /ayuda, por lo que aquí
+  // se renderiza como una vista pública sin exponer datos del sistema.
+  if (!isAuthenticated && rutaActual.toLowerCase() === 'ayuda') {
+    return (
+      <div className="min-h-dvh bg-canvas px-4 py-6 text-content-1 sm:px-8">
+        <div className="mx-auto flex w-full max-w-7xl justify-end pb-3">
+          <button type="button" onClick={() => { window.location.href = '/'; }} className="inline-flex h-10 items-center gap-2 rounded-control border border-line bg-surface-1 px-4 text-sm font-semibold text-content-2 shadow-xs transition hover:bg-surface-2 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+            <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Volver al inicio de sesión
+          </button>
+        </div>
+        <Suspense fallback={<CargaModulo />}><AyudaView setTourPaso={() => {}} STYLES={STYLES} version={versionApp} /></Suspense>
+      </div>
+    );
+  }
+
   if (!isAuthenticated) {
       return (
           <LoginScreen handleLogin={handleLogin} loginUser={loginUser} setLoginUser={setLoginUser} loginPass={loginPass} setLoginPass={setLoginPass} captchaToken={captchaToken} setCaptchaToken={setCaptchaToken} showPassword={showPassword} setShowPassword={setShowPassword} loginError={loginError} darkMode={darkMode} appLogo={appLogo} toasts={toasts} isProcessing={isProcessing.active} version={versionApp} />

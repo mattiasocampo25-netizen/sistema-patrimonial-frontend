@@ -97,35 +97,37 @@ export default function AnunciosView({
       </Card>
 
       {/* Formulario: Nuevo anuncio */}
-      <div className="announcement-compose rounded-2xl border border-line bg-surface-1 p-5 shadow-card sm:p-6">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-content-1 dark:text-white flex items-center gap-2">
+      <div className="announcement-compose rounded-2xl border border-line bg-surface-1 p-5 shadow-card sm:p-6 lg:p-7">
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-bold tracking-tight text-content-1 dark:text-white">
           <i className="fa-solid fa-paper-plane text-brand-text"></i> Nuevo anuncio
         </h3>
-        <Field label="Título" requerido>
-          <Input
-            type="text" value={titulo} onChange={(e) => { setTitulo(e.target.value); try { localStorage.setItem('anuncio_borrador_titulo', e.target.value); } catch {} }} maxLength={120}
-            placeholder="Ej: Mantenimiento programado este sábado" className="h-11"
-          />
-        </Field>
-        <Field label="Mensaje" requerido hint={`${mensaje.length}/1000 caracteres`}>
-          <Textarea
-            rows={4} value={mensaje} onChange={(e) => { setMensaje(e.target.value); try { localStorage.setItem('anuncio_borrador_mensaje', e.target.value); } catch {} }} maxLength={1000}
-            placeholder="Detalle del aviso que verán en la campana de notificaciones..." className="resize-y"
-          />
-        </Field>
-        <div className="space-y-2.5">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.35fr)] lg:items-start">
+          <Field label="Título" requerido>
+            <Input
+              type="text" value={titulo} onChange={(e) => { setTitulo(e.target.value); try { localStorage.setItem('anuncio_borrador_titulo', e.target.value); } catch {} }} maxLength={120}
+              placeholder="Ej: Mantenimiento programado este sábado" className="h-11"
+            />
+          </Field>
+          <Field label="Mensaje" requerido hint={`${mensaje.length}/1000 caracteres`}>
+            <Textarea
+              rows={3} value={mensaje} onChange={(e) => { setMensaje(e.target.value); try { localStorage.setItem('anuncio_borrador_mensaje', e.target.value); } catch {} }} maxLength={1000}
+              placeholder="Detalle del aviso que verán en la campana de notificaciones..." className="min-h-[86px] resize-y"
+            />
+          </Field>
+        </div>
+        <div className="mt-5 space-y-2.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               type="button" onClick={() => setDestino('TODOS')}
               aria-pressed={destino === 'TODOS'}
-              className={`flex-1 h-10 rounded-control text-body font-bold border transition-[color,background-color,border-color,transform] duration-[var(--dur-fast)] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${destino === 'TODOS' ? 'bg-brand-soft text-brand-text border-brand/30' : 'bg-surface-1 text-content-2 border-line hover:bg-surface-2 hover:border-line-strong'}`}
+              className={`flex-1 h-11 rounded-control text-body font-bold border transition-[color,background-color,border-color,transform] duration-[var(--dur-fast)] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${destino === 'TODOS' ? 'bg-brand-soft text-brand-text border-brand/30' : 'bg-surface-1 text-content-2 border-line hover:bg-surface-2 hover:border-line-strong'}`}
             >
               <i className="fa-solid fa-users mr-2 text-xs"></i>Todos ({usuariosList.length})
             </button>
             <button
               type="button" onClick={() => setDestino(usuariosOrdenados.find(u => u.username !== currentUser?.username)?.username || '')}
               aria-pressed={destino !== 'TODOS'}
-              className={`flex-1 h-10 rounded-control text-body font-bold border transition-[color,background-color,border-color,transform] duration-[var(--dur-fast)] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${destino !== 'TODOS' ? 'bg-brand-soft text-brand-text border-brand/30' : 'bg-surface-1 text-content-2 border-line hover:bg-surface-2 hover:border-line-strong'}`}
+              className={`flex-1 h-11 rounded-control text-body font-bold border transition-[color,background-color,border-color,transform] duration-[var(--dur-fast)] cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${destino !== 'TODOS' ? 'bg-brand-soft text-brand-text border-brand/30' : 'bg-surface-1 text-content-2 border-line hover:bg-surface-2 hover:border-line-strong'}`}
             >
               <i className="fa-solid fa-user mr-2 text-xs"></i>Específico
             </button>
@@ -142,7 +144,7 @@ export default function AnunciosView({
             </div>
           )}
         </div>
-        <div className="flex justify-end pt-1">
+        <div className="flex justify-end pt-3">
           <Button variante="primary" tamano="lg" icono={enviando ? undefined : 'fa-paper-plane'} cargando={enviando} disabled={!puedeEnviar || enviando} onClick={handleEnviar}>
             {enviando ? 'Enviando…' : `Enviar a ${cantDest} usuario${cantDest === 1 ? '' : 's'}`}
           </Button>
@@ -172,7 +174,7 @@ export default function AnunciosView({
         ) : (
           <ul className="divide-y divide-zinc-100/50 dark:divide-darkbg-border/30">
             {anunciosFiltrados.map(a => (
-              <li key={a.grupo} className="px-5 sm:px-6 py-5 flex items-start gap-4 group hover:bg-surface-2/50 dark:hover:bg-surface-1/[0.02] transition-colors border-b border-zinc-50 dark:border-line/30 last:border-0">
+              <li key={a.grupo} className="px-5 py-4 sm:px-6 flex items-start gap-4 group hover:bg-surface-2/50 dark:hover:bg-surface-1/[0.02] transition-colors border-b border-zinc-50 dark:border-line/30 last:border-0">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-surface-3 dark:bg-surface-1/5 text-content-2 dark:text-content-3 flex-shrink-0 shadow-inner">
                   <i className="fa-solid fa-bullhorn text-sm"></i>
                 </div>
@@ -186,8 +188,8 @@ export default function AnunciosView({
                       {a.leidos}/{a.total} leídos
                     </span>
                   </div>
-                  <p className="text-[13px] text-content-2 dark:text-content-3 mt-1 whitespace-pre-wrap break-words">{a.mensaje}</p>
-                  <p className="text-[11px] text-content-3 mt-2.5 tabular-nums flex items-center gap-1.5">
+                  <p className="mt-1 line-clamp-2 max-w-5xl whitespace-pre-wrap break-words text-[13px] leading-5 text-content-2 dark:text-content-3">{a.mensaje}</p>
+                  <p className="mt-2 flex items-center gap-1.5 text-[11px] tabular-nums text-content-3">
                     <i className="fa-regular fa-clock text-[10px]"></i>
                     {formatearFecha(a.fecha)}
                     {a.enviadoPor && <span className="ml-1">· {a.enviadoPor}</span>}

@@ -1851,16 +1851,16 @@ if (publicBienId) {
       />
       {anuncioPendienteLectura && (
         <div className="fixed inset-0 z-[11000] flex items-center justify-center bg-black/65 p-4" role="presentation">
-          <section role="dialog" aria-modal="true" aria-labelledby="anuncio-obligatorio-titulo" aria-describedby="anuncio-obligatorio-mensaje" className="w-full max-w-lg overflow-hidden rounded-panel border border-line bg-surface-1 shadow-pop">
-            <div className="flex items-start gap-3 border-b border-line bg-info-soft/50 p-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-info-soft text-info"><i className="fa-solid fa-bullhorn" aria-hidden="true" /></span>
+          <section role="dialog" aria-modal="true" aria-labelledby="anuncio-obligatorio-titulo" aria-describedby="anuncio-obligatorio-mensaje" className="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-pop">
+            <div className="flex items-start gap-3 border-b border-line bg-gradient-to-br from-info-soft/80 via-surface-1 to-surface-1 p-5 sm:p-6">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-info-soft text-info shadow-sm ring-1 ring-info/10"><i className="fa-solid fa-bullhorn" aria-hidden="true" /></span>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-info">Anuncio institucional · Confirmación requerida</p>
-                <h2 id="anuncio-obligatorio-titulo" className="mt-1 text-lg font-black text-content-1">{anuncioPendienteLectura.titulo || 'Aviso del sistema'}</h2>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-info">Aviso institucional · Lectura requerida</p>
+                <h2 id="anuncio-obligatorio-titulo" className="mt-1.5 text-xl font-black leading-tight tracking-tight text-content-1">{anuncioPendienteLectura.titulo || 'Aviso del sistema'}</h2>
               </div>
             </div>
-            <div id="anuncio-obligatorio-mensaje" className="max-h-[45vh] overflow-y-auto whitespace-pre-wrap p-5 text-sm leading-relaxed text-content-2">{anuncioPendienteLectura.mensaje}</div>
-            <div className="flex justify-end border-t border-line p-5">
+            <div id="anuncio-obligatorio-mensaje" className="max-h-[50vh] overflow-y-auto whitespace-pre-wrap px-5 py-6 text-[15px] leading-7 text-content-2 sm:px-6">{anuncioPendienteLectura.mensaje}</div>
+            <div className="flex justify-end border-t border-line bg-surface-2/50 p-4 sm:p-5">
               <button
                 type="button"
                 onClick={async (event) => {
@@ -1874,7 +1874,7 @@ if (publicBienId) {
                   }
                   addToast('Lectura del anuncio registrada.', 'success');
                 }}
-                className="inline-flex h-10 items-center gap-2 rounded-control bg-brand px-5 text-sm font-bold text-content-inverse hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control bg-brand px-5 text-sm font-bold text-content-inverse shadow-sm hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:w-auto"
               >
                 <i className="fa-solid fa-check" aria-hidden="true" /> Leí y acepto
               </button>

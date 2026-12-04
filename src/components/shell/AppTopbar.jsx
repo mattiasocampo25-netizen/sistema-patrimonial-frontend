@@ -305,8 +305,8 @@ export default function AppTopbar({
               ) : null}
 
               {isNotifOpen ? (
-                <div role="dialog" aria-label="Notificaciones" aria-modal="false" className="absolute right-0 top-12 w-[min(22rem,calc(100vw-1.5rem))] bg-surface-1 shadow-pop border border-line rounded-panel z-50 overflow-hidden flex flex-col animate-slide-up origin-top-right">
-                  <div className="px-5 py-4 border-b border-line bg-surface-2">
+                <div role="dialog" aria-label="Notificaciones" aria-modal="false" className="absolute right-0 top-12 w-[min(25rem,calc(100vw-1rem))] bg-surface-1 shadow-pop border border-line rounded-panel z-50 overflow-hidden flex flex-col animate-slide-up origin-top-right">
+                  <div className="border-b border-line bg-gradient-to-br from-brand-soft/70 via-surface-2 to-surface-1 px-5 py-4">
                     <div className="flex justify-between items-center mb-3">
                       <h3 className="text-body font-black tracking-tight text-content-1 uppercase">
                         Notificaciones
@@ -341,7 +341,7 @@ export default function AppTopbar({
                     </div>
                   </div>
 
-                  <div className="overflow-y-auto max-h-[350px] custom-scrollbar">
+                  <div className="overflow-y-auto max-h-[390px] custom-scrollbar">
                     {notifsVisibles.length === 0 ? (
                       <div className="p-8 text-center flex flex-col items-center justify-center opacity-60">
                         <i className="fa-regular fa-bell-slash text-2xl mb-3 text-content-3" aria-hidden="true" />
@@ -366,7 +366,7 @@ export default function AppTopbar({
                                   setIsNotifOpen(false);
                                 }
                               }}
-                              className={`relative w-full border-b border-line/60 p-4 text-left transition-colors hover:bg-surface-2 ${!n.leido ? 'bg-surface-2' : ''}`}
+                              className={`relative w-full border-b border-line/60 p-4 text-left transition-colors hover:bg-surface-2 ${!n.leido ? 'bg-surface-2/80' : ''}`}
                             >
                               {!n.leido ? <span className="absolute bottom-0 left-0 top-0 w-1 bg-brand" aria-hidden="true" /> : null}
                               <span className="flex items-start gap-3 pl-1">
@@ -375,10 +375,10 @@ export default function AppTopbar({
                                 </span>
                                 <span className="min-w-0 flex-1">
                                   <span className="flex items-center justify-between gap-2">
-                                    <span className={`text-body leading-tight tracking-tight text-content-1 ${!n.leido ? 'font-black' : 'font-bold'}`}>{n.titulo}</span>
+                                    <span className={`text-[13px] leading-snug tracking-tight text-content-1 ${!n.leido ? 'font-black' : 'font-bold'}`}>{n.titulo}</span>
                                     {n.esSolicitud ? <span className="shrink-0 rounded-full border border-warn/25 bg-warn-soft px-1.5 py-0.5 text-label font-bold text-warn">Revisar</span> : null}
                                   </span>
-                                  <span className="mt-1 block text-label font-medium leading-relaxed text-content-2">{n.mensaje}</span>
+                                  <span className="mt-1.5 block text-[12px] font-medium leading-[1.55] text-content-2">{n.mensaje}</span>
                                   <span className="mt-2 block text-label font-semibold tabular-nums text-content-3">
                                     {new Date(n.fecha).toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit' })}
                                   </span>

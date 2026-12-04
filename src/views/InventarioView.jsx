@@ -291,11 +291,11 @@ export default function InventarioView({
   if (filtroPendiente) chips.push({ id: 'pend', label: PENDIENTE_LABELS[filtroPendiente] || filtroPendiente, limpiar: limpiarPag(() => setFiltroPendiente('')) });
   const hayFiltroActivo = chips.length > 0;
   return (
-<div className="inventory-view inventory-stagger min-w-0 space-y-3 pb-6 font-sans text-content-1 dark:text-content-1">
+<div className="inventory-view inventory-stagger min-w-0 space-y-2.5 pb-6 font-sans text-content-1 dark:text-content-1">
 
   {/* 1. ENCABEZADO Y ACCIONES PRINCIPALES */}
   <Card className="relative z-10 overflow-visible border-brand/15 p-0 shadow-panel">
-    <div className="inventory-header bg-surface-1 px-4 py-3 sm:px-5 sm:py-3.5">
+    <div className="inventory-header bg-surface-1 px-4 py-2.5 sm:px-5 sm:py-3">
       <div className="inventory-header-main flex flex-wrap items-center justify-between gap-3">
         <div className="inventory-header-content min-w-0">
           <p className="mb-1 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-text"><i className="fa-solid fa-layer-group" aria-hidden="true" /> Gestión patrimonial</p>
@@ -311,7 +311,7 @@ export default function InventarioView({
           <span className="inventory-view-count-copy"><span className="inventory-view-count-label block text-[10px] font-semibold uppercase tracking-wide text-content-3">{hayFiltroActivo ? 'En vista' : 'Registrados'}</span><span className="inventory-view-count-value block text-base font-black leading-tight tabular-nums text-content-1">{(hayFiltroActivo ? filteredBienes.length : stats.totalItems).toLocaleString('es-PY')}</span></span>
         </div>
       </div>
-      <div className="inventory-filter-pills mt-2.5 flex flex-wrap gap-2 border-t border-line pt-2.5" role="group" aria-label="Filtros rápidos del inventario">
+      <div className="inventory-filter-pills mt-2 flex flex-wrap gap-2 border-t border-line pt-2" role="group" aria-label="Filtros rápidos del inventario">
         {[
           { id: '', label: 'Todos', value: stats.totalItems, icon: 'fa-boxes-stacked' },
           { id: 'libresParaAsignar', label: 'Libres para asignar', value: stats.libresParaAsignar, icon: 'fa-box-open' },
@@ -328,7 +328,7 @@ export default function InventarioView({
           un contador. El total de bienes ya se ve en la paginación
           ("Mostrando X de Y"), así que la cabecera queda solo con la
           identidad del módulo. */}
-      <div className="inventory-command-surface relative z-[60] mt-2 rounded-panel border border-line overflow-visible px-3 py-2 sm:px-4">
+      <div className="inventory-command-surface relative z-[60] mt-1.5 rounded-panel border border-line overflow-visible px-3 py-1.5 sm:px-4">
       <Toolbar className="inventory-toolbar">
 
       {/* Barra de Acciones Rápidas: secundarias con scroll, CTA primario siempre visible */}
@@ -872,7 +872,7 @@ export default function InventarioView({
 
                                                   <THead sticky>
                           <TRow className="text-[10px] sm:text-[11px] font-semibold text-content-3 dark:text-content-3 uppercase tracking-widest">
-                            <TH className="py-4 pl-4 sm:pl-5 pr-1 w-[40px] align-middle">
+                            <TH className="py-3 pl-4 sm:pl-5 pr-1 w-[40px] align-middle">
                               <input
                                 type="checkbox" title="Seleccionar página" aria-label="Seleccionar página"
                                 checked={itemsPaginados.length > 0 && itemsPaginados.every(i => seleccionados.includes(i.id))}
@@ -880,14 +880,14 @@ export default function InventarioView({
                                 className="h-4 w-4 rounded border-line-strong text-brand-text cursor-pointer align-middle"
                               />
                             </TH>
-                            <TH className="py-4 pr-4">
+                            <TH className="py-3 pr-4">
                               <button onClick={() => ciclarOrden('rotulo')} title="Ordenar por rótulo" className="inline-flex items-center gap-1.5 uppercase tracking-widest hover:text-content-1 dark:hover:text-white transition-colors cursor-pointer">
                                 Identificación y Descripción <i className={`fa-solid ${flechaOrden('rotulo')} text-[9px]`}></i>
                               </button>
                             </TH>
-                            <TH className="px-4 py-4">Localización y Custodio</TH>
-                            <TH className="px-4 py-4">Condición y Estado</TH>
-                            <TH className="py-4 pl-4 pr-6 sm:pr-8 text-right">Acciones</TH>
+                            <TH className="px-4 py-3">Localización y Custodio</TH>
+                            <TH className="px-4 py-3">Condición y Estado</TH>
+                            <TH className="py-3 pl-4 pr-6 sm:pr-8 text-right">Acciones</TH>
                           </TRow>
                         </THead>
 
@@ -907,11 +907,11 @@ export default function InventarioView({
                               <ContextMenuTarget as={TRow} key={item.id} actions={accionesContextualesBien(item)} label={`Acciones del bien ${item.rotulo || item.descripcion}`} className={`hover:bg-surface-2/50 dark:hover:bg-surface-3/20 transition-colors group ${lastMutatedBienId === item.id ? 'row-flash' : ''}`}>
 
                                 {/* Selección */}
-                                <TD className={`pl-4 sm:pl-5 pr-1 align-middle ${compacto ? 'py-2' : 'py-4'}`}>
+                                <TD className={`pl-4 sm:pl-5 pr-1 align-middle ${compacto ? 'py-2' : 'py-3'}`}>
                                   <input type="checkbox" checked={seleccionados.includes(item.id)} onChange={(e) => toggleSeleccion(item.id, { shiftKey: e.nativeEvent.shiftKey, visibles: itemsPaginados.map(b => b.id), seleccionado: e.target.checked })} title="Seleccionar (Mayús + clic para un rango)" aria-label={`Seleccionar ${item.rotulo}`} className="h-4 w-4 rounded border-line-strong text-brand-text cursor-pointer align-middle" />
                                 </TD>
                                 {/* Columna 1: Identificación */}
-                                <TD className={`pr-4 align-top ${compacto ? 'py-2' : 'py-4'}`} >
+                                <TD className={`pr-4 align-top ${compacto ? 'py-2' : 'py-3'}`} >
                                   <div className="flex items-start gap-3.5">
                                     <div className={`shrink-0 items-center justify-center rounded-card bg-surface-3 dark:bg-surface-3/50 text-content-2 dark:text-content-3 text-xs ${compacto ? 'hidden' : 'mt-1 flex h-10 w-10'}`}>
                                       <i className="fa-solid fa-tag text-sm"></i>
@@ -946,7 +946,7 @@ export default function InventarioView({
                                 </TD>
 
                                 {/* Columna 2: Localización y Custodio */}
-                                <TD className={`px-4 align-top ${compacto ? 'py-2' : 'py-4'}`} >
+                                <TD className={`px-4 align-top ${compacto ? 'py-2' : 'py-3'}`} >
                                   <div className="space-y-1.5">
                                     <div className="flex items-center gap-2 text-xs font-bold text-content-1 dark:text-zinc-200">
                                       <i className="fa-solid fa-user-check text-ok text-xs shrink-0"></i>
@@ -993,7 +993,7 @@ export default function InventarioView({
                                 </TD>
 
                                 {/* Acciones frecuentes y acceso visible al menú contextual completo. */}
-                                <TD className={`pl-4 pr-6 sm:pr-8 align-top text-right ${compacto ? 'py-2' : 'py-4'}`} >
+                                <TD className={`pl-4 pr-6 sm:pr-8 align-top text-right ${compacto ? 'py-2' : 'py-3'}`} >
                                   <div className="flex items-center justify-end gap-1.5">
                                     <IconButton
                                       titulo="Ver ficha y trazabilidad"

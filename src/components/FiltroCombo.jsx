@@ -184,7 +184,7 @@ export default function FiltroCombo({
         </p>
       )}
       {abierto && popupStyle && createPortal(
-        <div ref={popupRef} style={popupStyle} className="rounded-panel border border-line bg-surface-1 shadow-pop overflow-hidden animate-pop">
+        <div ref={popupRef} data-filtro-popup="true" style={popupStyle} className="rounded-panel border border-line bg-surface-1 shadow-pop overflow-hidden animate-pop">
           <div className="relative border-b border-line dark:border-white/10">
             <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-content-3 text-xs pointer-events-none"></i>
             <input
@@ -192,6 +192,8 @@ export default function FiltroCombo({
               type="text"
               value={texto}
               aria-label={`Buscar ${titulo || etiquetaTodos || 'opciones'}`}
+              role="combobox"
+              aria-expanded="true"
               aria-controls={listboxId}
               aria-activedescendant={`${listboxId}-option-${activeIndex}`}
               onChange={(e) => { setTexto(e.target.value); setActiveIndex(0); }}

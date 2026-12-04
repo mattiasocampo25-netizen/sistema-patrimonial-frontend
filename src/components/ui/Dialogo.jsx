@@ -80,6 +80,12 @@ export default function Dialogo({ className = '', children, onCerrar, onClick, .
 
     const alTecla = (e) => {
       if (e.key === 'Escape') {
+        // Los combos se renderizan en un portal fuera del modal. Su Escape
+        // debe cerrar primero la lista, no el formulario que la contiene.
+        if (e.target?.closest?.('[data-filtro-popup]')) return;
+        // Si existe un diálogo hijo, solo esa capa debe responder.
+        const dialogoActivo = e.target?.closest?.('[role="dialog"]');
+        if (dialogoActivo && dialogoActivo !== panel && dialogoActivo.contains(e.target)) return;
         e.stopPropagation();
         cerrar();
         return;

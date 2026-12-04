@@ -327,45 +327,41 @@ export default function LoginScreen({
       {/* MODAL CENTRO DE AYUDA */}
       {showAyudaModal && (
         <Dialogo className="fixed inset-0 z-[400] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm animate-fade-in" onCerrar={() => setShowAyudaModal(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-surface-1 p-6 shadow-pop border border-line text-content-1 animate-slide-up">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-10 w-10 rounded-xl bg-brand-soft text-brand-text flex items-center justify-center">
-                <i className="fa-solid fa-circle-question text-lg"></i>
+          <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface-1 text-content-1 shadow-pop animate-slide-up">
+            <div className="border-b border-line bg-gradient-to-br from-brand-soft/70 via-surface-1 to-surface-1 px-6 py-5">
+              <div className="flex items-start gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand-text shadow-sm ring-1 ring-brand/10">
+                <i className="fa-solid fa-circle-question text-lg" aria-hidden="true"></i>
               </div>
               <div>
                 <h3 className="text-lg font-bold text-content-1 tracking-tight">Centro de Ayuda</h3>
-                <p className="text-sm text-content-2">Respuestas prácticas para usar el sistema.</p>
+                <p className="mt-1 text-sm leading-relaxed text-content-2">Respuestas rápidas para acceder y utilizar el sistema.</p>
+              </div>
               </div>
             </div>
-            <div className="space-y-3">
-              <button type="button" className="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { window.location.href = '/ayuda'; setShowAyudaModal(false); }}>
-                <i className="fa-solid fa-book-open mt-0.5 text-brand-text shrink-0 text-lg"></i>
-                <div>
-                  <p className="text-sm font-semibold text-content-1">Guía de uso del sistema</p>
-                  <p className="text-[11px] text-content-3">Inventario, actas, firmas y trazabilidad QR</p>
-                </div>
+            <div className="space-y-3 px-6 py-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-content-3">¿Qué necesitas?</p>
+              <button type="button" className="group flex w-full items-start gap-3 rounded-xl border border-line bg-surface-2 p-3.5 text-left transition-colors hover:border-brand/30 hover:bg-brand-soft/40 motion" onClick={() => { window.location.href = '/ayuda'; setShowAyudaModal(false); }}>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-text"><i className="fa-solid fa-book-open text-sm" aria-hidden="true"></i></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-content-1">Guía de uso del sistema</span><span className="mt-1 block text-xs leading-relaxed text-content-3">Inventario, actas, firmas y trazabilidad QR.</span></span>
+                <i className="fa-solid fa-arrow-up-right-from-square mt-1 text-xs text-content-3 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-text" aria-hidden="true"></i>
               </button>
-              <button type="button" className="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { setShowRecoveryModal(true); setShowAyudaModal(false); }}>
-                <i className="fa-solid fa-headset mt-0.5 text-brand-text shrink-0 text-lg"></i>
-                <div>
-                  <p className="text-sm font-semibold text-content-1">Soporte técnico</p>
-                  <p className="text-[11px] text-content-3">Escríbenos a patrimonio@unp.edu.py</p>
-                </div>
+              <button type="button" className="group flex w-full items-start gap-3 rounded-xl border border-line bg-surface-2 p-3.5 text-left transition-colors hover:border-brand/30 hover:bg-brand-soft/40 motion" onClick={() => { setShowRecoveryModal(true); setShowAyudaModal(false); }}>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-text"><i className="fa-solid fa-headset text-sm" aria-hidden="true"></i></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-content-1">Necesito soporte</span><span className="mt-1 block text-xs leading-relaxed text-content-3">¿No puedes ingresar o olvidaste tu contraseña?</span></span>
+                <i className="fa-solid fa-chevron-right mt-1 text-xs text-content-3 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-text" aria-hidden="true"></i>
               </button>
-              <button type="button" className="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-surface-2 hover:bg-surface-3 cursor-pointer transition-colors motion" onClick={() => { setShowAyudaModal(false); }}>
-                <i className="fa-solid fa-keyboard mt-0.5 text-brand-text shrink-0 text-lg"></i>
-                <div>
-                  <p className="text-sm font-semibold text-content-1">Atajos de teclado</p>
-                  <p className="text-[11px] text-content-3">Ctrl+K para búsqueda global, / para inventario, ? para atajos</p>
-                </div>
-              </button>
+              <div className="flex items-start gap-3 rounded-xl border border-info/15 bg-info-soft/50 p-3.5">
+                <i className="fa-solid fa-shield-halved mt-0.5 shrink-0 text-info" aria-hidden="true"></i>
+                <p className="text-xs leading-relaxed text-content-2">Para iniciar sesión necesitas tu usuario institucional, contraseña y completar la verificación de seguridad.</p>
+              </div>
             </div>
-            <div className="mt-5 pt-3 border-t border-line">
+            <div className="border-t border-line bg-surface-2/50 px-6 py-4">
               <button
                 onClick={() => setShowAyudaModal(false)}
-                className="w-full py-2.5 rounded-xl bg-brand text-content-inverse font-bold motion cursor-pointer hover:bg-brand-hover active:scale-[0.98]"
+                className="w-full rounded-xl bg-brand py-2.5 font-bold text-content-inverse motion cursor-pointer hover:bg-brand-hover active:scale-[0.98]"
               >
-                Cerrar
+                Entendido
               </button>
             </div>
           </div>

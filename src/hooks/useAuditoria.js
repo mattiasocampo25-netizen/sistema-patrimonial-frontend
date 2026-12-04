@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { supabase } from '../supabaseClient';
 import { normalizeStr, parseDateInfo } from '../utils/helpers';
 import { extraerCodigoQR } from '../utils/qr';
@@ -64,6 +64,7 @@ export function useAuditoria({
   const [kpisAud, setKpisAud] = useState({ total: 0, altas: 0, mods: 0, bajas: 0 });
   const [accionesUnicasAud, setAccionesUnicasAud] = useState([]);
   const [usuariosAud, setUsuariosAud] = useState([]);
+  const auditoriaRequestRef = useRef(0);
   useEffect(() => {
     let guardado = {};
     try { guardado = JSON.parse(localStorage.getItem(conteoDraftKey) || '{}'); } catch { /* borrador dañado: iniciar vacío */ }
@@ -83,6 +84,7 @@ export function useAuditoria({
   // effects que dependen de ella se reejecutarian sin parar.
   const fetchAuditoria = useCallback(async (pagina = 1) => {
     const pag = Number.isInteger(pagina) && pagina > 0 ? pagina : 1;
+    const requestId = ++auditoriaRequestRef.current;
     setIsLoadingAud(true);
     try {
       // El libro de auditoría es parte de la trazabilidad institucional; no se
@@ -103,6 +105,7 @@ export function useAuditoria({
       }
       const from = (pag - 1) * PAGE_AUD;
       const { data, error, count } = await q.range(from, from + PAGE_AUD - 1);
+      if (requestId !== auditoriaRequestRef.current) return;
       if (!error && data) {
         setAuditoriaList(data);
         setTotalAud(count || 0);
@@ -126,9 +129,9 @@ export function useAuditoria({
         const [total, altas, mods, bajas] = await Promise.all([
           contar(null), contar('%ALTA%'), contar('%MODIF%'), contar('%BAJA%')
         ]);
-        setKpisAud({ total, altas, mods, bajas });
+        if (requestId === auditoriaRequestRef.current) setKpisAud({ total, altas, mods, bajas });
       } catch {
-        setKpisAud({ total: 0, altas: 0, mods: 0, bajas: 0 });
+        if (requestId === auditoriaRequestRef.current) setKpisAud({ total: 0, altas: 0, mods: 0, bajas: 0 });
       }
       // Acciones distintas para el filtro. Acotado y del mismo alcance que el
       // listado: antes traía 1000 acciones de TODAS las dependencias, así que
@@ -138,26 +141,23 @@ export function useAuditoria({
         let qAcc = supabase.from('auditoria').select('accion,usuario').limit(200);
         if (alcanceAud === 'dep') qAcc = qAcc.eq('dependencia', dependenciaActual);
         const { data: ad } = await qAcc;
-        setAccionesUnicasAud([...new Set((ad || []).map(r => String(r.accion || 'OTROS')))].sort());
-        setUsuariosAud([...new Set((ad || []).map(r => String(r.usuario || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b)));
+        if (requestId === auditoriaRequestRef.current) {
+          setAccionesUnicasAud([...new Set((ad || []).map(r => String(r.accion || 'OTROS')))].sort());
+          setUsuariosAud([...new Set((ad || []).map(r => String(r.usuario || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b)));
+        }
       } catch {}
     } catch {}
-    finally { setIsLoadingAud(false); }
+    finally { if (requestId === auditoriaRequestRef.current) setIsLoadingAud(false); }
   }, [alcanceAud, dependenciaActual, searchAud, filtroAccionAud, filtroUsuarioAud, tipoEntidadAud, campoAud, desdeAud, hastaAud]);
   // dependenciaActual faltaba en las dependencias: al cambiar de dependencia la
   // vista de auditoría no volvía a consultar y seguía mostrando el libro de
   // eventos de la dependencia anterior. En una pantalla de auditoría eso es un
   // fallo de integridad directo.
   useEffect(() => {
-  // `fetchAuditoria` se recrea en cada render: meterla en las
-  // dependencias reejecutaria el efecto en cada render.
-    if (activeTab === 'auditoria' && isAdmin) fetchAuditoria(1);
-  }, [activeTab, alcanceAud, dependenciaActual, isAdmin, fetchAuditoria]);
-  useEffect(() => {
     if (activeTab !== 'auditoria' || !isAdmin) return;
     const t = setTimeout(() => fetchAuditoria(1), 450);
     return () => clearTimeout(t);
-  }, [searchAud, filtroAccionAud, filtroUsuarioAud, desdeAud, hastaAud, activeTab, isAdmin, fetchAuditoria]);
+  }, [searchAud, filtroAccionAud, filtroUsuarioAud, tipoEntidadAud, campoAud, desdeAud, hastaAud, alcanceAud, dependenciaActual, activeTab, isAdmin, fetchAuditoria]);
   // `fetchAuditoria` se recrea en cada render: meterla en las
   // dependencias reejecutaria el efecto en cada render.
   const actorAud = (row) => {

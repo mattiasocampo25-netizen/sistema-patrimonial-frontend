@@ -66,6 +66,13 @@ export default function InventarioCompartidoView({ token }) {
             <p className="mb-3 px-1 text-sm font-semibold text-content-2" aria-live="polite">
               {estado.datos.bienes?.length || 0} {(estado.datos.bienes?.length || 0) === 1 ? 'bien compartido' : 'bienes compartidos'}
             </p>
+            {(estado.datos.bienes || []).length === 0 ? (
+              <section className="rounded-panel border border-dashed border-line-strong bg-surface-1 p-10 text-center shadow-card" role="status">
+                <i className="fa-solid fa-box-open text-3xl text-content-3" aria-hidden="true" />
+                <h2 className="mt-4 text-lg font-bold text-content-1">Este enlace no contiene bienes</h2>
+                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-content-2">El enlace es válido, pero no había bienes incluidos al momento de compartirlo.</p>
+              </section>
+            ) : (
             <ol className="space-y-3">
               {(estado.datos.bienes || []).map((bien, indice) => (
                 <li key={`${bien.rotulo || 'bien'}-${indice}`} className="rounded-card border border-line bg-surface-1 p-4 shadow-xs sm:p-5">
@@ -85,6 +92,7 @@ export default function InventarioCompartidoView({ token }) {
                 </li>
               ))}
             </ol>
+            )}
             <p className="mt-6 text-center text-xs leading-relaxed text-content-3">El enlace permite consultar únicamente estos bienes y vence automáticamente. No incluye cédulas, valores ni acceso a otras funciones.</p>
           </>
         )}

@@ -31,7 +31,7 @@ const VARIANTES = {
     'bg-surface-2 text-content-2 border border-transparent hover:bg-surface-3 hover:text-content-1 ' +
     'focus-visible:outline-brand disabled:opacity-45',
   danger:
-    'bg-danger text-white shadow-sm hover:brightness-110 active:brightness-95 ' +
+    'bg-danger text-content-inverse shadow-sm hover:brightness-110 active:brightness-95 ' +
     'focus-visible:outline-danger disabled:opacity-45'
 };
 

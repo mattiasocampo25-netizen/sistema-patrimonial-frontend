@@ -9,7 +9,7 @@
 // sin dependencias nuevas. En táctil el flujo funciona igual con los botones
 // "mover" de cada tarjeta, porque HTML5 no arrastra bien en móvil.
 // ============================================================================
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ESTADOS_CONSERVACION } from '../constants/appConstants';
 import { normalizeStr } from '../utils/helpers';
 
@@ -33,9 +33,13 @@ const estadoCanonico = (v) => {
 };
 
 export default function KanbanBienes({ bienes, onMover, onOpenFicha, isAdmin }) {
+  const PAGE_SIZE = 30;
   // Columna sobre la que se está arrastrando (para resaltarla).
   const [colActiva, setColActiva] = useState(null);
   const [dragId, setDragId] = useState(null);
+  const [limites, setLimites] = useState({});
+
+  useEffect(() => setLimites({}), [bienes]);
 
   const porColumna = useMemo(() => {
     const mapa = new Map(COLUMNAS.map(c => [c.estado, []]));
@@ -72,6 +76,8 @@ export default function KanbanBienes({ bienes, onMover, onOpenFicha, isAdmin }) 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-3 items-start">
         {COLUMNAS.map(col => {
           const lista = porColumna.get(col.estado) || [];
+          const limite = limites[col.estado] || PAGE_SIZE;
+          const listaVisible = lista.slice(0, limite);
           const resaltada = colActiva === col.estado;
           return (
             <div
@@ -90,7 +96,7 @@ export default function KanbanBienes({ bienes, onMover, onOpenFicha, isAdmin }) 
               </div>
 
               <div className="flex flex-col gap-2">
-                {lista.map(b => (
+                {listaVisible.map(b => (
                   <div
                     key={b.id}
                     draggable={Boolean(onMover)}
@@ -140,6 +146,16 @@ export default function KanbanBienes({ bienes, onMover, onOpenFicha, isAdmin }) 
                     )}
                   </div>
                 ))}
+
+                {lista.length > listaVisible.length && (
+                  <button
+                    type="button"
+                    onClick={() => setLimites(actual => ({ ...actual, [col.estado]: limite + PAGE_SIZE }))}
+                    className="mt-1 w-full rounded-control border border-line bg-surface-2 px-2 py-2 text-[11px] font-bold text-brand-text transition hover:border-brand/40 hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  >
+                    Cargar más ({lista.length - listaVisible.length})
+                  </button>
+                )}
 
                 {lista.length === 0 && (
                   <p className="text-[10px] font-semibold text-content-3 dark:text-content-2 text-center py-4">Vacío</p>

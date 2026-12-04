@@ -37,6 +37,8 @@ export default function LoginScreen({
       captchaWidgetId.current = window.turnstile.render(captchaRef.current, {
         sitekey: '0x4AAAAAAGfjGsExggIFOI0_',
         theme: darkMode ? 'dark' : 'light',
+        appearance: 'always',
+        size: 'flexible',
         callback: token => setCaptchaToken(token),
         'expired-callback': () => setCaptchaToken(''),
         'error-callback': () => setCaptchaToken('')

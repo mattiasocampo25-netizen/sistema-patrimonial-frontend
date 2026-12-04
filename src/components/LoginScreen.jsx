@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { APP_VERSION } from '../utils/helpers';
 import Dialogo from './ui/Dialogo';
 import Button from './ui/Button';

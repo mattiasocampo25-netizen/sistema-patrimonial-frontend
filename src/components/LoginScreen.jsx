@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { APP_VERSION } from '../utils/helpers';
 import Dialogo from './ui/Dialogo';
 import Button from './ui/Button';
@@ -17,6 +17,7 @@ export default function LoginScreen({
   appLogo,
   toasts,
   isProcessing = false,
+  setCaptchaToken = () => {},
   quitarToast = () => {},
   version = APP_VERSION
 }) {
@@ -27,6 +28,38 @@ export default function LoginScreen({
     try { return Boolean(localStorage.getItem('unp_login_usuario_recordado')); } catch { return false; }
   });
   const [capsLock, setCapsLock] = useState(false);
+  const captchaRef = useRef(null);
+  const captchaWidgetId = useRef(null);
+
+  useEffect(() => {
+    const renderCaptcha = () => {
+      if (!captchaRef.current || !window.turnstile || captchaWidgetId.current !== null) return;
+      captchaWidgetId.current = window.turnstile.render(captchaRef.current, {
+        sitekey: '0x4AAAAAAGfjGsExggIFOI0_',
+        theme: darkMode ? 'dark' : 'light',
+        callback: token => setCaptchaToken(token),
+        'expired-callback': () => setCaptchaToken(''),
+        'error-callback': () => setCaptchaToken('')
+      });
+    };
+    const existing = document.querySelector('script[data-turnstile-script]');
+    if (window.turnstile) renderCaptcha();
+    else if (!existing) {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.dataset.turnstileScript = 'true';
+      script.onload = renderCaptcha;
+      document.head.appendChild(script);
+    } else existing.addEventListener('load', renderCaptcha, { once: true });
+    return () => {
+      if (captchaWidgetId.current !== null && window.turnstile) {
+        try { window.turnstile.remove(captchaWidgetId.current); } catch { /* noop */ }
+      }
+      captchaWidgetId.current = null;
+    };
+  }, [darkMode, setCaptchaToken]);
 
   useEffect(() => {
     try {
@@ -208,6 +241,7 @@ export default function LoginScreen({
               >
                 {isProcessing ? 'Verificando…' : 'Acceder'}
               </Button>
+              <div ref={captchaRef} className="flex min-h-[65px] justify-center" aria-label="Verificación de seguridad" />
               <p className="-mt-2 text-center text-[11px] leading-relaxed text-content-3">Acceso solo para usuarios autorizados.</p>
             </form>
           </div>

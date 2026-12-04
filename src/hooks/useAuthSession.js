@@ -28,6 +28,7 @@ export function useAuthSession({ notify }) {
   const [loginPass, setLoginPass] = useState(''); 
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState('');
 
   const [isProcessing, setIsProcessing] = useState({ active: false, text: '' });
 
@@ -132,13 +133,20 @@ export function useAuthSession({ notify }) {
       setIsProcessing({ active: false, text: '' });
       return;
     }
+    if (!captchaToken) {
+      setLoginError(true);
+      notify('Completa la verificación de seguridad antes de continuar.', 'warning');
+      setIsProcessing({ active: false, text: '' });
+      return;
+    }
 
     try {
         // Acepta usuario o email completo (el email siempre es usuario@unp.edu.py)
         // Sesión real con Supabase Auth
         const { error: errorAuth } = await supabase.auth.signInWithPassword({
             email: acceso.emailAcceso,
-            password: loginPass
+            password: loginPass,
+            options: { captchaToken }
         });
 
         if (errorAuth) {
@@ -303,7 +311,7 @@ const saveMantenimiento = async (data) => {
   return {
     isAuthenticated, setIsAuthenticated, currentUser, setCurrentUser,
     isAdmin, esDesarrollador, isInventoryViewer,
-    loginUser, setLoginUser, loginPass, setLoginPass,
+    loginUser, setLoginUser, loginPass, setLoginPass, captchaToken, setCaptchaToken,
     showPassword, setShowPassword, loginError, setLoginError,
     isProcessing, setIsProcessing,
     dependenciaActual, setDependenciaActual,

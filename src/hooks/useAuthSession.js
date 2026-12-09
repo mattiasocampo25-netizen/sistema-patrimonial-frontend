@@ -304,7 +304,12 @@ export function useAuthSession({ notify }) {
       setMfaCode('');
       setMfaError('');
     } catch (error) {
-      setMfaError(`No se pudo restablecer el autenticador: ${error?.message || 'verifica la sesión en Supabase'}`);
+      const detalle = String(error?.message || '');
+      if (/AAL2 required|aal2 required|verified factor/i.test(detalle)) {
+        setMfaError('Este autenticador ya está verificado, pero Supabase exige el código anterior para eliminarlo. Un administrador debe quitar el factor MFA desde Supabase y luego podrás registrar Google Authenticator nuevamente.');
+      } else {
+        setMfaError(`No se pudo restablecer el autenticador: ${detalle || 'verifica la sesión en Supabase'}`);
+      }
     } finally {
       setIsProcessing({ active: false, text: '' });
     }

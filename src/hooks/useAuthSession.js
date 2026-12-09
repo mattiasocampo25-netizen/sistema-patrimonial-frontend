@@ -209,6 +209,15 @@ export function useAuthSession({ notify }) {
           if (aal?.currentLevel !== 'aal2') {
             let factorPendiente = factor;
             if (!factorPendiente) {
+              // Si una configuración anterior quedó a medias, Supabase la
+              // conserva como `unverified` y rechaza otro enroll con el mismo
+              // nombre. Se elimina únicamente ese factor pendiente del propio
+              // usuario antes de generar un QR nuevo.
+              const pendienteAnterior = factors?.totp?.find(item => item.status !== 'verified');
+              if (pendienteAnterior?.id) {
+                const { error: unenrollError } = await supabase.auth.mfa.unenroll({ factorId: pendienteAnterior.id });
+                if (unenrollError) throw unenrollError;
+              }
               const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({
                 factorType: 'totp',
                 friendlyName: 'Google Authenticator · SIGEP'

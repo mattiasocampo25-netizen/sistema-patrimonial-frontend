@@ -112,18 +112,30 @@ export default function LoginScreen({
   };
 
   if (mfaSetup) {
+    const qrSvg = mfaSetup.factor?.totp?.qr_code;
+    const qrDisponible = Boolean(qrSvg || mfaSetup.factor?.totp?.uri);
+    const qrSrc = typeof qrSvg === 'string' && qrSvg.trim().startsWith('<svg')
+      ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg)}`
+      : mfaQr;
     return (
-      <div className="flex min-h-dvh w-full items-center justify-center bg-canvas px-4 py-8 font-sans text-content-1">
-        <section className="w-full max-w-md rounded-3xl border border-line bg-surface-1 p-7 text-center shadow-pop">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand-text"><i className="fa-solid fa-shield-halved" /></div>
-          <p className="text-label font-bold uppercase tracking-[0.16em] text-brand-text">Segundo factor · desarrollador</p>
-          <h1 className="mt-2 text-2xl font-bold">Configura Google Authenticator</h1>
-          <p className="mt-3 text-sm leading-relaxed text-content-3">Escanea este código QR con Google Authenticator y escribe el código de 6 dígitos que aparece.</p>
-          {mfaQr ? <img src={mfaQr} alt="Código QR para configurar Google Authenticator" className="mx-auto my-5 rounded-xl border border-line p-2" /> : <p className="my-8 text-sm text-content-3">Generando código QR…</p>}
-          <input value={mfaCode} onChange={e => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" className="w-full rounded-control border border-line bg-surface-2 px-4 py-3 text-center text-xl font-bold tracking-[0.35em] outline-none focus:border-brand" aria-label="Código de verificación" />
-          {mfaError && <p role="alert" className="mt-3 text-sm font-medium text-danger">{mfaError}</p>}
-          <Button type="button" variante="primary" tamano="lg" onClick={verificarMfaDesarrollador} cargando={isProcessing} disabled={isProcessing || mfaCode.length !== 6} className="mt-5 w-full !rounded-full">Verificar y entrar</Button>
-          <p className="mt-4 text-xs text-content-3">Guarda los códigos de recuperación en un lugar seguro.</p>
+      <div className="mfa-premium-shell flex min-h-dvh w-full items-center justify-center bg-canvas px-4 py-8 font-sans text-content-1">
+        <section className="mfa-premium-card w-full max-w-[30rem] overflow-hidden rounded-[1.75rem] border border-line bg-surface-1 shadow-pop">
+          <div className="mfa-premium-topbar" />
+          <div className="p-7 text-center sm:p-9">
+            <div className="mfa-premium-icon mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"><i className="fa-solid fa-shield-halved" /></div>
+            <p className="text-label font-bold uppercase tracking-[0.18em] text-brand-text">Segundo factor · desarrollador</p>
+            <h1 className="mt-3 text-[1.8rem] font-bold tracking-[-0.045em] text-content-1">{qrDisponible ? 'Configura tu acceso seguro' : 'Confirma tu identidad'}</h1>
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-content-3">{qrDisponible ? 'Vincula Google Authenticator una sola vez. Después usarás un código temporal en cada acceso.' : 'Abre Google Authenticator e ingresa el código vigente de SIGEP.'}</p>
+            {qrDisponible && qrSrc && <div className="mfa-qr-frame mx-auto mt-6 flex h-52 w-52 items-center justify-center rounded-2xl"><img src={qrSrc} alt="Código QR para configurar Google Authenticator" className="h-44 w-44" /></div>}
+            {qrDisponible && <p className="mt-4 text-xs font-medium text-content-3">Escanéalo con Google Authenticator</p>}
+            <div className="mfa-code-wrap mt-6">
+              <label htmlFor="mfa-code" className="mb-2 block text-left text-xs font-bold uppercase tracking-[0.12em] text-content-2">Código de 6 dígitos</label>
+              <input id="mfa-code" value={mfaCode} onChange={e => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000 000" className="w-full rounded-xl border border-line bg-surface-2 px-4 py-4 text-center text-2xl font-bold tracking-[0.3em] outline-none focus:border-brand" aria-label="Código de verificación" autoFocus />
+            </div>
+            {mfaError && <p role="alert" className="mt-3 rounded-xl bg-danger-soft p-3 text-sm font-medium text-danger">{mfaError}</p>}
+            <Button type="button" variante="primary" tamano="lg" onClick={verificarMfaDesarrollador} cargando={isProcessing} disabled={isProcessing || mfaCode.length !== 6} className="mt-5 w-full !rounded-xl">Verificar y entrar</Button>
+            <p className="mt-5 text-xs leading-5 text-content-3">El código cambia cada 30 segundos. Conserva tus códigos de recuperación.</p>
+          </div>
         </section>
       </div>
     );

@@ -618,6 +618,14 @@ select:-webkit-autofill:focus {
   .ui-button:active .ui-button-refresh-icon { animation: none; }
 }
 
+.mfa-premium-shell { background: radial-gradient(circle at 50% 0%, rgba(8,127,120,.10), transparent 42%), var(--canvas); }
+.mfa-premium-card { animation: login-premium-in .55s cubic-bezier(.22,.8,.24,1) both; box-shadow: 0 30px 90px rgba(8,48,58,.16), 0 6px 18px rgba(8,48,58,.06) !important; }
+.mfa-premium-topbar { height: .42rem; background: linear-gradient(90deg, #063f47, #087f78 58%, #b6dfce); }
+.mfa-premium-icon { color: #087f78; background: #e3f4ef; box-shadow: 0 0 0 8px rgba(8,127,120,.06), inset 0 0 0 1px rgba(8,127,120,.12); }
+.mfa-qr-frame { border: 1px solid #dceae7; background: #fff; box-shadow: 0 12px 28px rgba(8,48,58,.08); }
+.mfa-code-wrap input { transition: border-color .18s ease, box-shadow .18s ease; }
+.mfa-code-wrap input:focus { box-shadow: 0 0 0 4px rgba(8,127,120,.12); }
+
 /* Login v3: acceso institucional centrado, claro y orientado a la tarea. */
 @keyframes login-premium-in {
   from { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(3px); }

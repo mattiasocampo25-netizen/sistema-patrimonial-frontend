@@ -618,6 +618,88 @@ select:-webkit-autofill:focus {
   .ui-button:active .ui-button-refresh-icon { animation: none; }
 }
 
+/* Login polish — sistema de acceso institucional */
+.login-experience {
+  width: min(100%, 35rem) !important;
+  border-color: rgba(187, 211, 210, .78) !important;
+  border-radius: 1.5rem !important;
+  background: rgba(255, 255, 255, .97) !important;
+  box-shadow: 0 24px 70px rgba(15, 54, 61, .12), 0 3px 12px rgba(15, 54, 61, .05) !important;
+}
+
+.login-experience::before {
+  height: .3rem;
+  background: linear-gradient(90deg, #07515a 0%, #0b827c 60%, #b9dfd0 100%);
+}
+
+.login-experience > section > div:first-child {
+  padding: 2rem 2.25rem 0 !important;
+}
+
+.login-experience > section > div:first-child > div:first-child {
+  height: 3rem !important;
+  width: 3rem !important;
+  border-radius: .85rem !important;
+  background: #edf7f4 !important;
+}
+
+.login-experience > section > div:nth-child(2) {
+  padding: 1.85rem 2.25rem 1.55rem !important;
+}
+
+.login-experience > section > div:nth-child(2) p:first-child {
+  font-size: .68rem !important;
+  letter-spacing: .18em !important;
+}
+
+.login-experience > section > div:nth-child(2) h2 {
+  font-size: clamp(2rem, 4vw, 2.35rem) !important;
+  letter-spacing: -.06em !important;
+}
+
+.login-experience form { gap: 1.05rem !important; }
+
+.login-experience form label {
+  font-size: .68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+}
+
+.login-experience form input:not([type='checkbox']) {
+  min-height: 3.45rem;
+  padding-top: .9rem;
+  padding-bottom: .9rem;
+  border-radius: .85rem !important;
+  border-color: #d4e3e1 !important;
+  background: #f8fbfa !important;
+}
+
+.login-experience form input:not([type='checkbox']):hover { border-color: #a9c9c4 !important; }
+
+.login-experience form button[type='submit'] {
+  min-height: 3.5rem !important;
+  margin-top: .35rem;
+  border-radius: 999px !important;
+  background: #0b7f79 !important;
+  box-shadow: 0 12px 24px rgba(11, 127, 121, .2), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.login-experience form button[type='submit']:hover {
+  background: #096e69 !important;
+  box-shadow: 0 15px 28px rgba(11, 127, 121, .25), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.login-experience .border-t {
+  padding: .85rem 2.25rem 1.05rem !important;
+  background: #fcfefd !important;
+}
+
+@media (max-width: 520px) {
+  .login-experience > section > div:first-child { padding: 1.45rem 1.35rem 0 !important; }
+  .login-experience > section > div:nth-child(2) { padding: 1.55rem 1.35rem 1.15rem !important; }
+  .login-experience .border-t { padding: .8rem 1.35rem 1rem !important; }
+}
+
 .mfa-premium-shell { background: radial-gradient(circle at 50% 0%, rgba(8,127,120,.10), transparent 42%), var(--canvas); }
 .mfa-premium-card { animation: login-premium-in .55s cubic-bezier(.22,.8,.24,1) both; box-shadow: 0 30px 90px rgba(8,48,58,.16), 0 6px 18px rgba(8,48,58,.06) !important; }
 .mfa-premium-topbar { height: .42rem; background: linear-gradient(90deg, #063f47, #087f78 58%, #b6dfce); }

@@ -329,11 +329,9 @@ export function useRealtimeSync({
         const puedeValidarConteo = ahoraConteo - ultimoConteo >= 5 * 60 * 1000;
         const cantidadRemotaPromise = requiereDescargaTotal || !puedeValidarConteo
           ? Promise.resolve(null)
-          : supabase.from('bens')
-            .select('id', { count: 'exact', head: true })
-            .eq('data->>dependencia', dependenciaActual)
+          : supabase.rpc('total_inventario_dependencia', { p_dependencia: dependenciaActual })
             .abortSignal(signal)
-            .then(({ count, error }) => {
+            .then(({ data: count, error }) => {
               if (!turnoVigente()) return null;
               conteoBensRef.current.set(dependenciaActual, Date.now());
               return !error && Number.isInteger(count) ? count : null;

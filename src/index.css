@@ -759,14 +759,15 @@ select:-webkit-autofill:focus {
 .login-experience form button[type='submit']:hover { background: linear-gradient(135deg, #0a8b83, #066d68) !important; filter: saturate(1.08); transform: translateY(-1px); box-shadow: 0 15px 28px rgba(8,127,120,.28), inset 0 1px 0 rgba(255,255,255,.22) !important; }
 .login-experience form button[type='submit']:active { transform: translateY(0); }
 .login-experience form > div[aria-label*='Verificación'] {
-  min-height: 4.1rem !important;
+  min-height: 0 !important;
   margin: .2rem auto 0;
-  padding: .15rem;
+  padding: 0;
   border: 0;
   border-radius: .7rem;
   background: transparent;
   animation: login-security-pulse 3.8s ease-in-out 1s infinite;
 }
+.login-experience form > div[aria-label*='Verificación'] iframe { display: block; }
 .login-experience form > p { color: #789097 !important; }
 .login-experience .login-rise { animation-duration: .42s !important; }
 .login-experience .border-t a, .login-experience .border-t button { color: #526a72 !important; transition: color .18s ease, background-color .18s ease; }

@@ -292,6 +292,24 @@ export function useAuthSession({ notify }) {
     }
   }, [mfaCode, mfaSetup, notify]);
 
+  const restablecerMfaDesarrollador = useCallback(async () => {
+    if (!mfaSetup?.factor?.id) return;
+    setIsProcessing({ active: true, text: 'Preparando nuevo autenticador…' });
+    try {
+      const { error: removeError } = await supabase.auth.mfa.unenroll({ factorId: mfaSetup.factor.id });
+      if (removeError) throw removeError;
+      const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Google Authenticator · SIGEP' });
+      if (enrollError || !enrolled) throw enrollError || new Error('No se pudo generar el nuevo QR.');
+      setMfaSetup(prev => ({ ...prev, factor: enrolled }));
+      setMfaCode('');
+      setMfaError('');
+    } catch (error) {
+      setMfaError(`No se pudo restablecer el autenticador: ${error?.message || 'verifica la sesión en Supabase'}`);
+    } finally {
+      setIsProcessing({ active: false, text: '' });
+    }
+  }, [mfaSetup]);
+
   // --- MANEJO DE INACTIVIDAD Y CIERRE AUTOMÁTICO DE SESIÓN (15 Minutos) ---
   // INACTIVITY_LIMIT_MS vive en constants/appConstants (Fase 0 del split).
 
@@ -410,6 +428,6 @@ const saveMantenimiento = async (data) => {
     isMantenimientoModalOpen, setIsMantenimientoModalOpen, isSavingMant,
     mostrarLoginDev, setMostrarLoginDev, mantBypass,
     handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef,
-    mfaSetup, mfaCode, setMfaCode, mfaError, verificarMfaDesarrollador
+    mfaSetup, mfaCode, setMfaCode, mfaError, verificarMfaDesarrollador, restablecerMfaDesarrollador
   };
 }

@@ -26,6 +26,7 @@ export default function LoginScreen({
   ,setMfaCode = () => {}
   ,mfaError = ''
   ,verificarMfaDesarrollador = () => {}
+  ,restablecerMfaDesarrollador = () => {}
 }) {
   const [showRecoveryModal, setShowRecoveryModal] = useState(false);
   const [showAyudaModal, setShowAyudaModal] = useState(false);
@@ -61,8 +62,8 @@ export default function LoginScreen({
       captchaWidgetId.current = window.turnstile.render(captchaRef.current, {
         sitekey: '0x4AAAAAAGfjGsExggIFOI0_',
         theme: darkMode ? 'dark' : 'light',
-        size: 'flexible',
-        appearance: 'always',
+        size: 'invisible',
+        appearance: 'interaction-only',
         callback: window.__sigepTurnstileSuccess,
         'expired-callback': window.__sigepTurnstileExpired,
         'error-callback': window.__sigepTurnstileError
@@ -134,6 +135,7 @@ export default function LoginScreen({
             </div>
             {mfaError && <p role="alert" className="mt-3 rounded-xl bg-danger-soft p-3 text-sm font-medium text-danger">{mfaError}</p>}
             <Button type="button" variante="primary" tamano="lg" onClick={verificarMfaDesarrollador} cargando={isProcessing} disabled={isProcessing || mfaCode.length !== 6} className="mt-5 w-full !rounded-xl">Verificar y entrar</Button>
+            {!qrDisponible && <button type="button" onClick={restablecerMfaDesarrollador} disabled={isProcessing} className="mt-4 text-xs font-semibold text-content-3 underline underline-offset-4 hover:text-brand-text">¿Borraste Google Authenticator? Generar un QR nuevo</button>}
             <p className="mt-5 text-xs leading-5 text-content-3">El código cambia cada 30 segundos. Conserva tus códigos de recuperación.</p>
           </div>
         </section>

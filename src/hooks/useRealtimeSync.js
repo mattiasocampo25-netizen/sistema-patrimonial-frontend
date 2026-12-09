@@ -197,7 +197,15 @@ export function useRealtimeSync({
       // La bandera local puede existir unos instantes mientras Supabase todavía
       // restaura la sesión persistida. No permitas que esa ventana dispare
       // consultas con el rol `anon` y termine en un 401 de RLS.
-      const { data: { session } = {}, error: sessionError } = await supabase.auth.getSession();
+      let { data: { session } = {}, error: sessionError } = await supabase.auth.getSession();
+      // Si el token está por vencer, renovar antes de iniciar la paginación.
+      // Así una carga delta larga no comienza con credenciales que caducan a
+      // mitad de la consulta y terminan llegando a PostgREST como `anon`.
+      if (!sessionError && session?.expires_at && (session.expires_at * 1000 - Date.now()) < 60_000) {
+        const refreshed = await supabase.auth.refreshSession();
+        session = refreshed.data?.session || null;
+        sessionError = refreshed.error || null;
+      }
       if (sessionError || !session?.access_token) {
         if (guardaGen.vigente(turno)) {
           notify('La sesión expiró. Vuelve a iniciar sesión.', 'warning');

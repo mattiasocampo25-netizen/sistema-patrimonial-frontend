@@ -39,8 +39,16 @@ export default function LoginScreen({
   const captchaWidgetId = useRef(null);
   useEffect(() => {
     let activo = true;
-    if (!mfaSetup?.factor?.totp?.qr_code) { setMfaQr(''); return () => { activo = false; }; }
-    QRCode.toDataURL(mfaSetup.factor.totp.qr_code, { width: 190, margin: 1 })
+    const qr = mfaSetup?.factor?.totp?.qr_code;
+    const uri = mfaSetup?.factor?.totp?.uri;
+    if (!qr && !uri) { setMfaQr(''); return () => { activo = false; }; }
+    // Supabase entrega qr_code como SVG. No hay que volver a codificar ese
+    // SVG con la librería QR: se muestra como imagen directamente.
+    if (typeof qr === 'string' && qr.trim().startsWith('<svg')) {
+      setMfaQr(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(qr)}`);
+      return () => { activo = false; };
+    }
+    QRCode.toDataURL(uri || qr, { width: 190, margin: 1 })
       .then(url => { if (activo) setMfaQr(url); }).catch(() => { if (activo) setMfaQr(''); });
     return () => { activo = false; };
   }, [mfaSetup]);

@@ -30,7 +30,7 @@ import { seleccionarNotificacionesPurgables } from '../utils/anuncios';
 //   setFichaBien: setters que viven en App.
 export function useRealtimeSync({
   notify, currentUser, setCurrentUser, dependenciaActual, setDependenciaActual, clearAllFilters, activeTab, isAuthenticated, isAdmin, isInventoryViewer = false,
-  handleLogout, setBienes, setFc10List, setFc11List, setFc04List,
+  handleLogout, sincronizacionAbortRef, setBienes, setFc10List, setFc11List, setFc04List,
   setEstructurasDB, setUsuariosList, setFuncionariosPadron,
   setDbError, setIsLoading, setFichaBien
 }) {
@@ -54,6 +54,7 @@ export function useRealtimeSync({
   const guardaGenRef = useRef(null);
   if (!guardaGenRef.current) guardaGenRef.current = crearGuardaGeneracion();
   const guardaGen = guardaGenRef.current;
+  const cargaAbortRef = useRef(null);
 
   // Al cambiar de dependencia, la carga anterior deja de ser válida: aunque su
   // petición ya esté en camino, su resultado corresponde a otra dependencia y no
@@ -93,7 +94,8 @@ export function useRealtimeSync({
   // límite. Antes era `select('*')` de toda la tabla para todos.
   // Con useCallback: si no, seria una funcion nueva en cada render y los
   // effects que dependen de ella se reejecutarian sin parar.
-  const queryNotificacionesAcotadas = useCallback(async (limite = 500) => {
+  const queryNotificacionesAcotadas = useCallback(async (limite = 500, signal) => {
+    if (signal?.aborted) return { data: null, error: null };
     const consultaDestino = (destino) => supabase.from('notificaciones')
       .select('id, data')
       .eq('data->>usuarioDestino', destino)
@@ -134,7 +136,7 @@ export function useRealtimeSync({
         .order('id', { ascending: false })
         .limit(limite));
     }
-    const respuestas = await Promise.all(consultas);
+    const respuestas = await Promise.all(consultas.map(consulta => signal ? consulta.abortSignal(signal) : consulta));
     const error = respuestas.find(respuesta => respuesta.error)?.error;
     if (error) return { data: null, error };
     const unicas = new Map();
@@ -150,7 +152,8 @@ export function useRealtimeSync({
 
   // Purga de notificaciones temporales (throttle 2 días por usuario).
   // Los anuncios son comunicaciones institucionales y nunca se purgan aquí.
-  const purgarNotificacionesViejas = async (filas) => {
+  const purgarNotificacionesViejas = async (filas, signal) => {
+    if (signal?.aborted) return;
     try {
       const user = currentUser?.username || 'anon';
       const key = `notif_purge_ts_${user}`;
@@ -166,8 +169,10 @@ export function useRealtimeSync({
         const eliminados = new Set();
         let huboError = false;
         for (let i = 0; i < ids.length; i += 20) {
+          if (signal?.aborted) return;
           const { data, error } = await supabase.from('notificaciones')
-            .delete().in('id', ids.slice(i, i + 20)).select('id');
+            .delete().in('id', ids.slice(i, i + 20)).select('id').abortSignal(signal);
+          if (signal?.aborted) return;
           if (error) {
             huboError = true;
             console.warn('No se pudo purgar una notificación temporal:', error.message);
@@ -178,15 +183,25 @@ export function useRealtimeSync({
         if (eliminados.size) setNotificaciones(prev => prev.filter(n => !eliminados.has(n.id)));
         if (!huboError) localStorage.setItem(key, String(Date.now()));
       } catch (error) {
+        if (signal?.aborted) return;
         console.warn('No se pudo completar la limpieza de notificaciones temporales:', error);
       }
   };
 
   const fetchData = useCallback(async (isSilent = false) => {
+    const sesionSignal = sincronizacionAbortRef.current.signal;
+    if (!isAuthenticated || sesionSignal.aborted) return;
+    cargaAbortRef.current?.abort();
+    const controller = new AbortController();
+    cargaAbortRef.current = controller;
+    const { signal } = controller;
+    const cancelar = () => controller.abort();
+    sesionSignal.addEventListener('abort', cancelar, { once: true });
     // Toma turno de carga. Si el usuario cambia de dependencia mientras esta
     // corre, arranca otra que toma un turno mayor: cuando la vieja llegue, ya
     // no podrá escribir y no pisará los datos nuevos.
     const turno = guardaGen.siguiente();
+    const turnoVigente = () => !signal.aborted && guardaGen.vigente(turno);
     // Se declara FUERA del try: un `const` dentro del bloque try NO es visible
     // en el `finally` (son ámbitos léxicos distintos) y `clearTimeout(timeoutId)`
     // lanzaba ReferenceError en cada carga de datos.
@@ -198,11 +213,13 @@ export function useRealtimeSync({
       // restaura la sesión persistida. No permitas que esa ventana dispare
       // consultas con el rol `anon` y termine en un 401 de RLS.
       let { data: { session } = {}, error: sessionError } = await supabase.auth.getSession();
+      if (!turnoVigente()) return;
       // Si el token está por vencer, renovar antes de iniciar la paginación.
       // Así una carga delta larga no comienza con credenciales que caducan a
       // mitad de la consulta y terminan llegando a PostgREST como `anon`.
       if (!sessionError && session?.expires_at && (session.expires_at * 1000 - Date.now()) < 60_000) {
         const refreshed = await supabase.auth.refreshSession();
+        if (!turnoVigente()) return;
         session = refreshed.data?.session || null;
         sessionError = refreshed.error || null;
       }
@@ -220,7 +237,9 @@ export function useRealtimeSync({
           .from('usuarios')
           .select('username, cargo, dependencia')
           .eq('username', currentUser.username)
-          .maybeSingle();
+          .maybeSingle().abortSignal(signal);
+
+        if (!turnoVigente()) return;
 
         if (userError || !dbUser) {
           notify("Sesión no válida o usuario inexistente.", "error");
@@ -259,6 +278,7 @@ export function useRealtimeSync({
           // antes de la reasignación o con una carga incompleta. Rehacer una
           // descarga completa una sola vez evita conservar un total viejo.
           try { await localforage.removeItem(`bienes_meta_${dbUser.dependencia}`); } catch {}
+          if (!turnoVigente()) return;
           if (clearAllFilters) clearAllFilters();
           setDependenciaActual(dbUser.dependencia);
           // El cambio de dependencia inicia una carga nueva con su propio
@@ -276,7 +296,6 @@ export function useRealtimeSync({
     const margenMs = isSilent ? 20000 : 45000;
     timeoutId = setTimeout(() => { vencido = true; }, margenMs);
     // "Esta carga ya no vale" (arranco otra mas nueva): ahi si no se escribe.
-    const turnoVigente = () => guardaGen.vigente(turno);
     // "Esta carga tardo demasiado": se avisa, pero los datos que llegaron bien
     // se usan. Antes las dos cosas eran la misma y se perdian datos ya
     // descargados.
@@ -292,6 +311,7 @@ export function useRealtimeSync({
           localforage.getItem(META_BIENES),
           localforage.getItem(CACHE_BIENES)
         ]);
+        if (!turnoVigente()) return;
         if (metaLeida.status === 'fulfilled') metaBienes = metaLeida.value;
         if (cacheLeida.status === 'fulfilled') cacheBienes = cacheLeida.value;
         // La carga ya pasó la validación de sesión. Muestra el inventario local
@@ -312,13 +332,15 @@ export function useRealtimeSync({
           : supabase.from('bens')
             .select('id', { count: 'exact', head: true })
             .eq('data->>dependencia', dependenciaActual)
+            .abortSignal(signal)
             .then(({ count, error }) => {
+              if (!turnoVigente()) return null;
               conteoBensRef.current.set(dependenciaActual, Date.now());
               return !error && Number.isInteger(count) ? count : null;
             })
             .catch(() => {
               // No bloquear la sincronización si esta comprobación falla.
-              conteoBensRef.current.set(dependenciaActual, Date.now());
+              if (turnoVigente()) conteoBensRef.current.set(dependenciaActual, Date.now());
               return null;
             });
 
@@ -329,9 +351,11 @@ export function useRealtimeSync({
           const filas = [];
           const tamanoPagina = 1000;
           for (let desde = 0; ; desde += tamanoPagina) {
+            if (!turnoVigente()) return [];
             const { data, error } = await crearConsulta()
               .order(columnaOrden, { ascending: true })
-              .range(desde, desde + tamanoPagina - 1);
+              .range(desde, desde + tamanoPagina - 1).abortSignal(signal);
+            if (!turnoVigente()) return [];
             if (error) throw error;
             filas.push(...(data || []));
             if (!data || data.length < tamanoPagina) return filas;
@@ -340,12 +364,13 @@ export function useRealtimeSync({
         const consultasSecundariasPromise = Promise.all([
           traerPaginas(() => supabase.from('fc10').select('id, data').eq('data->>dependencia', dependenciaActual)),
           traerPaginas(() => supabase.from('estructuras').select('id, data')),
-          queryNotificacionesAcotadas(),
+          queryNotificacionesAcotadas(500, signal),
           traerPaginas(() => supabase.from('usuarios').select('username, nombre, cargo, dependencia'), 'username'),
           traerPaginas(() => supabase.from('funcionarios').select('*'))
         ]).then(value => ({ value }), error => ({ error }));
 
         const cantidadRemota = await cantidadRemotaPromise;
+        if (!turnoVigente()) return;
         const cacheIncompleta = Array.isArray(cacheBienes) && cantidadRemota !== null
           && cacheBienes.length !== cantidadRemota;
         const descargaTotal = requiereDescargaTotal || cacheIncompleta;
@@ -359,6 +384,7 @@ export function useRealtimeSync({
         let errorCargaBienes = null;
 
         while (keepFetchingBienes) {
+          if (!turnoVigente()) return;
           let query = supabase
             .from('bens')
             .select('id, data, updated_at')
@@ -367,7 +393,8 @@ export function useRealtimeSync({
             // cambiar de sección. El índice idx_bens_dependencia acelera esto.
             .eq('data->>dependencia', dependenciaActual);
 
-          const { data: batch, error } = await query.order('id', { ascending: true }).range(from, to);
+          const { data: batch, error } = await query.order('id', { ascending: true }).range(from, to).abortSignal(signal);
+          if (!turnoVigente()) return;
 
           if (error) {
             errorCargaBienes = error;
@@ -389,6 +416,7 @@ export function useRealtimeSync({
         const { lista: inventarioFinal, maxUpdatedAt } = fusionarBienes([], todosLosNuevosBienes, dependenciaActual);
         if (inventarioFinal.length > 0) {
           await localforage.setItem(CACHE_BIENES, inventarioFinal);
+          if (!turnoVigente()) return;
           // Si ninguna fila trae sello (datos legacy), el punto de sync es "ahora":
           // desde aquí, toda edición ya sale sellada y entra en el delta.
           const fechaSync = Date.now();
@@ -399,6 +427,7 @@ export function useRealtimeSync({
         } else {
           const fechaVacia = Date.now();
           await localforage.setItem(CACHE_BIENES, []);
+          if (!turnoVigente()) return;
           await localforage.setItem(META_BIENES, { version: BIENES_SYNC_VERSION, updated_at: ahoraISO(), actualizadoEn: fechaVacia });
           if (!turnoVigente()) return;
           setBienes([]);
@@ -411,17 +440,20 @@ export function useRealtimeSync({
           // Postgres repita/salte filas entre páginas empatadas.
           const cambios = [];
           for (let desde = 0; ; desde += 1000) {
+            if (!turnoVigente()) return;
             const pagina = await supabase.from('bens').select('id, data, updated_at')
               .eq('data->>dependencia', dependenciaActual)
               .gt('updated_at', metaBienes.updated_at)
               .order('updated_at', { ascending: true }).order('id', { ascending: true })
-              .range(desde, desde + 999);
+              .range(desde, desde + 999).abortSignal(signal);
+            if (!turnoVigente()) return;
             if (pagina.error) throw pagina.error;
             cambios.push(...(pagina.data || []));
             if (!pagina.data || pagina.data.length < 1000) break;
           }
           const { lista, maxUpdatedAt } = fusionarBienes(cacheBienes, cambios, dependenciaActual);
           await localforage.setItem(CACHE_BIENES, lista);
+          if (!turnoVigente()) return;
           const fechaSync = Date.now();
           await localforage.setItem(META_BIENES, { version: BIENES_SYNC_VERSION, updated_at: maxUpdatedAt || metaBienes.updated_at, actualizadoEn: fechaSync });
           if (!turnoVigente()) return;
@@ -434,6 +466,7 @@ export function useRealtimeSync({
         // lo que arrastraba los traslados de todas las dependencias — cada fila
         // incluye un snapshot completo del bien — y los mostraba la Ficha 360.
         const consultasSecundarias = await consultasSecundariasPromise;
+        if (!turnoVigente()) return;
         if (consultasSecundarias.error) throw consultasSecundarias.error;
         const [resFc10, resEstructuras, resAuditoria, resUsuarios, resFuncionarios] = consultasSecundarias.value;
 
@@ -470,13 +503,13 @@ export function useRealtimeSync({
       })();
 
       await fetchPromise;
-      if (vencido && !isSilent && guardaGen.vigente(turno)) setDbError(true);
+      if (vencido && !isSilent && turnoVigente()) setDbError(true);
 
     } catch (error) { 
         // El logout puede ocurrir mientras una carga ya estaba en vuelo. En
         // ese caso Supabase responde 401 al cancelar la sesión; no es una
         // falla de datos y no debe volver a mostrar el error crítico.
-        if (localStorage.getItem('is_logged_in') !== 'true' || !guardaGen.vigente(turno)) {
+        if (localStorage.getItem('is_logged_in') !== 'true' || !turnoVigente()) {
           return;
         }
         console.error("Error crítico de datos:", error);
@@ -484,17 +517,20 @@ export function useRealtimeSync({
         
         try {
             const cachedBienes = await localforage.getItem(`bienes_cache_${dependenciaActual}`);
-            if (guardaGen.vigente(turno) && cachedBienes && cachedBienes.length > 0) {
+            if (turnoVigente() && cachedBienes && cachedBienes.length > 0) {
                 setBienes(cachedBienes);
             }
         } catch {}
     } finally {
+        sesionSignal.removeEventListener('abort', cancelar);
+        if (cargaAbortRef.current === controller) cargaAbortRef.current = null;
         if (timeoutId) clearTimeout(timeoutId);
         // Solo la carga vigente apaga el spinner: si una vieja termina después,
         // no debe apagar el estado de carga de la que está realmente corriendo.
-        if (guardaGen.vigente(turno)) setIsLoading(false);
+        if (turnoVigente()) setIsLoading(false);
+        controller.abort();
     }
-  }, [dependenciaActual, currentUser, handleLogout, notify, setCurrentUser, setDependenciaActual, clearAllFilters, isAdmin, isInventoryViewer,
+  }, [dependenciaActual, currentUser, handleLogout, sincronizacionAbortRef, isAuthenticated, notify, setCurrentUser, setDependenciaActual, clearAllFilters, isAdmin, isInventoryViewer,
     queryNotificacionesAcotadas,
     setBienes, setFc10List, setFc11List, setFc04List, setEstructurasDB,
     setUsuariosList, setFuncionariosPadron, setIsLoading, setDbError,
@@ -559,30 +595,43 @@ export function useRealtimeSync({
   // --- MOTOR DE ARRANQUE DE DATOS ---
   useEffect(() => { 
       if (isAuthenticated && pestanaVisible) {
+          const sesionSignal = sincronizacionAbortRef.current.signal;
+          if (sesionSignal.aborted) return undefined;
+          const controller = new AbortController();
+          const { signal } = controller;
+          const cancelar = () => {
+              controller.abort();
+              cargaAbortRef.current?.abort();
+              guardaGen.invalidar();
+          };
+          sesionSignal.addEventListener('abort', cancelar, { once: true });
           // Al volver a la pestaña se reconcilia el delta antes de retomar
           // canales y sondeos; mientras está oculta no consume conexiones ni mensajes.
           fetchData(false); 
   // `cargarNotificaciones`, `sondearNotificaciones` y `fusionarNotificacion`
   // se decluan DESPUES de este efecto: listarlas aqui las usaria antes de
   // que existan (error de TDZ).
-          cargarNotificaciones().catch(error => console.error('No se pudieron cargar las notificaciones:', error));
-          const notifInterval = setInterval(() => { if (!document.hidden) sondearNotificaciones(); }, POLL_NOTIFICACIONES_MS);
+          cargarNotificaciones(signal).catch(error => {
+              if (!signal.aborted) console.error('No se pudieron cargar las notificaciones:', error);
+          });
+          const notifInterval = setInterval(() => { if (!document.hidden && !signal.aborted) sondearNotificaciones(signal); }, POLL_NOTIFICACIONES_MS);
           // Realtime de notificaciones desactivado en favor del sondeo: en el plan
           // free cada conexión y cada mensaje cuentan, y el sondeo cada 60 s
           const notifChannel = REALTIME_NOTIF_ACTIVO
-            ? supabase.channel("notif-realtime").on("postgres_changes", { event: "*", schema: "public", table: "notificaciones" }, (payload) => { fusionarNotificacion(payload); }).subscribe()
+            ? supabase.channel("notif-realtime").on("postgres_changes", { event: "*", schema: "public", table: "notificaciones" }, (payload) => { if (!signal.aborted) fusionarNotificacion(payload); }).subscribe()
             : null;
           // Tiempo real en bienes: lo que cambia en un equipo (ej: foto desde el celular)
           // se refleja solo en los demás, sin refrescar. Este canal sí se mantiene:
           // es el que hace útil la app en campo, y el delta cubre el resto del tráfico.
           const bensChannel = REALTIME_BENS_ACTIVO ? supabase.channel("bens-realtime").on("postgres_changes", { event: "*", schema: "public", table: "bens" }, (payload) => {
+              if (signal.aborted) return;
               try {
                   if (payload.eventType === 'DELETE') {
                       if (payload.old?.id) {
                         setBienes(prev => prev.filter(b => b.id !== payload.old.id));
                         // La caché también debe olvidar el borrado o el próximo delta lo resucita.
                         localforage.getItem(`bienes_cache_${dependenciaActual}`).then(cache => {
-                          if (Array.isArray(cache)) localforage.setItem(`bienes_cache_${dependenciaActual}`, cache.filter(b => b.id !== payload.old.id));
+                          if (!signal.aborted && Array.isArray(cache)) localforage.setItem(`bienes_cache_${dependenciaActual}`, cache.filter(b => b.id !== payload.old.id));
                         }).catch(() => {});
                       }
                       return;
@@ -595,7 +644,7 @@ export function useRealtimeSync({
                   if (normalizeStr(d.dependencia || '') !== normalizeStr(dependenciaActual)) {
                       setBienes(prev => prev.filter(b => b.id !== row.id));
                       localforage.getItem(`bienes_cache_${dependenciaActual}`).then(cache => {
-                        if (Array.isArray(cache)) localforage.setItem(`bienes_cache_${dependenciaActual}`, cache.filter(b => b.id !== row.id));
+                        if (!signal.aborted && Array.isArray(cache)) localforage.setItem(`bienes_cache_${dependenciaActual}`, cache.filter(b => b.id !== row.id));
                       }).catch(() => {});
                       return;
                   }
@@ -609,20 +658,24 @@ export function useRealtimeSync({
                   });
                   setFichaBien(prev => (prev && prev.id === bien.id ? bien : prev));
                   localforage.getItem(`bienes_cache_${dependenciaActual}`).then(async cache => {
-                    if (!Array.isArray(cache)) return;
+                    if (signal.aborted || !Array.isArray(cache)) return;
                     const { lista, maxUpdatedAt } = fusionarBienes(cache, [row], dependenciaActual);
                     const actualizadoEn = Date.now();
                     await localforage.setItem(`bienes_cache_${dependenciaActual}`, lista);
+                    if (signal.aborted) return;
                     await localforage.setItem(`bienes_meta_${dependenciaActual}`, {
                       version: BIENES_SYNC_VERSION,
                       updated_at: maxUpdatedAt || row.updated_at,
                       actualizadoEn
                     });
-                    setUltimoSyncBienes(actualizadoEn);
+                    if (!signal.aborted) setUltimoSyncBienes(actualizadoEn);
                   }).catch(() => {});
               } catch {}
           }).subscribe() : null;
           return () => {
+              cancelar();
+              sesionSignal.removeEventListener('abort', cancelar);
+              setIsLoading(false);
               clearInterval(notifInterval);
               // removeChannel(null) es seguro, pero se evita la llamada suelta.
               if (notifChannel) supabase.removeChannel(notifChannel);
@@ -630,11 +683,10 @@ export function useRealtimeSync({
               // Al cerrar sesión (el efecto se desmonta) se invalidan las cargas
               // en vuelo: si resolvieran después escribirían datos sobre un
               // componente que ya no tiene sesión.
-              guardaGen.invalidar();
           };
       }
   }, [isAuthenticated, pestanaVisible, fetchData, dependenciaActual, isAdmin,
-    setBienes, setFichaBien, guardaGen]);
+    setBienes, setFichaBien, setIsLoading, sincronizacionAbortRef, guardaGen]);
 
   const markAsRead = async (notif) => {
       const user = currentUser?.username;
@@ -765,8 +817,10 @@ export function useRealtimeSync({
     return () => { vigente = false; };
   }, [activeTab, isAuthenticated, isAdmin, notify]);
 
-  const cargarNotificaciones = async () => {
-      const { data, error } = await queryNotificacionesAcotadas();
+  const cargarNotificaciones = async (signal = sincronizacionAbortRef.current.signal) => {
+      if (signal.aborted) return false;
+      const { data, error } = await queryNotificacionesAcotadas(500, signal);
+      if (signal.aborted) return false;
       if (error) {
           console.error('No se pudieron cargar las notificaciones y solicitudes:', error);
           notify('No se pudieron cargar las solicitudes. Comprueba la conexión y vuelve a intentarlo.', 'error');
@@ -774,7 +828,7 @@ export function useRealtimeSync({
       }
       const filas = (data || []).map(parseNotifRow);
       setNotificaciones(filas);
-      purgarNotificacionesViejas(filas);
+      purgarNotificacionesViejas(filas, signal);
       return true;
   };
 
@@ -784,11 +838,12 @@ export function useRealtimeSync({
   // ~1,44 M por cliente de 8 h/dia: con dos o tres equipos el SOLO sondeo ya
   // reventaba la cuota. Ahora son 25 filas cada 3 minutos, se saltea con la
   // pestaña oculta y se detiene si el documento no está visible.
-  const sondearNotificaciones = async () => {
+  const sondearNotificaciones = async (signal) => {
       try {
+          if (signal.aborted) return;
           if (typeof document !== 'undefined' && document.hidden) return;
-          const { data, error } = await queryNotificacionesAcotadas(POLL_NOTIF_ROWS);
-          if (error || !data) return;
+          const { data, error } = await queryNotificacionesAcotadas(POLL_NOTIF_ROWS, signal);
+          if (signal.aborted || error || !data) return;
           const frescas = data.map(parseNotifRow);
           setNotificaciones(prev => {
               const mapa = new Map(prev.map(n => [n.id, n]));

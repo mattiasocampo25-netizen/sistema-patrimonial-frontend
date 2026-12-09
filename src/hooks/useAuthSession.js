@@ -17,6 +17,10 @@ export function useAuthSession({ notify }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => leerUsuarioLocal());
   const vencimientoProcesadoRef = useRef(false);
+  // La sincronización se cancela antes de retirar las credenciales, sin
+  // esperar al cleanup de los efectos de React.
+  const sincronizacionAbortRef = useRef(null);
+  if (!sincronizacionAbortRef.current) sincronizacionAbortRef.current = new AbortController();
 
   // Admin solo por rol. Antes comparaba además `cargo === 'cargo'`, que no es un
   // rol sino el nombre del campo: cualquier registro con ese texto quedaba como
@@ -65,7 +69,7 @@ export function useAuthSession({ notify }) {
   });
 
   const handleLogout = useCallback(() => {
-    try { supabase.auth.signOut({ scope: 'local' }); } catch {}
+    sincronizacionAbortRef.current.abort();
     void clearOfflineQueue();
     localStorage.removeItem('is_logged_in');
     localStorage.removeItem('current_user');
@@ -73,6 +77,7 @@ export function useAuthSession({ notify }) {
     setIsAuthenticated(false);
     setCurrentUser(null);
     setShowLogoutConfirm(false);
+    void supabase.auth.signOut({ scope: 'local' }).catch(() => {});
   }, []);
 
   // Sesión real: al arrancar, solo vale si Supabase confirma sesión activa.
@@ -93,11 +98,13 @@ export function useAuthSession({ notify }) {
         setIsAuthenticated(false);
         setCurrentUser(null);
       } else {
+        if (sincronizacionAbortRef.current.signal.aborted) return;
         setIsAuthenticated(true);
       }
     });
     const { data: sub } = supabase.auth.onAuthStateChange((evento) => {
       if (evento === 'SIGNED_OUT') {
+        sincronizacionAbortRef.current.abort();
         void clearOfflineQueue();
         localStorage.removeItem('is_logged_in');
         localStorage.removeItem('current_user');
@@ -194,6 +201,7 @@ export function useAuthSession({ notify }) {
         
         setLoginError(false); 
         setCurrentUser(userSession); 
+        sincronizacionAbortRef.current = new AbortController();
         setIsAuthenticated(true); 
         setDependenciaActual(userSession.dependencia);
         // Cierra la puerta dev: el gate decide según el rol (dev entra, resto al muro).
@@ -325,6 +333,6 @@ const saveMantenimiento = async (data) => {
     versionApp,
     isMantenimientoModalOpen, setIsMantenimientoModalOpen, isSavingMant,
     mostrarLoginDev, setMostrarLoginDev, mantBypass,
-    handleLogin, handleLogout, saveMantenimiento
+    handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef
   };
 }

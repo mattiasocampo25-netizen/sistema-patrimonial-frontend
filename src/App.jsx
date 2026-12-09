@@ -130,7 +130,7 @@ export default function App() {
     setSolicitudesNombreArchivo(actuales => actuales.slice(1));
   };
   // Sesión y autenticación: hook extraído (Fase 6). La UI usa los mismos nombres.
-  const { isAuthenticated, currentUser, setCurrentUser, isAdmin, esDesarrollador, isInventoryViewer, loginUser, setLoginUser, loginPass, setLoginPass, captchaToken, setCaptchaToken, showPassword, setShowPassword, loginError, isProcessing, setIsProcessing, dependenciaActual, setDependenciaActual, showLogoutConfirm, setShowLogoutConfirm, mantenimiento, versionApp, isMantenimientoModalOpen, setIsMantenimientoModalOpen, isSavingMant, mostrarLoginDev, setMostrarLoginDev, mantBypass, handleLogin, handleLogout, saveMantenimiento } = useAuthSession({ notify: addToast });
+  const { isAuthenticated, currentUser, setCurrentUser, isAdmin, esDesarrollador, isInventoryViewer, loginUser, setLoginUser, loginPass, setLoginPass, captchaToken, setCaptchaToken, showPassword, setShowPassword, loginError, isProcessing, setIsProcessing, dependenciaActual, setDependenciaActual, showLogoutConfirm, setShowLogoutConfirm, mantenimiento, versionApp, isMantenimientoModalOpen, setIsMantenimientoModalOpen, isSavingMant, mostrarLoginDev, setMostrarLoginDev, mantBypass, handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef } = useAuthSession({ notify: addToast });
   const ultimoAvisoAuditoriaRef = useRef(0);
   useEffect(() => {
     const avisarFalloAuditoria = () => {
@@ -887,7 +887,7 @@ useEffect(() => {
   // Sincronización de datos: hook extraído (Fase 6). La UI usa los mismos nombres.
   const { isOnline, colaOffline, estaSincronizandoOffline, reintentarSincronizacion, notificaciones, setNotificaciones, historialAnuncios, setHistorialAnuncios, isLoadingHistorialAnuncios, cargarNotificaciones, markAsRead, markAllAsRead, misNotificaciones, unreadCount, ultimoSyncBienes, isLoadingDocumentos } = useRealtimeSync({
     notify: addToast, currentUser, setCurrentUser, dependenciaActual, setDependenciaActual, clearAllFilters, activeTab, isAuthenticated, isAdmin, isInventoryViewer,
-    handleLogout, setBienes, setFc10List, setFc11List, setFc04List,
+    handleLogout, sincronizacionAbortRef, setBienes, setFc10List, setFc11List, setFc04List,
     setEstructurasDB, setUsuariosList, setFuncionariosPadron,
     setDbError, setIsLoading, setFichaBien
   });

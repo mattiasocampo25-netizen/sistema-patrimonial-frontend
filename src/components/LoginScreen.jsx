@@ -54,7 +54,9 @@ export default function LoginScreen({
       script.dataset.turnstileScript = 'true';
       document.head.appendChild(script);
     } else if (window.turnstile) {
-      window.turnstile.ready(renderCaptcha);
+      // La API ya está disponible; renderizar directamente evita el error de
+      // Cloudflare que aparece al usar ready() con cargas previas asíncronas.
+      renderCaptcha();
     } else {
       existing.addEventListener('load', renderCaptcha, { once: true });
     }

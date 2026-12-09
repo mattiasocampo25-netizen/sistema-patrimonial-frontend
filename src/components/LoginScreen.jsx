@@ -3,6 +3,7 @@ import { APP_VERSION } from '../utils/helpers';
 import Dialogo from './ui/Dialogo';
 import Button from './ui/Button';
 import rectoradoPilar from '../assets/rectorado-pilar.webp';
+import QRCode from 'qrcode';
 
 export default function LoginScreen({
   handleLogin,
@@ -20,6 +21,11 @@ export default function LoginScreen({
   setCaptchaToken = () => {},
   quitarToast = () => {},
   version = APP_VERSION
+  ,mfaSetup = null
+  ,mfaCode = ''
+  ,setMfaCode = () => {}
+  ,mfaError = ''
+  ,verificarMfaDesarrollador = () => {}
 }) {
   const [showRecoveryModal, setShowRecoveryModal] = useState(false);
   const [showAyudaModal, setShowAyudaModal] = useState(false);
@@ -28,8 +34,16 @@ export default function LoginScreen({
     try { return Boolean(localStorage.getItem('unp_login_usuario_recordado')); } catch { return false; }
   });
   const [capsLock, setCapsLock] = useState(false);
+  const [mfaQr, setMfaQr] = useState('');
   const captchaRef = useRef(null);
   const captchaWidgetId = useRef(null);
+  useEffect(() => {
+    let activo = true;
+    if (!mfaSetup?.factor?.totp?.qr_code) { setMfaQr(''); return () => { activo = false; }; }
+    QRCode.toDataURL(mfaSetup.factor.totp.qr_code, { width: 190, margin: 1 })
+      .then(url => { if (activo) setMfaQr(url); }).catch(() => { if (activo) setMfaQr(''); });
+    return () => { activo = false; };
+  }, [mfaSetup]);
   useEffect(() => {
     window.__sigepTurnstileSuccess = token => setCaptchaToken(token);
     window.__sigepTurnstileExpired = () => setCaptchaToken('');
@@ -88,6 +102,24 @@ export default function LoginScreen({
   const detectarCaps = (e) => {
     try { setCapsLock(!!(e.getModifierState && e.getModifierState('CapsLock'))); } catch { /* noop */ }
   };
+
+  if (mfaSetup) {
+    return (
+      <div className="flex min-h-dvh w-full items-center justify-center bg-canvas px-4 py-8 font-sans text-content-1">
+        <section className="w-full max-w-md rounded-3xl border border-line bg-surface-1 p-7 text-center shadow-pop">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand-text"><i className="fa-solid fa-shield-halved" /></div>
+          <p className="text-label font-bold uppercase tracking-[0.16em] text-brand-text">Segundo factor · desarrollador</p>
+          <h1 className="mt-2 text-2xl font-bold">Configura Google Authenticator</h1>
+          <p className="mt-3 text-sm leading-relaxed text-content-3">Escanea este código QR con Google Authenticator y escribe el código de 6 dígitos que aparece.</p>
+          {mfaQr ? <img src={mfaQr} alt="Código QR para configurar Google Authenticator" className="mx-auto my-5 rounded-xl border border-line p-2" /> : <p className="my-8 text-sm text-content-3">Generando código QR…</p>}
+          <input value={mfaCode} onChange={e => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" className="w-full rounded-control border border-line bg-surface-2 px-4 py-3 text-center text-xl font-bold tracking-[0.35em] outline-none focus:border-brand" aria-label="Código de verificación" />
+          {mfaError && <p role="alert" className="mt-3 text-sm font-medium text-danger">{mfaError}</p>}
+          <Button type="button" variante="primary" tamano="lg" onClick={verificarMfaDesarrollador} cargando={isProcessing} disabled={isProcessing || mfaCode.length !== 6} className="mt-5 w-full !rounded-full">Verificar y entrar</Button>
+          <p className="mt-4 text-xs text-content-3">Guarda los códigos de recuperación en un lugar seguro.</p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div

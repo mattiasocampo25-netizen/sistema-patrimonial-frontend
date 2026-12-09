@@ -36,6 +36,9 @@ export function useAuthSession({ notify }) {
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState(false);
   const [captchaToken, setCaptchaToken] = useState('');
+  const [mfaSetup, setMfaSetup] = useState(null);
+  const [mfaCode, setMfaCode] = useState('');
+  const [mfaError, setMfaError] = useState('');
 
   const [isProcessing, setIsProcessing] = useState({ active: false, text: '' });
 
@@ -193,6 +196,33 @@ export function useAuthSession({ notify }) {
 
         const userSession = construirSesion(perfil);
 
+        // MFA TOTP obligatorio únicamente para desarrolladores durante la
+        // primera etapa. El secreto nunca se guarda en el frontend: Supabase
+        // lo administra y Google Authenticator solo genera los códigos.
+        if (userSession.role === 'dev') {
+          const [{ data: aal }, { data: factors }] = await Promise.all([
+            supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+            supabase.auth.mfa.listFactors()
+          ]);
+          const factor = factors?.totp?.find(item => item.status === 'verified');
+          if (aal?.currentLevel !== 'aal2') {
+            let factorPendiente = factor;
+            if (!factorPendiente) {
+              const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({
+                factorType: 'totp',
+                friendlyName: 'Google Authenticator · SIGEP'
+              });
+              if (enrollError || !enrolled) throw enrollError || new Error('No se pudo iniciar la configuración MFA.');
+              factorPendiente = enrolled;
+            }
+            setMfaSetup({ factor: factorPendiente, userSession });
+            setMfaCode('');
+            setMfaError('');
+            setIsProcessing({ active: false, text: '' });
+            return;
+          }
+        }
+
         limpiarProteccionLogin();
 
         localStorage.setItem('is_logged_in', 'true'); 
@@ -215,6 +245,37 @@ export function useAuthSession({ notify }) {
         setIsProcessing({ active: false, text: '' });
     }
   };
+
+  const verificarMfaDesarrollador = useCallback(async () => {
+    if (!mfaSetup?.factor?.id || !/^\d{6}$/.test(mfaCode)) {
+      setMfaError('Ingresa el código de 6 dígitos de Google Authenticator.');
+      return;
+    }
+    setIsProcessing({ active: true, text: 'Verificando segundo factor…' });
+    try {
+      const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: mfaSetup.factor.id });
+      if (challengeError) throw challengeError;
+      const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: mfaSetup.factor.id, challengeId: challenge.id, code: mfaCode });
+      if (verifyError) throw verifyError;
+      const userSession = mfaSetup.userSession;
+      limpiarProteccionLogin();
+      localStorage.setItem('is_logged_in', 'true');
+      localStorage.setItem('current_user', JSON.stringify(userSession));
+      registrarActividadLocal();
+      sincronizacionAbortRef.current = new AbortController();
+      setCurrentUser(userSession);
+      setIsAuthenticated(true);
+      setDependenciaActual(userSession.dependencia);
+      setMfaSetup(null);
+      setMfaCode('');
+      setMfaError('');
+      notify(`Bienvenido, ${userSession.nombre || userSession.username}`, 'success');
+    } catch {
+      setMfaError('Código incorrecto o vencido. Inténtalo nuevamente.');
+    } finally {
+      setIsProcessing({ active: false, text: '' });
+    }
+  }, [mfaCode, mfaSetup, notify]);
 
   // --- MANEJO DE INACTIVIDAD Y CIERRE AUTOMÁTICO DE SESIÓN (15 Minutos) ---
   // INACTIVITY_LIMIT_MS vive en constants/appConstants (Fase 0 del split).
@@ -333,6 +394,7 @@ const saveMantenimiento = async (data) => {
     versionApp,
     isMantenimientoModalOpen, setIsMantenimientoModalOpen, isSavingMant,
     mostrarLoginDev, setMostrarLoginDev, mantBypass,
-    handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef
+    handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef,
+    mfaSetup, mfaCode, setMfaCode, mfaError, verificarMfaDesarrollador
   };
 }

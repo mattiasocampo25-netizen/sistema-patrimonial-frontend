@@ -62,8 +62,8 @@ export default function LoginScreen({
       captchaWidgetId.current = window.turnstile.render(captchaRef.current, {
         sitekey: '0x4AAAAAAGfjGsExggIFOI0_',
         theme: darkMode ? 'dark' : 'light',
-        size: 'invisible',
-        appearance: 'interaction-only',
+        size: 'flexible',
+        appearance: 'always',
         callback: window.__sigepTurnstileSuccess,
         'expired-callback': window.__sigepTurnstileExpired,
         'error-callback': window.__sigepTurnstileError

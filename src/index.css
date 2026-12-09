@@ -618,6 +618,88 @@ select:-webkit-autofill:focus {
   .ui-button:active .ui-button-refresh-icon { animation: none; }
 }
 
+/* Login v3: acceso institucional centrado, claro y orientado a la tarea. */
+.login-experience {
+  position: relative;
+  display: block !important;
+  width: min(100%, 34rem) !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 88%, transparent) !important;
+  border-radius: 1.75rem !important;
+  background: var(--surface-1) !important;
+  box-shadow: 0 24px 70px rgba(8, 48, 58, .14), 0 3px 12px rgba(8, 48, 58, .06) !important;
+}
+
+.login-experience::before {
+  content: '';
+  display: block;
+  height: .42rem;
+  background: linear-gradient(90deg, #063f47 0%, #087f78 58%, #9bcfbd 100%);
+}
+
+.login-experience > aside { display: none !important; }
+.login-experience > section { min-height: 0 !important; background: transparent !important; }
+.login-experience > section > div:first-child {
+  display: flex !important;
+  padding: 2rem 2rem 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.login-experience > section > div:first-child > div:first-child {
+  height: 3.25rem !important;
+  width: 3.25rem !important;
+  border-radius: 1rem !important;
+  background: #e3f4ef !important;
+  box-shadow: inset 0 0 0 1px rgba(8,127,120,.12);
+}
+.login-experience > section > div:first-child span:first-of-type { color: #073d47 !important; }
+.login-experience > section > div:first-child span:last-of-type { color: #69828b !important; }
+.login-experience > section > div:nth-child(2) {
+  padding: 2rem 2rem 1.5rem !important;
+}
+.login-experience > section > div:nth-child(2) p:first-child {
+  color: #087f78 !important;
+  letter-spacing: .12em !important;
+}
+.login-experience > section > div:nth-child(2) h2 {
+  color: #12333b !important;
+  font-size: clamp(1.85rem, 4vw, 2.25rem) !important;
+  letter-spacing: -.045em !important;
+}
+.login-experience > section > div:nth-child(2) h2 + p { color: #6b8188 !important; }
+.login-experience form { gap: 1.15rem !important; }
+.login-experience form label { color: #526a72 !important; letter-spacing: .04em !important; }
+.login-experience form input:not([type='checkbox']) {
+  min-height: 3.35rem;
+  border-radius: .9rem !important;
+  border-color: #d9e5e4 !important;
+  background: #f8fbfa !important;
+  box-shadow: inset 0 1px 2px rgba(8,48,58,.025);
+}
+.login-experience form input:not([type='checkbox']):focus {
+  border-color: #087f78 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(8,127,120,.12) !important;
+}
+.login-experience form button[type='submit'] {
+  min-height: 3.35rem !important;
+  margin-top: .25rem;
+  border-radius: .9rem !important;
+  background: #087f78 !important;
+  box-shadow: 0 10px 20px rgba(8,127,120,.2) !important;
+  letter-spacing: .01em;
+}
+.login-experience form button[type='submit']:hover { background: #066d68 !important; }
+.login-experience .border-t { padding: 1rem 2rem 1.25rem !important; background: #fbfdfc !important; }
+
+@media (max-width: 520px) {
+  .login-experience { border-radius: 1.25rem !important; }
+  .login-experience > section > div:first-child { padding: 1.5rem 1.35rem 0 !important; }
+  .login-experience > section > div:nth-child(2) { padding: 1.5rem 1.35rem 1.1rem !important; }
+  .login-experience .border-t { padding: .9rem 1.35rem 1.1rem !important; }
+}
+
 /* ============================================================================
  * MODO IMPRESIÓN — Actas y fichas limpias para papel oficio (siempre activo)
  * ========================================================================== */

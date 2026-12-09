@@ -194,6 +194,18 @@ export function useRealtimeSync({
     try {
       if (!isSilent && guardaGen.vigente(turno)) setIsLoading(true);
 
+      // La bandera local puede existir unos instantes mientras Supabase todavía
+      // restaura la sesión persistida. No permitas que esa ventana dispare
+      // consultas con el rol `anon` y termine en un 401 de RLS.
+      const { data: { session } = {}, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !session?.access_token) {
+        if (guardaGen.vigente(turno)) {
+          notify('La sesión expiró. Vuelve a iniciar sesión.', 'warning');
+          handleLogout();
+        }
+        return;
+      }
+
     // --- 1. VALIDACIÓN DE ROL EN SERVIDOR ---
     if (currentUser?.username) {
         const { data: dbUser, error: userError } = await supabase

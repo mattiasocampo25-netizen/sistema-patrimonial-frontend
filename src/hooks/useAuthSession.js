@@ -200,10 +200,11 @@ export function useAuthSession({ notify }) {
         // primera etapa. El secreto nunca se guarda en el frontend: Supabase
         // lo administra y Google Authenticator solo genera los códigos.
         if (userSession.role === 'dev') {
-          const [{ data: aal }, { data: factors }] = await Promise.all([
+          const [{ data: aal, error: aalError }, { data: factors, error: factorsError }] = await Promise.all([
             supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
             supabase.auth.mfa.listFactors()
           ]);
+          if (aalError || factorsError) throw aalError || factorsError;
           const factor = factors?.totp?.find(item => item.status === 'verified');
           if (aal?.currentLevel !== 'aal2') {
             let factorPendiente = factor;
@@ -238,9 +239,14 @@ export function useAuthSession({ notify }) {
         setMostrarLoginDev(false); 
         
         notify(`Bienvenido, ${perfil.nombre} (${userSession.dependencia})`, "success"); 
-    } catch {
+    } catch (error) {
         setLoginError(true);
-        notify("Error al conectar con la base de datos", "error");
+        const detalle = String(error?.message || '').toLowerCase();
+        if (/mfa|factor|aal|multi.factor|authenticator|second factor/.test(detalle)) {
+          notify(`No se pudo activar la verificación del desarrollador: ${error.message}`, 'error');
+        } else {
+          notify("Error al conectar con la base de datos", "error");
+        }
     } finally {
         setIsProcessing({ active: false, text: '' });
     }

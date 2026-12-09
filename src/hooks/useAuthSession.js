@@ -11,7 +11,10 @@ import { clearOfflineQueue } from '../services/offlineSyncService';
 // showLogoutConfirm para no crear referencias circulares por orden de
 // declaración. Único parámetro: notify (addToast estable).
 export function useAuthSession({ notify }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => sesionMarcadaLocal());
+  // La marca local sirve para recuperar el perfil, pero no es prueba de una
+  // sesión vigente. Esperar la confirmación de Supabase evita que el motor de
+  // datos consulte las tablas con el rol `anon` durante el arranque.
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => leerUsuarioLocal());
   const vencimientoProcesadoRef = useRef(false);
 
@@ -89,6 +92,8 @@ export function useAuthSession({ notify }) {
         if (!vivo) return;
         setIsAuthenticated(false);
         setCurrentUser(null);
+      } else {
+        setIsAuthenticated(true);
       }
     });
     const { data: sub } = supabase.auth.onAuthStateChange((evento) => {

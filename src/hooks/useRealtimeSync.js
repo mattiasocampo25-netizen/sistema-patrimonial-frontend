@@ -465,6 +465,12 @@ export function useRealtimeSync({
       if (vencido && !isSilent && guardaGen.vigente(turno)) setDbError(true);
 
     } catch (error) { 
+        // El logout puede ocurrir mientras una carga ya estaba en vuelo. En
+        // ese caso Supabase responde 401 al cancelar la sesión; no es una
+        // falla de datos y no debe volver a mostrar el error crítico.
+        if (localStorage.getItem('is_logged_in') !== 'true' || !guardaGen.vigente(turno)) {
+          return;
+        }
         console.error("Error crítico de datos:", error);
         if (!isSilent && guardaGen.vigente(turno)) setDbError(true);
         

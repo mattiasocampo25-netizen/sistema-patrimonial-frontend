@@ -64,6 +64,8 @@ export function useAuditoria({
   const [kpisAud, setKpisAud] = useState({ total: 0, altas: 0, mods: 0, bajas: 0 });
   const [accionesUnicasAud, setAccionesUnicasAud] = useState([]);
   const [usuariosAud, setUsuariosAud] = useState([]);
+  const [monitorEventos, setMonitorEventos] = useState([]);
+  const [isLoadingMonitor, setIsLoadingMonitor] = useState(false);
   const auditoriaRequestRef = useRef(0);
   useEffect(() => {
     let guardado = {};
@@ -149,6 +151,17 @@ export function useAuditoria({
     } catch {}
     finally { if (requestId === auditoriaRequestRef.current) setIsLoadingAud(false); }
   }, [alcanceAud, dependenciaActual, searchAud, filtroAccionAud, filtroUsuarioAud, tipoEntidadAud, campoAud, desdeAud, hastaAud]);
+  const fetchMonitorEventos = useCallback(async () => {
+    setIsLoadingMonitor(true);
+    try {
+      const { data, error } = await supabase.from('auditoria')
+        .select('*')
+        .eq('tiporegistro', 'MONITOREO_ERROR')
+        .order('fecha', { ascending: false })
+        .limit(100);
+      if (!error) setMonitorEventos(data || []);
+    } catch {} finally { setIsLoadingMonitor(false); }
+  }, []);
   // dependenciaActual faltaba en las dependencias: al cambiar de dependencia la
   // vista de auditoría no volvía a consultar y seguía mostrando el libro de
   // eventos de la dependencia anterior. En una pantalla de auditoría eso es un
@@ -366,6 +379,7 @@ export function useAuditoria({
 
   return {
     auditoriaList, isLoadingAud, searchAud, setSearchAud,
+    monitorEventos, isLoadingMonitor, fetchMonitorEventos,
     filtroAccionAud, setFiltroAccionAud, filtroUsuarioAud, setFiltroUsuarioAud, tipoEntidadAud, setTipoEntidadAud, campoAud, setCampoAud, usuariosAud, desdeAud, setDesdeAud, hastaAud, setHastaAud,
     conteoCodigos, setConteoCodigos, conteoInput, setConteoInput,
     muestraN, setMuestraN, muestraUbicacion, setMuestraUbicacion,

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { supabase } from '../supabaseClient';
 import { normalizeStr } from '../utils/helpers';
 import FiltroCombo from '../components/FiltroCombo';
 import { Button, StatTile } from '../components/ui';
@@ -6,6 +7,7 @@ import { LIMITE_DB, LIMITE_STORAGE } from '../services/supabaseFreeTier';
 import { etiquetaAccionAuditoria, leerMensajeAuditoria, obtenerCambiosAuditoria, resumenAccionAuditoria, tituloEventoAuditoria, valorAuditoriaLegible } from '../utils/auditoriaPresentacion';
 import { csvRowsSafe } from '../utils/csvSafe.js';
 import ComponentesAuditCompare from '../components/audit/ComponentesAuditCompare.jsx';
+import { reportarErrorFrontend } from '../services/monitoring.js';
 
 // Vista de auditoría -solo admin- (extraída de App.jsx, Fase 5).
 export default function AuditoriaView({
@@ -27,6 +29,16 @@ export default function AuditoriaView({
 }) {
   const [eventoExpandido, setEventoExpandido] = useState(null);
   const [seccionAuditoria, setSeccionAuditoria] = useState('actividad');
+  const [monitorEventos, setMonitorEventos] = useState([]);
+  const [cargandoMonitor, setCargandoMonitor] = useState(false);
+  const cargarMonitor = async () => {
+    setCargandoMonitor(true);
+    try {
+      const { data, error } = await supabase.from('auditoria').select('*').eq('tiporegistro', 'MONITOREO_ERROR').order('fecha', { ascending: false }).limit(100);
+      if (!error) setMonitorEventos(data || []);
+    } catch {} finally { setCargandoMonitor(false); }
+  };
+  useEffect(() => { if (seccionAuditoria === 'monitor') void cargarMonitor(); }, [seccionAuditoria]);
   const [mostrarResumenActividad, setMostrarResumenActividad] = useState(false);
   const [filtrosAvanzadosAbiertos, setFiltrosAvanzadosAbiertos] = useState(false);
   const [hallazgoActivo, setHallazgoActivo] = useState('');
@@ -160,11 +172,12 @@ export default function AuditoriaView({
         </div>
       </section>
 
-      <nav className="audit-nav grid grid-cols-1 gap-2 rounded-panel border border-line bg-surface-1 p-2 shadow-card sm:grid-cols-3" role="tablist" aria-label="Secciones de auditoría">
+      <nav className="audit-nav grid grid-cols-1 gap-2 rounded-panel border border-line bg-surface-1 p-2 shadow-card sm:grid-cols-4" role="tablist" aria-label="Secciones de auditoría">
         {[
           { id: 'actividad', titulo: 'Actividad', descripcion: 'Historial de cambios', icono: 'fa-clock-rotate-left' },
           { id: 'calidad', titulo: 'Calidad de datos', descripcion: 'Alertas y recursos', icono: 'fa-shield-halved' },
           { id: 'conteo', titulo: 'Verificación física', descripcion: 'Conteo y muestreo', icono: 'fa-clipboard-check' },
+          { id: 'monitor', titulo: 'Errores del sistema', descripcion: 'Solo administradores', icono: 'fa-bug' },
         ].map(tab => (
           <button key={tab.id} type="button" role="tab" aria-selected={seccionAuditoria === tab.id} onClick={() => setSeccionAuditoria(tab.id)} className={`audit-tab flex min-h-[66px] items-center gap-2 rounded-control px-3 text-left transition sm:gap-3 sm:px-4 ${seccionAuditoria === tab.id ? 'bg-brand text-content-inverse shadow-md' : 'border border-transparent text-content-2 hover:border-line hover:bg-surface-2'}`}>
             <span className={`hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:flex ${seccionAuditoria === tab.id ? 'bg-content-inverse/15 text-content-inverse' : 'bg-brand-soft text-brand-text'}`}><i className={`fa-solid ${tab.icono}`} aria-hidden="true" /></span>
@@ -172,6 +185,16 @@ export default function AuditoriaView({
           </button>
         ))}
       </nav>
+
+      {seccionAuditoria === 'monitor' && <section className="overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4">
+          <div><h2 className="text-sm font-black text-content-1"><i className="fa-solid fa-bug mr-2 text-danger" aria-hidden="true" />Errores reportados por usuarios</h2><p className="mt-1 text-xs text-content-3">Eventos técnicos recopilados automáticamente. No incluye contraseñas ni tokens.</p></div>
+          <div className="flex gap-2"><button type="button" onClick={() => reportarErrorFrontend(new Error('Evento de prueba del monitor'), 'prueba_desarrollador')} className="rounded-control border border-amber-500/30 px-3 py-2 text-xs font-bold text-amber-700 hover:bg-amber-500/10">Probar monitor</button><button type="button" onClick={cargarMonitor} disabled={cargandoMonitor} className="rounded-control border border-line px-3 py-2 text-xs font-bold text-content-2 hover:bg-surface-2 disabled:opacity-50">{cargandoMonitor ? 'Actualizando…' : 'Actualizar'}</button></div>
+        </div>
+        {monitorEventos.length === 0 ? <div className="px-4 py-12 text-center text-sm text-content-3">No hay errores recopilados.</div> : <div className="divide-y divide-line">
+          {monitorEventos.map(evento => { let detalle = {}; try { detalle = JSON.parse(evento.mensaje || '{}'); } catch {} return <article key={evento.id} className="px-4 py-4 hover:bg-surface-2/40"><div className="flex flex-wrap items-center justify-between gap-2"><span className="rounded-full border border-danger/20 bg-danger/10 px-2 py-1 text-[10px] font-black uppercase text-danger">{evento.accion || 'ERROR_FRONTEND'}</span><time className="text-[11px] text-content-3">{evento.fecha ? new Date(evento.fecha).toLocaleString('es-PY') : 'Sin fecha'}</time></div><p className="mt-2 text-sm font-bold text-content-1">{evento.titulo || 'Error del frontend'}</p><p className="mt-1 break-words font-mono text-xs text-content-2">{detalle.detalle || evento.mensaje || 'Sin detalle'}</p><p className="mt-2 text-[11px] text-content-3">Ruta: {detalle.url || '—'} · Origen: {detalle.origen || 'frontend'}</p></article>; })}
+        </div>}
+      </section>}
 
       {seccionAuditoria === 'actividad' && <>
       <section className="overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-sm">

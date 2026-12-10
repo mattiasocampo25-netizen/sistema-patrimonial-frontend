@@ -14,14 +14,6 @@ const hashEvento = (evento) => [evento.contexto, evento.detalle, evento.url].joi
 
 async function informarAlDesarrollador(evento) {
   try {
-    const recientes = JSON.parse(sessionStorage.getItem(CLAVE_RECIENTES) || '{}');
-    const huella = hashEvento(evento);
-    const ahora = Date.now();
-    if (recientes[huella] && ahora - recientes[huella] < VENTANA_DEDUP_MS) return;
-    const activos = Object.fromEntries(Object.entries(recientes)
-      .filter(([, marca]) => ahora - marca < VENTANA_DEDUP_MS));
-    sessionStorage.setItem(CLAVE_RECIENTES, JSON.stringify({ ...activos, [huella]: ahora }));
-
     const { data: sesion } = await supabase.auth.getSession();
     if (!sesion?.session) return;
     const id = (typeof crypto !== 'undefined' && crypto.randomUUID)
@@ -52,7 +44,19 @@ async function informarAlDesarrollador(evento) {
 
 export function reportarErrorFrontend(error, contexto = 'app') {
   const evento = { tipo: 'error_frontend', contexto, detalle: detalleSeguro(error), fecha: new Date().toISOString(), url: window.location.pathname };
-  try { console.error('[SIGEP]', evento); } catch {}
+  let repetido = false;
+  try {
+    const recientes = JSON.parse(sessionStorage.getItem(CLAVE_RECIENTES) || '{}');
+    const huella = hashEvento(evento);
+    const ahora = Date.now();
+    repetido = Boolean(recientes[huella] && ahora - recientes[huella] < VENTANA_DEDUP_MS);
+    if (!repetido) sessionStorage.setItem(CLAVE_RECIENTES, JSON.stringify({ ...recientes, [huella]: ahora }));
+  } catch {}
+  if (repetido) return evento;
+  try {
+    const salida = contexto === 'prueba_desarrollador' ? console.info : console.error;
+    salida('[SIGEP monitor]', evento);
+  } catch {}
   try {
     const anteriores = JSON.parse(localStorage.getItem(CLAVE_EVENTOS) || '[]');
     localStorage.setItem(CLAVE_EVENTOS, JSON.stringify([...anteriores, evento].slice(-50)));

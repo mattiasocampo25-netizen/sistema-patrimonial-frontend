@@ -22,20 +22,33 @@ jobs:
 
       - name: Verificar página principal
         run: |
-          curl --fail --silent --show-error --location --max-time 20 https://sigep-inventario.vercel.app/ | grep -q 'id="root"'
+          set -euo pipefail
+          response="$(curl --fail --silent --show-error --location --max-time 20 --write-out '\n%{http_code} %{time_total}' https://sigep-inventario.vercel.app/)"
+          body="${response%$'\n'*}"
+          metrics="${response##*$'\n'}"
+          code="${metrics%% *}"
+          seconds="${metrics##* }"
+          test "$code" = "200"
+          echo "$body" | grep -q 'id="root"'
+          echo "Página principal HTTP $code en ${seconds}s"
+          awk "BEGIN { exit !($seconds < 8) }"
 
-      - name: Avisar por correo si falla
-        if: failure()
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: ${{ secrets.ALERT_SMTP_HOST }}
-          server_port: ${{ secrets.ALERT_SMTP_PORT || 587 }}
-          username: ${{ secrets.ALERT_SMTP_USER }}
-          password: ${{ secrets.ALERT_SMTP_PASSWORD }}
-          subject: 'Alerta SIGEP UNP: producción no responde'
-          to: ${{ secrets.ALERT_EMAIL_TO }}
-          from: ${{ secrets.ALERT_EMAIL_FROM || secrets.ALERT_SMTP_USER }}
-          body: 'La verificación automática de SIGEP UNP falló. Revisar el workflow Salud SIGEP UNP en GitHub Actions.'
+      - name: Verificar recursos críticos
+        run: |
+          set -euo pipefail
+          for resource in /health.json /manifest.webmanifest; do
+            curl --fail --silent --show-error --location --max-time 20 \
+              --header 'Cache-Control: no-cache' "https://sigep-inventario.vercel.app${resource}" >/dev/null
+          done
+          echo "Recursos críticos disponibles"
+
+      - name: Verificar Supabase publicado (si está configurado)
+        if: ${{ vars.SUPABASE_HEALTH_URL != '' }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 20 \
+            "${{ vars.SUPABASE_HEALTH_URL }}" >/dev/null
+          echo "Endpoint de Supabase disponible"
 
   quality:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -60,3 +73,27 @@ jobs:
             ! -name 'modulos.smoke.test.mjs' \
             -print0 | xargs -0 node --test --test-force-exit
       - run: npm run build
+
+  notify-failure:
+    if: ${{ always() && (needs.production-health.result == 'failure' || needs.quality.result == 'failure') }}
+    needs: [production-health, quality]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar alerta consolidada
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.ALERT_SMTP_HOST }}
+          server_port: ${{ secrets.ALERT_SMTP_PORT || 587 }}
+          username: ${{ secrets.ALERT_SMTP_USER }}
+          password: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          subject: 'Alerta SIGEP UNP: revisión requerida'
+          to: ${{ secrets.ALERT_EMAIL_TO }}
+          from: ${{ secrets.ALERT_EMAIL_FROM || secrets.ALERT_SMTP_USER }}
+          body: |
+            La vigilancia automática de SIGEP UNP detectó un fallo.
+
+            Producción: ${{ needs.production-health.result }}
+            Calidad: ${{ needs.quality.result }}
+
+            Revisar detalles en GitHub Actions:
+            https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}

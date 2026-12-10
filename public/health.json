@@ -1,0 +1,6 @@
+{
+  "service": "sigep-inventario",
+  "status": "ok",
+  "checks": ["frontend", "vercel", "supabase-client"],
+  "updated": "build-time"
+}

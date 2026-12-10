@@ -1,0 +1,53 @@
+name: Salud SIGEP UNP
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+  push:
+    branches: [main, master]
+
+jobs:
+  production-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verificar disponibilidad de producción
+        id: health
+        run: |
+          set -euo pipefail
+          body="$(curl --fail --silent --show-error --location --max-time 20 https://sigep-inventario.vercel.app/health.json)"
+          echo "$body" | grep -q '"status": "ok"'
+          echo "Producción responde correctamente"
+
+      - name: Verificar página principal
+        run: |
+          curl --fail --silent --show-error --location --max-time 20 https://sigep-inventario.vercel.app/ | grep -q 'id="root"'
+
+      - name: Avisar por correo si falla
+        if: failure()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.ALERT_SMTP_HOST }}
+          server_port: ${{ secrets.ALERT_SMTP_PORT || 587 }}
+          username: ${{ secrets.ALERT_SMTP_USER }}
+          password: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          subject: 'Alerta SIGEP UNP: producción no responde'
+          to: ${{ secrets.ALERT_EMAIL_TO }}
+          from: ${{ secrets.ALERT_EMAIL_FROM || secrets.ALERT_SMTP_USER }}
+          body: 'La verificación automática de SIGEP UNP falló. Revisar el workflow Salud SIGEP UNP en GitHub Actions.'
+
+  quality:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

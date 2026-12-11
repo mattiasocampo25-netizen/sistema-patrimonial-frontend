@@ -101,7 +101,7 @@ export default function AnunciosView({
         <h3 className="mb-4 flex items-center gap-2 text-sm font-bold tracking-tight text-content-1 dark:text-white">
           <i className="fa-solid fa-paper-plane text-brand-text"></i> Nuevo anuncio
         </h3>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.35fr)] lg:items-start">
+        <div className="announcement-compose-fields grid max-w-none gap-3 lg:grid-cols-[minmax(280px,.72fr)_minmax(0,1.28fr)]">
           <Field label="Título" requerido>
             <Input
               type="text" value={titulo} onChange={(e) => { setTitulo(e.target.value); try { localStorage.setItem('anuncio_borrador_titulo', e.target.value); } catch {} }} maxLength={120}
@@ -110,12 +110,12 @@ export default function AnunciosView({
           </Field>
           <Field label="Mensaje" requerido hint={`${mensaje.length}/1000 caracteres`}>
             <Textarea
-              rows={3} value={mensaje} onChange={(e) => { setMensaje(e.target.value); try { localStorage.setItem('anuncio_borrador_mensaje', e.target.value); } catch {} }} maxLength={1000}
+              rows={4} wrap="soft" value={mensaje} onChange={(e) => { setMensaje(e.target.value); try { localStorage.setItem('anuncio_borrador_mensaje', e.target.value); } catch {} }} maxLength={1000}
               placeholder="Detalle del aviso que verán en la campana de notificaciones..." className="min-h-[86px] resize-y"
             />
           </Field>
         </div>
-        <div className="mt-5 space-y-2.5">
+        <div className="announcement-recipient mt-4 max-w-none space-y-2.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               type="button" onClick={() => setDestino('TODOS')}
@@ -144,7 +144,8 @@ export default function AnunciosView({
             </div>
           )}
         </div>
-        <div className="flex justify-end pt-3">
+        <div className="announcement-compose-actions flex max-w-none flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-4">
+          <p className="text-xs text-content-3">El aviso se mostrará en la campana de notificaciones de los destinatarios.</p>
           <Button variante="primary" tamano="lg" icono={enviando ? undefined : 'fa-paper-plane'} cargando={enviando} disabled={!puedeEnviar || enviando} onClick={handleEnviar}>
             {enviando ? 'Enviando…' : `Enviar a ${cantDest} usuario${cantDest === 1 ? '' : 's'}`}
           </Button>

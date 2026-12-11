@@ -125,7 +125,7 @@ export default function MantenimientoModal({ isOpen, onClose, initial, onSave, i
             type="button"
             onClick={() => onSave({ en_mantenimiento: activo, titulo: titulo.trim(), mensaje: mensaje.trim(), mejoras: mejoras.split('\n').map(s => s.trim()).filter(Boolean) })}
             disabled={isSaving || (activo && (!titulo.trim() || !mensaje.trim()))}
-            className="h-10 px-5 rounded-control bg-zinc-900 dark:bg-surface-1 text-white dark:text-content-1 font-bold text-[13px] hover:bg-zinc-700 dark:hover:bg-surface-3 motion cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
+            className="h-10 px-5 rounded-control bg-brand text-white font-bold text-[13px] hover:bg-brand-strong motion cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
           >
             {isSaving ? 'Guardando…' : activo ? 'Activar y publicar aviso' : 'Guardar y publicar aviso'}
           </button>

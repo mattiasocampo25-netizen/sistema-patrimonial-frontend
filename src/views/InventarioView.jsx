@@ -66,7 +66,7 @@ function ComponentesInventario({ bien, compacto = false }) {
 function ResumenObservacion({ bien, onClick }) {
   const texto = String(bien?.observaciones || '').trim();
   if (!texto) return null;
-  return <button type="button" onClick={onClick} aria-label={`Leer observación del bien ${bien.rotulo || ''}`} className="mt-2 block w-full rounded-lg border border-amber-300/80 bg-amber-50/80 p-2.5 text-left transition hover:border-amber-400 hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-amber-400/25 dark:bg-amber-400/5 dark:hover:bg-amber-400/10">
+  return <button type="button" onClick={onClick} aria-label={`Leer observación del bien ${bien.rotulo || ''}`} className="inventory-observation-summary mt-2 block w-full rounded-lg border border-amber-300/80 bg-amber-50/80 p-2.5 text-left transition hover:border-amber-400 hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-amber-400/25 dark:bg-amber-400/5 dark:hover:bg-amber-400/10">
     <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wide text-amber-800 dark:text-amber-200"><i className="fa-solid fa-triangle-exclamation" aria-hidden="true" />Observación</span>
     <span className="mt-1 block line-clamp-2 whitespace-pre-wrap break-words text-[11px] leading-relaxed text-content-2">{texto}</span>
     <span className="mt-1 block text-right text-[9px] font-bold text-amber-800 dark:text-amber-200">Leer nota completa <i className="fa-solid fa-arrow-up-right-from-square ml-1" aria-hidden="true" /></span>
@@ -329,7 +329,7 @@ export default function InventarioView({
   );
   const hayFiltroActivo = chips.length > 0;
   return (
-<div className="inventory-view inventory-stagger min-w-0 space-y-2.5 pb-6 font-sans text-content-1 dark:text-content-1">
+<div className="inventory-view inventory-workspace inventory-stagger min-w-0 space-y-4 pb-8 font-sans text-content-1 dark:text-content-1">
 
   {/* 1. ENCABEZADO Y ACCIONES PRINCIPALES */}
   <Card className="relative z-10 overflow-visible border-brand/15 p-0 shadow-panel">
@@ -397,7 +397,7 @@ export default function InventarioView({
       </div>
 
       </Toolbar>
-      {mostrarImportExport && <div id="inventory-export-options" className="mt-3 max-h-[min(24rem,calc(100dvh-14rem))] overflow-y-auto custom-scrollbar grid grid-cols-1 gap-2 border-t border-white/10 pt-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
+      {mostrarImportExport && <div id="inventory-export-options" className="max-h-[min(24rem,calc(100dvh-14rem))] overflow-y-auto custom-scrollbar grid grid-cols-1 gap-2" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
         <button type="button" onClick={handleDownloadTemplateCSV} className={exportOptionClass}>Plantilla CSV</button>
         {isAdmin && <button type="button" onClick={() => fileInputRef.current?.click()} className={exportOptionClass}>Importar CSV</button>}
         <button type="button" onClick={() => handleExportInventarioExcel()} className={exportOptionClass}>Exportar Excel</button>
@@ -1010,14 +1010,14 @@ export default function InventarioView({
 
                                     {cols.qr && (<button
                                       type="button"
-                                      onClick={() => { setQrTargetBien(item); setIsBulkQR(false); setIsQRModalOpen(true); }}
-                                      title={item.hasQR ? "Ver / Descargar Código QR" : "Generar Código QR"}
+                                      onClick={() => item.hasQR ? (() => { setQrTargetBien(item); setIsBulkQR(false); setIsQRModalOpen(true); })() : onQRLoteSeleccion?.(item)}
+                                      title={item.hasQR ? "Ver / Descargar Código QR" : "Marcar bien con QR"}
                                       className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1 min-w-[76px] rounded-control text-[11px] font-semibold border transition-all cursor-pointer active:scale-95 ${ item.hasQR ? 'bg-brand text-content-inverse border-brand shadow-xs hover:bg-brand-hover' : 'bg-surface-3 dark:bg-surface-3/50 text-content-3 border-line hover:border-brand/40' }`}
                                     >
                                       <i className="fa-solid fa-qrcode text-[10px]"></i>
-                                      <span>{item.hasQR ? 'Con QR' : 'Sin QR'}</span>
+                                      <span>{item.hasQR ? 'Con QR' : 'Marcar QR'}</span>
                                     </button>)}
-                                    <button type="button" onClick={() => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1)} title="Imprimir QR directo" className="inline-flex items-center justify-center gap-1.5 rounded-control border border-brand/30 bg-brand-soft px-2.5 py-1 text-[11px] font-semibold text-brand-text transition-all hover:border-brand hover:bg-brand-soft/80 active:scale-95"><i className="fa-solid fa-print text-[10px]"></i><span>Imprimir QR directo</span></button>
+                                    <button type="button" onClick={() => imprimirQRDirecto(item, DEFAULT_BROTHER_TEMPLATE_PATH, 1)} title="Imprimir QR directo" className="inventory-print-qr-inline inline-flex items-center justify-center gap-1.5 rounded-control border border-brand/30 bg-brand-soft px-2.5 py-1 text-[11px] font-semibold text-brand-text transition-all hover:border-brand hover:bg-brand-soft/80 active:scale-95"><i className="fa-solid fa-print text-[10px]"></i><span>Imprimir QR directo</span></button>
                                   </div>
                                 </TD>
 
@@ -1156,7 +1156,7 @@ export default function InventarioView({
               <div className="whitespace-pre-wrap break-words">{observacionAbierta.texto}</div>
             </div>
             {(observacionAbierta.usuario || fechaHoraLegible(observacionAbierta.fecha)) && <p className="border-t border-line px-5 py-2.5 text-[10px] text-content-3 sm:px-6">{observacionAbierta.usuario ? `Último cambio del registro: ${observacionAbierta.usuario}` : ''}{fechaHoraLegible(observacionAbierta.fecha) ? `${observacionAbierta.usuario ? ' · ' : ''}${fechaHoraLegible(observacionAbierta.fecha)}` : ''}</p>}
-            <footer className="flex justify-end border-t border-line bg-surface-2 px-5 py-3 sm:px-6">
+            <footer className="inventory-observation-modal-footer flex justify-end border-t border-line bg-surface-2 px-5 py-3 sm:px-6">
               <Button variante="primary" tamano="md" onClick={() => setObservacionAbierta(null)}>Cerrar</Button>
             </footer>
           </section>

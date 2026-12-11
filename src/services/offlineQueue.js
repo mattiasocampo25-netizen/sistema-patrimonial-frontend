@@ -65,6 +65,7 @@ export const encolarAccion = (cola, accion, ahora) => {
 export const procesarCola = async (cola, enviar) => {
   const exitosas = [];
   const fallidas = [];
+  const conflictos = [];
   const desconocidas = [];
 
   for (const item of (cola || [])) {
@@ -76,7 +77,11 @@ export const procesarCola = async (cola, enviar) => {
     }
     try {
       const res = await enviar(item);
-      if (res && res.error) fallidas.push(item);
+      if (res && res.error) {
+        const status = Number(res.error.status || res.error.code);
+        if (status === 409 || status === 412) conflictos.push(item);
+        fallidas.push(item);
+      }
       else exitosas.push(item.clave);
     } catch {
       // Error de red real: se conserva para el próximo intento.
@@ -87,6 +92,7 @@ export const procesarCola = async (cola, enviar) => {
   return {
     exitosas,
     fallidas,
+    conflictos,
     desconocidas,
     procesadas: exitosas.length + fallidas.length + desconocidas.length
   };

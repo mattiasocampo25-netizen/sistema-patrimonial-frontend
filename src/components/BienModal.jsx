@@ -191,6 +191,7 @@ export default function BienModal({
     const [descTexto, setDescTexto] = useState(bienEditing?.descripcion || '');
     const bienesParecidos = useMemo(() => detectarBienesSimilares({ descripcion: descTexto }, sugerenciasBienes, bienEditing?.id), [descTexto, sugerenciasBienes, bienEditing?.id]);
     const [showDescDropdown, setShowDescDropdown] = useState(false);
+  const [similarAvisoOculto, setSimilarAvisoOculto] = useState(false);
     const descDropdownRef = useRef(null);
     const sugerenciasDesc = useMemo(() => {
         const q = normalizeStr(descTexto);
@@ -528,7 +529,7 @@ export default function BienModal({
                           required
                           rows={2}
                           defaultValue={defecto('descripcion', bienEditing?.descripcion)}
-                          onChange={(e) => { setDescTexto(e.target.value); setShowDescDropdown(true); }}
+                          onChange={(e) => { setDescTexto(e.target.value); setSimilarAvisoOculto(false); setShowDescDropdown(true); }}
                           onFocus={() => { if (normalizeStr(descTexto).length >= 3) setShowDescDropdown(true); }}
                           className={`${STYLES.input} resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
                           placeholder="Escribe y elige una descripción similar para autocompletar..."
@@ -551,9 +552,10 @@ export default function BienModal({
                             ))}
                           </div>
                         )}
-                        {bienesParecidos.length > 0 && (
-                          <div role="status" className="mt-2 rounded-control border border-warn/25 bg-warn-soft px-3 py-1.5 text-[11px] text-warn">
-                            <p className="font-bold"><i className="fa-solid fa-copy mr-1.5" aria-hidden="true" />Posible registro similar: <span className="font-mono">{bienesParecidos[0]?.bien?.rotulo || 'S/R'}</span></p>
+                        {bienesParecidos.length > 0 && !similarAvisoOculto && (
+                          <div role="status" className="bien-similar-notice mt-2 flex items-center gap-2 rounded-lg border border-warn/20 bg-warn-soft/60 px-2.5 py-1.5 text-[11px] text-warn">
+                            <p className="min-w-0 flex-1 truncate"><i className="fa-solid fa-copy mr-1.5" aria-hidden="true" />Registro parecido: <span className="font-mono">{bienesParecidos[0]?.bien?.rotulo || 'S/R'}</span></p>
+                            <button type="button" onClick={() => setSimilarAvisoOculto(true)} className="shrink-0 rounded px-1.5 py-1 text-[10px] font-bold text-warn hover:bg-warn/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Ignorar</button>
                           </div>
                         )}
                       </div>
@@ -663,11 +665,11 @@ export default function BienModal({
                       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
                         <div>
                           <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">C.I. del custodio</label>
-                          <input name="funcionarioDoc" defaultValue={defecto('funcionarioDoc', bienEditing?.funcionarioDoc)} readOnly className={`${STYLES.input} tabular-nums bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Auto" />
+                          <input name="funcionarioDoc" title={defecto('funcionarioDoc', bienEditing?.funcionarioDoc) || 'Se completa automáticamente'} defaultValue={defecto('funcionarioDoc', bienEditing?.funcionarioDoc)} readOnly className={`${STYLES.input} bien-readonly-field tabular-nums bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Auto" />
                         </div>
                         <div>
                           <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Cargo Funcional</label>
-                          <input name="funcionarioCargo" defaultValue={defecto('funcionarioCargo', bienEditing?.funcionarioCargo)} readOnly className={`${STYLES.input} bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Auto" />
+                          <input name="funcionarioCargo" title={defecto('funcionarioCargo', bienEditing?.funcionarioCargo) || 'Se completa automáticamente'} defaultValue={defecto('funcionarioCargo', bienEditing?.funcionarioCargo)} readOnly className={`${STYLES.input} bien-readonly-field bg-surface-3 dark:bg-surface-1/80 text-content-3 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`} placeholder="Auto" />
                         </div>
                         <div className="relative" ref={ubicacionDropdownRef}>
                           <label className="block text-[10px] font-bold uppercase tracking-wider text-content-3 mb-1">Ubicación Operativa</label>
@@ -679,7 +681,8 @@ export default function BienModal({
                               setShowUbicacionDropdown(true);
                             }}
                             onFocus={() => setShowUbicacionDropdown(true)}
-                            className={`${STYLES.input} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+                            title={ubicacionTexto || 'Escribí o seleccioná una ubicación operativa'}
+                            className={`${STYLES.input} bien-location-field focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
                             placeholder="Oficina / Sala..."
                             autoComplete="off"
                           />

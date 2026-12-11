@@ -87,6 +87,7 @@ export default function FuncionarioModal({ isOpen, onClose, funcionarioToEdit, s
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <label className="block text-[11px] font-bold text-content-3 dark:text-content-3 uppercase tracking-wider">Dependencia</label>
+                                <div className="min-w-0 [&>div]:min-w-0">
                                 <FiltroCombo
                                     name="dependencia"
                                     valor={dependenciaSeleccionada}
@@ -96,6 +97,7 @@ export default function FuncionarioModal({ isOpen, onClose, funcionarioToEdit, s
                                     etiquetaTodos="Seleccionar dependencia"
                                     required
                                 />
+                                </div>
                             </div>
                             <div className="space-y-2">
                                 <label className="block text-[11px] font-bold text-content-3 dark:text-content-3 uppercase tracking-wider">Ubicación asignada</label>
@@ -124,7 +126,7 @@ export default function FuncionarioModal({ isOpen, onClose, funcionarioToEdit, s
 
                     <div className="flex justify-end gap-2 px-6 py-4 border-t border-line dark:border-zinc-800/80 shrink-0 z-10">
                         <button type="button" onClick={onClose} className="inline-flex items-center justify-center h-10 px-4 rounded-control text-[13px] font-semibold text-content-2 dark:text-content-3 hover:bg-surface-3 dark:hover:bg-surface-1/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Cancelar</button>
-                        <button type="submit" className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-control bg-zinc-900 dark:bg-surface-1 text-white dark:text-content-1 font-bold text-[13px] hover:bg-zinc-800 dark:hover:bg-surface-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50">
+                        <button type="submit" className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-control bg-brand text-white font-bold text-[13px] hover:bg-brand-strong transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50">
                             <i className="fa-solid fa-floppy-disk text-xs"></i> Guardar Cambios
                         </button>
                     </div>

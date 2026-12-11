@@ -63,6 +63,33 @@ export default function UsuariosView({
         <div className="flex items-center gap-3.5 rounded-panel border border-line bg-surface-1 p-4 shadow-card"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"><i className="fa-solid fa-user" aria-hidden="true" /></span><span className="min-w-0"><span className="block text-[11px] font-bold uppercase tracking-wider text-content-3">Usuarios operativos</span><strong className="mt-0.5 block text-2xl font-black tabular-nums text-content-1">{totalFuncionarios.toLocaleString('es-PY')}</strong></span></div>
       </section>
 
+      <details className="users-guide group rounded-panel border border-line bg-surface-1 shadow-card">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-sm font-semibold text-content-1 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:px-5">
+          <span className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-text" aria-hidden="true"><i className="fa-solid fa-book-open" /></span>
+            <span><span className="block">Manual de cuentas y acceso</span><span className="mt-0.5 block text-xs font-normal text-content-3">Cómo vincular un perfil con su correo de autenticación</span></span>
+          </span>
+          <i className="fa-solid fa-chevron-down shrink-0 text-xs text-content-3 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="grid gap-4 border-t border-line px-4 py-4 text-sm text-content-2 sm:grid-cols-3 sm:px-5">
+          <section>
+            <h2 className="font-bold text-content-1">1. Identidad</h2>
+            <p className="mt-1.5 leading-relaxed">El <strong>usuario interno</strong> identifica el perfil y el correo de Auth identifica la cuenta de acceso. Ambos deben pertenecer a la misma persona.</p>
+          </section>
+          <section>
+            <h2 className="font-bold text-content-1">2. Cambio de contraseña</h2>
+            <p className="mt-1.5 leading-relaxed">La contraseña se administra en Supabase Auth. El administrador no debe crearla ni guardarla en esta tabla: el usuario la define desde el enlace de recuperación.</p>
+          </section>
+          <section>
+            <h2 className="font-bold text-content-1">3. Si aparece un error</h2>
+            <p className="mt-1.5 leading-relaxed">Verificá que el perfil exista y que su correo Auth esté asociado. No crees otro usuario ni borres la cuenta; corregí el vínculo y pedí un nuevo enlace.</p>
+          </section>
+        </div>
+        <div className="border-t border-line bg-surface-2/60 px-4 py-3 text-xs text-content-3 sm:px-5">
+          <strong className="text-content-2">Regla de seguridad:</strong> nunca cargues contraseñas en “Gestión de Usuarios”. Solo se gestionan nombre, rol, dependencia y la asociación con la cuenta Auth.
+        </div>
+      </details>
+
       {isLoading ? (
         /* Durante la carga inicial se muestra el esqueleto en vez del estado
            vacío: "Sin usuarios registrados" era falso mientras los datos

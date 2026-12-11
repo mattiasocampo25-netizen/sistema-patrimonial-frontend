@@ -3,7 +3,13 @@ import { APP_VERSION } from './helpers.js';
 
 // Un fallo de una versión anterior no debe impedir el único reintento de la
 // versión recién desplegada en la misma pestaña.
-const CLAVE_REINTENTO = `chunk_reintentado_${APP_VERSION}`;
+// El mismo número de versión de producto puede tener varios deploys. Usar el
+// src del bundle actual evita que un reintento fallido de un deploy anterior
+// bloquee la recuperación del siguiente.
+const BUNDLE_ACTUAL = typeof document !== 'undefined'
+  ? document.querySelector('script[type="module"][src]')?.getAttribute('src') || 'bundle-desconocido'
+  : 'bundle-desconocido';
+export const CLAVE_REINTENTO = `chunk_reintentado_${APP_VERSION}_${BUNDLE_ACTUAL}`;
 
 /**
  * Importa un módulo con auto-recuperación: si el chunk falla (deploy

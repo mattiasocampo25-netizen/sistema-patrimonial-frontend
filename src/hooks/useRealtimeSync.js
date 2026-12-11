@@ -294,7 +294,13 @@ export function useRealtimeSync({
     // cumplia en cada primera carga: la descarga se abortaba y el inventario
     // quedaba vacio. 45 s para la carga completa, 20 s para el delta.
     const margenMs = isSilent ? 20000 : 45000;
-    timeoutId = setTimeout(() => { vencido = true; }, margenMs);
+    timeoutId = setTimeout(() => {
+      vencido = true;
+      // Una consulta colgada no puede mantener el indicador de sincronización
+      // indefinidamente. Se cancela el turno actual y se conserva la caché
+      // local disponible; el siguiente intento podrá reanudarlo.
+      if (!signal.aborted) controller.abort();
+    }, margenMs);
     // "Esta carga ya no vale" (arranco otra mas nueva): ahi si no se escribe.
     // "Esta carga tardo demasiado": se avisa, pero los datos que llegaron bien
     // se usan. Antes las dos cosas eran la misma y se perdian datos ya
@@ -881,6 +887,7 @@ export function useRealtimeSync({
 
   // xÓ Escuchador de estado de red (Offline / Online)
   const [colaOffline, setColaOffline] = useState(0);
+  const [conflictosOffline, setConflictosOffline] = useState([]);
   const [estaSincronizandoOffline, setEstaSincronizandoOffline] = useState(false);
   const sincronizacionColaRef = useRef(false);
   const reintentarSincronizacion = useCallback(async () => {
@@ -890,6 +897,7 @@ export function useRealtimeSync({
     try {
       const resumen = await processOfflineQueue((resultado) => {
         setColaOffline(resultado.pendientes);
+        setConflictosOffline(resultado.conflictosDetalle || []);
         if (resultado.exitosas > 0) {
           notify(`Se sincronizaron ${resultado.exitosas} cambios guardados en este dispositivo.`, 'success');
           fetchData(true);
@@ -919,6 +927,7 @@ export function useRealtimeSync({
       await processOfflineQueue((resumen) => {
         if (!vigente) return;
         setColaOffline(resumen.pendientes);
+        setConflictosOffline(resumen.conflictosDetalle || []);
         if (resumen.exitosas > 0) {
           notify(`Se sincronizaron ${resumen.exitosas} cambios guardados en este dispositivo.`, 'success');
           fetchData(true);
@@ -933,11 +942,16 @@ export function useRealtimeSync({
         if (vigente) setEstaSincronizandoOffline(false);
       }
     };
-    const handleOnline = () => {
+    const handleOnline = async () => {
       setIsOnline(true);
       // Al volver la conexión se intenta de inmediato; los siguientes intentos
       // usan espera creciente para no insistir contra Supabase si sigue caído.
-      sincronizarColaPendiente(true, true);
+      const pendientes = await getOfflineQueueLength();
+      if (pendientes > 0) sincronizarColaPendiente(true, true);
+      else {
+        setColaOffline(0);
+        setEstaSincronizandoOffline(false);
+      }
     };
 
     const handleOffline = () => {
@@ -977,7 +991,7 @@ export function useRealtimeSync({
   // competing sobre la misma caché de IndexedDB.
 
   return {
-    isOnline, colaOffline, estaSincronizandoOffline, reintentarSincronizacion, notificaciones, setNotificaciones,
+    isOnline, colaOffline, conflictosOffline, estaSincronizandoOffline, reintentarSincronizacion, notificaciones, setNotificaciones,
     historialAnuncios, setHistorialAnuncios, isLoadingHistorialAnuncios, ultimoSyncBienes, isLoadingDocumentos,
     fetchData, cargarNotificaciones, sondearNotificaciones, fusionarNotificacion,
     markAsRead, markAllAsRead, misNotificaciones, unreadCount

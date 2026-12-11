@@ -150,7 +150,7 @@ export default function DashboardView({
     : 0;
 
   return (
-    <div className="dashboard-stagger w-full max-w-[1680px] space-y-3 pb-2">
+    <div className="dashboard-stagger dashboard-redesign w-full max-w-[1680px] space-y-3 pb-2">
       <header className="flex flex-col justify-between gap-3 border-b border-line pb-3 sm:flex-row sm:items-end">
         <div className="min-w-0">
           <div className="mb-3 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-text">
@@ -158,7 +158,7 @@ export default function DashboardView({
             Centro de control patrimonial
           </div>
           <h1 className="font-display text-2xl font-black tracking-tight text-content-1 sm:truncate sm:text-3xl lg:text-4xl">
-            {saludoBienvenida}, {currentUser?.nombre || 'Usuario'}
+            {saludoBienvenida}, {currentUser?.nombre || 'Usuario'}!
           </h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-content-2">
             <span className="font-semibold text-content-1">{dependenciaActual}</span>

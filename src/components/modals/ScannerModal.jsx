@@ -2,13 +2,30 @@
 import Dialogo from '../ui/Dialogo';
 import React from 'react';
 
-export default function ScannerModal({ isOpen, onClose, modoConteo, conteoActual, modoCampo, setModoCampo, STYLES }) {
+export default function ScannerModal({ isOpen, onClose, modoConteo, conteoActual, modoCampo, setModoCampo, onDecoded, STYLES }) {
     if (!isOpen) return null;
 
     const alternarModoCampo = () => {
       const v = !modoCampo;
       setModoCampo(v);
       try { localStorage.setItem('qr_modo_campo', v ? '1' : '0'); } catch {}
+    };
+
+    const leerImagen = async (event) => {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const lector = window.html5QrCode;
+      if (!lector?.scanFile) {
+        window.alert('El lector QR todavía no está listo. Intenta nuevamente.');
+        return;
+      }
+      try {
+        const resultado = await lector.scanFile(file, true);
+        (onDecoded || window.__sigepScanSuccess)?.(resultado);
+      } catch {
+        window.alert('No se encontró un código QR legible en la imagen.');
+      }
     };
 
     return (
@@ -46,6 +63,11 @@ export default function ScannerModal({ isOpen, onClose, modoConteo, conteoActual
             <div className="p-6 bg-black flex flex-col items-center justify-center relative">
                 <div id="reader" className="w-full rounded-card overflow-hidden"></div>
                 <p className="text-xs text-content-3 mt-4 text-center">Enfoque el código QR de la etiqueta patrimonial dentro del recuadro.</p>
+                <label className="mt-4 inline-flex h-10 items-center gap-2 rounded-control border border-white/20 px-4 text-xs font-bold text-white cursor-pointer hover:bg-white/10 focus-within:ring-2 focus-within:ring-brand">
+                  <i className="fa-solid fa-image" aria-hidden="true" />
+                  Leer QR desde imagen
+                  <input type="file" accept="image/*" className="sr-only" onChange={leerImagen} />
+                </label>
             </div>
 
             <div className={STYLES.modalFooter}>

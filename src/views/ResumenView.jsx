@@ -46,9 +46,15 @@ export default function ResumenView({
     { etiqueta: 'Pendientes de QR', valor: formatNumber(stats.withoutQR), icono: 'fa-qrcode', tono: 'text-amber-700 bg-amber-50 dark:text-amber-300 dark:bg-amber-950/40', accion: () => irInventario(() => setFiltroQR?.('NO')) },
     { etiqueta: 'Sin acta FC-10', valor: formatNumber(stats.withoutFc10), icono: 'fa-file-signature', tono: 'text-orange-700 bg-orange-50 dark:text-orange-300 dark:bg-orange-950/40', accion: () => irInventario(() => setFiltroFC10?.('NO')) }
   ];
+  const movimientosActuales = Number(timeStats.asigCurrentMonth || 0);
+  const movimientosPrevios = Number(timeStats.asigPreviousMonth || 0);
+  const variacionMovimientos = movimientosActuales - movimientosPrevios;
+  const estadoBueno = Number(estados.bueno || 0);
+  const estadoRegular = Number(estados.regular || 0);
+  const estadoAtencion = Number(estados.malo || 0);
 
   return (
-    <div className="module-screen space-y-4 pb-6">
+    <div className="module-screen resumen-redesign space-y-4 pb-6">
       <section className="summary-hero rounded-panel border border-line bg-surface-1 p-5 shadow-card sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="min-w-0 flex-1">
@@ -120,6 +126,19 @@ export default function ResumenView({
               </div>;
             })}
             {Object.keys(estados).length === 0 && <p className="py-6 text-center text-xs text-content-3">No hay estados de conservación registrados.</p>}
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-3 border-t border-line pt-5 sm:grid-cols-2">
+            <div className="rounded-xl bg-surface-2/70 p-3">
+              <span className="block text-[10px] font-bold uppercase tracking-wide text-content-3">Lectura rápida</span>
+              <p className="mt-1 text-xs font-semibold leading-relaxed text-content-2">
+                {estadoBueno >= estadoRegular + estadoAtencion ? 'La mayor parte del inventario está en buen estado.' : 'Hay una concentración relevante de bienes para revisar.'}
+              </p>
+            </div>
+            <div className="rounded-xl bg-surface-2/70 p-3">
+              <span className="block text-[10px] font-bold uppercase tracking-wide text-content-3">Total evaluado</span>
+              <strong className="mt-1 block text-lg font-black tabular-nums text-content-1">{formatNumber(estadoBueno + estadoRegular + estadoAtencion)}</strong>
+              <span className="text-[10px] text-content-3">bienes con estado registrado</span>
+            </div>
           </div>
         </Card>
       </section>
@@ -206,6 +225,16 @@ export default function ResumenView({
               <span className="mt-2 block text-2xl font-black tabular-nums text-content-1">{formatNumber(item.n)}</span>
               <span className="mt-1 block text-[10px] font-semibold text-brand-text">Consultar actas <i className="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
             </button>)}
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+            <div>
+              <span className="block text-[10px] font-bold uppercase tracking-wide text-content-3">Total comparado</span>
+              <strong className="mt-1 block text-lg font-black tabular-nums text-content-1">{formatNumber(movimientosActuales + movimientosPrevios)}</strong>
+              <span className="text-[10px] text-content-3">movimientos en ambos períodos</span>
+            </div>
+            <span className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${variacionMovimientos > 0 ? 'bg-ok-soft text-ok' : variacionMovimientos < 0 ? 'bg-warn-soft text-warn' : 'bg-surface-2 text-content-2'}`}>
+              {variacionMovimientos > 0 ? '+' : ''}{formatNumber(variacionMovimientos)} vs. mes anterior
+            </span>
           </div>
         </Card>
 

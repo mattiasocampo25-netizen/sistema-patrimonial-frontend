@@ -48,7 +48,7 @@ export default function Fc11View({
             )}
           />
           <Toolbar className="mt-4">
-          <div className="flex flex-wrap gap-2 items-center">
+          <div className="fc11-toolbar-controls flex flex-wrap gap-2 items-center">
             <PeriodSelector selectedYear={fc10Year} setSelectedYear={setFc10Year} selectedMonth={fc10Month} setSelectedMonth={setFc10Month} />
             <div className="flex gap-1 rounded-control border border-line bg-surface-2 p-1" role="group" aria-label="Filtrar FC-11 por estado">
               {[['todos', 'Todos'], ['pendientes', 'Pendientes'], ['completados', 'Archivados']].map(([id, label]) => <button key={id} type="button" aria-pressed={filtroEstado === id} onClick={() => setFiltroEstado(id)} className={`min-h-8 rounded px-3 py-1.5 text-xs font-semibold transition-colors ${filtroEstado === id ? 'bg-surface-1 text-brand-text shadow-sm' : 'text-content-3 hover:text-content-1'}`}>{label}</button>)}

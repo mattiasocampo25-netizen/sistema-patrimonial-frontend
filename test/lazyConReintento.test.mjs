@@ -1,9 +1,8 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { cargarConReintento } from '../src/utils/lazyConReintento.js';
-import { APP_VERSION } from '../src/utils/helpers.js';
+import { cargarConReintento, CLAVE_REINTENTO } from '../src/utils/lazyConReintento.js';
 
-const claveReintento = `chunk_reintentado_${APP_VERSION}`;
+const claveReintento = CLAVE_REINTENTO;
 
 // Regresión: el flag de reintento se borraba en cada montaje de la app,
 // así que un chunk que fallaba (404 tras un deploy) provocaba un bucle de

@@ -54,6 +54,21 @@ export const getOfflineQueueLength = async () => {
   }
 };
 
+export const getOfflineQueueSnapshot = async () => {
+  try {
+    const cola = (await localforage.getItem(QUEUE_KEY)) || [];
+    return Array.isArray(cola) ? cola.map(({ payload, type, clave, timestamp }) => ({ payload, type, clave, timestamp })) : [];
+  } catch {
+    return [];
+  }
+};
+
+export const descartarAccionOffline = async (clave) => {
+  if (!clave) return false;
+  await mutarCola(actual => actual.filter(item => item.clave !== clave));
+  return true;
+};
+
 /**
  * Sincroniza la cola al recuperar señal.
  *
@@ -109,7 +124,7 @@ export const processOfflineQueue = async (onComplete, { force = false } = {}) =>
 
     const procesables = cola.filter(item => TIPOS_CONOCIDOS.includes(item.type));
     const desconocidas = cola.filter(item => !TIPOS_CONOCIDOS.includes(item.type));
-    const { exitosas, fallidas } = await procesarCola(procesables, enviar);
+    const { exitosas, fallidas, conflictos } = await procesarCola(procesables, enviar);
 
     if (exitosas.length > 0) {
       // La lectura y escritura se serializan con las nuevas acciones encoladas:
@@ -118,7 +133,7 @@ export const processOfflineQueue = async (onComplete, { force = false } = {}) =>
     }
 
     const pendientes = await getOfflineQueueLength();
-    const resumen = { exitosas: exitosas.length, fallidas: fallidas.length, desconocidas: desconocidas.length, pendientes, requiereAtencion: desconocidas.length > 0, ocupado: false };
+    const resumen = { exitosas: exitosas.length, fallidas: fallidas.length, conflictos: conflictos.length, conflictosDetalle: conflictos, desconocidas: desconocidas.length, pendientes, requiereAtencion: desconocidas.length > 0 || conflictos.length > 0, ocupado: false };
     if (fallidas.length > 0) {
       reintentarDespuesDe = Date.now() + esperaReintentoMs;
       esperaReintentoMs = Math.min(esperaReintentoMs * 2, 120000);
@@ -131,6 +146,7 @@ export const processOfflineQueue = async (onComplete, { force = false } = {}) =>
       esperaReintentoMs = 5000;
     }
     if (desconocidas.length) console.error(`⚠️ ${desconocidas.length} acción(es) offline requieren atención por formato desconocido; se conservaron sin borrar.`);
+    if (conflictos.length) console.warn(`⚠️ ${conflictos.length} acción(es) offline requieren revisión por conflicto de datos; no se sobrescribieron.`);
     if (onComplete) onComplete(resumen);
     return resumen;
   } catch (error) {

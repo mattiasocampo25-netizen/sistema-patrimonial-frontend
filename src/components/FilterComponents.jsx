@@ -33,7 +33,9 @@ export function PeriodSelector({ selectedYear, setSelectedYear, selectedMonth, s
           <FiltroCombo
             compacto
             valor={selectedMonth}
-            opciones={MESES.map(m => ({ label: conteosMes[m.val] == null ? m.name : `${m.name} · ${conteosMes[m.val]}`, value: m.val }))}
+            // El contador queda disponible para el estado interno y el resumen,
+            // pero no forma parte del nombre visible del mes.
+            opciones={MESES.map(m => ({ label: m.name, value: m.val, meta: conteosMes[m.val] == null ? undefined : `${conteosMes[m.val]} actas` }))}
             onElegir={setSelectedMonth}
             etiquetaTodos="Mes"
             titulo="Elegir mes del periodo"

@@ -7,6 +7,7 @@ import AtajosModal from './components/modals/AtajosModal';
 import AppShell from './components/shell/AppShell';
 // Modales de apertura bajo demanda: carga diferida para acelerar el arranque
 import localforage from 'localforage';
+import { descartarAccionOffline } from './services/offlineSyncService';
 import LoginScreen from './components/LoginScreen';
 import { supabase } from './supabaseClient';
 // Modales pesados: carga diferida para acelerar el arranque
@@ -130,7 +131,7 @@ export default function App() {
     setSolicitudesNombreArchivo(actuales => actuales.slice(1));
   };
   // Sesión y autenticación: hook extraído (Fase 6). La UI usa los mismos nombres.
-  const { isAuthenticated, currentUser, setCurrentUser, isAdmin, esDesarrollador, isInventoryViewer, loginUser, setLoginUser, loginPass, setLoginPass, captchaToken, setCaptchaToken, showPassword, setShowPassword, loginError, isProcessing, setIsProcessing, dependenciaActual, setDependenciaActual, showLogoutConfirm, setShowLogoutConfirm, mantenimiento, versionApp, isMantenimientoModalOpen, setIsMantenimientoModalOpen, isSavingMant, mostrarLoginDev, setMostrarLoginDev, mantBypass, handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef, mfaSetup, mfaCode, setMfaCode, mfaError, verificarMfaDesarrollador, restablecerMfaDesarrollador } = useAuthSession({ notify: addToast });
+  const { isAuthenticated, currentUser, setCurrentUser, isAdmin, esDesarrollador, isInventoryViewer, loginUser, setLoginUser, loginPass, setLoginPass, captchaToken, setCaptchaToken, showPassword, setShowPassword, loginError, isProcessing, setIsProcessing, dependenciaActual, setDependenciaActual, showLogoutConfirm, setShowLogoutConfirm, mantenimiento, versionApp, isMantenimientoModalOpen, setIsMantenimientoModalOpen, isSavingMant, mostrarLoginDev, setMostrarLoginDev, mantBypass, handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef, mfaSetup, mfaCode, setMfaCode, mfaError, verificarMfaDesarrollador, restablecerMfaDesarrollador, modoRecuperacion, solicitarRecuperacion, actualizarPassword } = useAuthSession({ notify: addToast });
   const ultimoAvisoAuditoriaRef = useRef(0);
   useEffect(() => {
     const avisarFalloAuditoria = () => {
@@ -192,6 +193,7 @@ export default function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [showChangelog, setShowChangelog] = useState(false);
+  const [mostrarConflictosOffline, setMostrarConflictosOffline] = useState(false);
   const [activeTab, setActiveTab] = useState(() => {
     const tab = new URLSearchParams(window.location.search).get('tab');
     return ['dashboard', 'resumen', 'inventario', 'funcionarios', 'fc04', 'fc10', 'fc11', 'aprobaciones', 'auditoria', 'usuarios', 'anuncios', 'ayuda'].includes(tab) ? tab : 'dashboard';
@@ -455,7 +457,12 @@ export default function App() {
     setTimeout(() => setLastMutatedBienId(prev => (prev === id ? null : prev)), 4000);
   };
   // QR en lote de la selección del inventario.
-  const qrLoteSeleccion = () => {
+  const qrLoteSeleccion = async (bienDirecto = null) => {
+    if (bienDirecto?.id) {
+      const ok = await marcarBienConQR(bienDirecto.id);
+      if (ok) addToast('Bien marcado con QR.', 'success');
+      return ok;
+    }
     const lista = filteredBienes.filter(b => seleccionados.includes(b.id));
     if (lista.length === 0) return addToast('Selecciona al menos un bien.', 'warning');
     handleBulkLabelPNGZip(lista);
@@ -885,7 +892,7 @@ useEffect(() => {
 
   // Ficha 360: la lee el realtime (H5) anterior a H8, vive en App.
   // Sincronización de datos: hook extraído (Fase 6). La UI usa los mismos nombres.
-  const { isOnline, colaOffline, estaSincronizandoOffline, reintentarSincronizacion, notificaciones, setNotificaciones, historialAnuncios, setHistorialAnuncios, isLoadingHistorialAnuncios, cargarNotificaciones, markAsRead, markAllAsRead, misNotificaciones, unreadCount, ultimoSyncBienes, isLoadingDocumentos } = useRealtimeSync({
+  const { isOnline, colaOffline, conflictosOffline, estaSincronizandoOffline, reintentarSincronizacion, notificaciones, setNotificaciones, historialAnuncios, setHistorialAnuncios, isLoadingHistorialAnuncios, cargarNotificaciones, markAsRead, markAllAsRead, misNotificaciones, unreadCount, ultimoSyncBienes, isLoadingDocumentos } = useRealtimeSync({
     notify: addToast, currentUser, setCurrentUser, dependenciaActual, setDependenciaActual, clearAllFilters, activeTab, isAuthenticated, isAdmin, isInventoryViewer,
     handleLogout, sincronizacionAbortRef, setBienes, setFc10List, setFc11List, setFc04List,
     setEstructurasDB, setUsuariosList, setFuncionariosPadron,
@@ -894,6 +901,12 @@ useEffect(() => {
   const anuncioPendienteLectura = isAuthenticated
     ? misNotificaciones.find(n => n.accion === 'anuncio' && !n.leido)
     : null;
+  const resolverConflictoOffline = async (conflicto) => {
+    if (!conflicto?.clave) return;
+    await descartarAccionOffline(conflicto.clave);
+    addToast('Cambio local descartado. Se conservará la versión más reciente del servidor.', 'success');
+    await reintentarSincronizacion();
+  };
   // Modales de fichas y formularios: hook extraído (Fase 6). La UI usa los mismos nombres.
   const { isBulkQR, setIsBulkQR, qrTargetBien, setQrTargetBien, isQRModalOpen, setIsQRModalOpen, isBienModalOpen, setIsBienModalOpen, bienEditing, setBienEditing, bienFormRef, isFC10ModalOpen, setIsFC10ModalOpen, fc10TargetBien, fc10Editing, isFC11ModalOpen, setIsFC11ModalOpen, fc11TargetBien, fc11Editing, isFC04ModalOpen, setIsFC04ModalOpen, fc04Editing, fc04Items, fc04SinMovimiento, setFc04SinMovimiento, isFC03ModalOpen, setIsFC03ModalOpen, fc03Config, setFc03Config, fc03FuncionarioTexto, setFc03FuncionarioTexto, showFC03FuncDropdown, setShowFC03FuncDropdown, isUsuarioModalOpen, setIsUsuarioModalOpen, usuarioEditing, setUsuarioEditing, isSaving, confirmBackupModal, setConfirmBackupModal, resolucionBaja, setResolucionBaja, motivoResolucion, setMotivoResolucion, fileInputRef, showUnsavedChangesModal, setShowUnsavedChangesModal, scanParaConteo, setScanParaConteo, modoCampo, setModoCampo, ultimoEscaneo, setUltimoEscaneo, openFichaBien, openFC03Modal, executeGenerateFC03, openResolucionModal, marcarSolicitudEnRevision, actualizarSolicitud, openFC10Modal, openFC11Modal, openFC04Modal, handleAddFC04Item, handleRemoveFC04Item, handleFC04ItemChange, handleScanSuccess, saveBien, saveUsuario, saveFC11, registrarFirmasFC11, saveFC04, saveFC10, registrarFirmaFC10, registrarAmbasFirmasFC10, ponerFC10EnTramite, submitResolucionBaja, confirmDeleteAction } = useFcModals({
     notify: addToast, setIsProcessing, appLogo,
@@ -1572,7 +1585,7 @@ useEffect(() => {
   // así que se guarda en un ref para que el callback vea siempre la versión
   // actual: si no, el escaneo usaría datos viejos (modo conteo, dependencias).
   const scanSuccessRef = useRef(handleScanSuccess);
-  useEffect(() => { scanSuccessRef.current = handleScanSuccess; });
+  useEffect(() => { scanSuccessRef.current = handleScanSuccess; window.__sigepScanSuccess = handleScanSuccess; return () => { delete window.__sigepScanSuccess; }; });
 
   // Extracción de código QR: helper puro en utils/qr (Fase 1).
   // Modo conteo: el escáner alimenta la conciliación física en vez de abrir el bien.
@@ -1682,7 +1695,7 @@ if (mantenimiento?.en_mantenimiento && !mantBypass && !esDesarrollador && !mostr
 }
 if (mantenimiento?.en_mantenimiento && !mantBypass && !esDesarrollador && mostrarLoginDev) {
   return (
-      <LoginScreen handleLogin={handleLogin} loginUser={loginUser} setLoginUser={setLoginUser} loginPass={loginPass} setLoginPass={setLoginPass} captchaToken={captchaToken} setCaptchaToken={setCaptchaToken} showPassword={showPassword} setShowPassword={setShowPassword} loginError={loginError} darkMode={darkMode} appLogo={appLogo} toasts={toasts} isProcessing={isProcessing.active} version={versionApp} mfaSetup={mfaSetup} mfaCode={mfaCode} setMfaCode={setMfaCode} mfaError={mfaError} verificarMfaDesarrollador={verificarMfaDesarrollador} restablecerMfaDesarrollador={restablecerMfaDesarrollador} />
+      <LoginScreen handleLogin={handleLogin} loginUser={loginUser} setLoginUser={setLoginUser} loginPass={loginPass} setLoginPass={setLoginPass} captchaToken={captchaToken} setCaptchaToken={setCaptchaToken} showPassword={showPassword} setShowPassword={setShowPassword} loginError={loginError} darkMode={darkMode} appLogo={appLogo} toasts={toasts} isProcessing={isProcessing.active} version={versionApp} mfaSetup={mfaSetup} mfaCode={mfaCode} setMfaCode={setMfaCode} mfaError={mfaError} verificarMfaDesarrollador={verificarMfaDesarrollador} restablecerMfaDesarrollador={restablecerMfaDesarrollador} modoRecuperacion={modoRecuperacion} solicitarRecuperacion={solicitarRecuperacion} actualizarPassword={actualizarPassword} />
   );
 }
 if (rutaDesconocida && !publicBienId && !publicShareToken) {
@@ -1715,7 +1728,7 @@ if (publicBienId) {
 
   if (!isAuthenticated) {
       return (
-          <LoginScreen handleLogin={handleLogin} loginUser={loginUser} setLoginUser={setLoginUser} loginPass={loginPass} setLoginPass={setLoginPass} captchaToken={captchaToken} setCaptchaToken={setCaptchaToken} showPassword={showPassword} setShowPassword={setShowPassword} loginError={loginError} darkMode={darkMode} appLogo={appLogo} toasts={toasts} isProcessing={isProcessing.active} version={versionApp} mfaSetup={mfaSetup} mfaCode={mfaCode} setMfaCode={setMfaCode} mfaError={mfaError} verificarMfaDesarrollador={verificarMfaDesarrollador} restablecerMfaDesarrollador={restablecerMfaDesarrollador} />
+          <LoginScreen handleLogin={handleLogin} loginUser={loginUser} setLoginUser={setLoginUser} loginPass={loginPass} setLoginPass={setLoginPass} captchaToken={captchaToken} setCaptchaToken={setCaptchaToken} showPassword={showPassword} setShowPassword={setShowPassword} loginError={loginError} darkMode={darkMode} appLogo={appLogo} toasts={toasts} isProcessing={isProcessing.active} version={versionApp} mfaSetup={mfaSetup} mfaCode={mfaCode} setMfaCode={setMfaCode} mfaError={mfaError} verificarMfaDesarrollador={verificarMfaDesarrollador} restablecerMfaDesarrollador={restablecerMfaDesarrollador} modoRecuperacion={modoRecuperacion} solicitarRecuperacion={solicitarRecuperacion} actualizarPassword={actualizarPassword} />
       );
   }
 
@@ -1743,6 +1756,25 @@ if (publicBienId) {
               </button>
             </div>
             {estaSincronizandoOffline && <div className="sync-progress-track" aria-hidden="true"><span /></div>}
+          </div>
+        )}
+        {isOnline && conflictosOffline.length > 0 && (
+          <div role="alert" aria-live="assertive" className="sync-banner pointer-events-auto flex items-center gap-3 px-4 py-3 min-w-[300px] max-w-[calc(100vw-2rem)] rounded-panel shadow-pop text-body font-semibold backdrop-blur-xl motion animate-slide-up border border-warn/30 bg-warn-soft text-content-1">
+            <span className="sync-banner-icon text-warn" aria-hidden="true"><i className="fa-solid fa-code-compare text-sm" /></span>
+            <span className="min-w-0 flex-1 leading-relaxed"><strong className="block text-sm">Cambios en conflicto</strong><span className="block text-xs font-medium">{conflictosOffline.length} cambio(s) no se aplicaron para proteger una edición más reciente.</span></span>
+            <button type="button" onClick={() => setMostrarConflictosOffline(true)} className="shrink-0 rounded-control border border-warn/30 bg-surface-1/70 px-3 py-2 text-label font-bold text-warn hover:bg-surface-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warn">Revisar</button>
+          </div>
+        )}
+
+        {mostrarConflictosOffline && conflictosOffline.length > 0 && (
+          <div role="dialog" aria-modal="true" aria-labelledby="conflictos-offline-titulo" className="pointer-events-auto w-[min(440px,calc(100vw-2rem))] rounded-panel border border-line bg-surface-1 p-4 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1"><h2 id="conflictos-offline-titulo" className="text-sm font-black text-content-1">Resolver cambios en conflicto</h2><p className="mt-1 text-xs text-content-3">Estos cambios no se aplicaron para proteger una edición más reciente.</p></div>
+              <button type="button" onClick={() => setMostrarConflictosOffline(false)} aria-label="Cerrar" className="h-8 w-8 rounded-control text-content-3 hover:bg-surface-3"><i className="fa-solid fa-xmark" /></button>
+            </div>
+            <div className="mt-3 max-h-64 space-y-2 overflow-auto">
+              {conflictosOffline.map((conflicto) => <div key={conflicto.clave} className="rounded-control border border-line bg-surface-2 p-3 text-xs"><p className="font-bold text-content-1">{conflicto.type === 'SAVE_BIEN' ? 'Bien patrimonial' : conflicto.type}</p><p className="mt-1 text-content-3">{conflicto.payload?.rotulo || conflicto.payload?.id || 'Registro sin identificador visible'}</p><div className="mt-2 flex justify-end"><button type="button" onClick={() => resolverConflictoOffline(conflicto)} className="rounded-control bg-brand px-3 py-2 text-[11px] font-bold text-content-inverse hover:bg-brand-hover">Usar versión del servidor</button></div></div>)}
+            </div>
           </div>
         )}
 

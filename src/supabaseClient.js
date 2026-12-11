@@ -9,7 +9,10 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: true
+    // El callback de recuperación se procesa explícitamente en useAuthSession.
+    // Evita que GoTrue limpie el hash antes de que la pantalla pueda recuperar
+    // la sesión temporal y termine en "Auth session missing".
+    detectSessionInUrl: false
   },
   global: {
     headers: {

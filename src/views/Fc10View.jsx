@@ -204,7 +204,7 @@ export default function Fc10View({
               className="w-full self-end"
             />
           </Toolbar>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3">
+          <div className="fc10-selection-row mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3">
             <label className="inline-flex min-h-10 items-center gap-2 rounded-control px-2 text-label font-semibold text-content-2 cursor-pointer hover:bg-surface-2">
               <input type="checkbox" checked={actasPagina.length > 0 && actasPagina.every(fc => seleccionadas.includes(fc.id))} onChange={event => seleccionarVisibles(event.target.checked)} aria-label="Seleccionar todas las actas de esta página" className="h-4 w-4 rounded border-line-strong text-brand-text focus:ring-brand" />
               Seleccionar esta página ({actasPagina.length})
@@ -232,6 +232,7 @@ export default function Fc10View({
           <SkeletonLoader />
         ) : listaVisible.length === 0 ? (
           <EmptyState
+            className="fc10-empty-state"
             tipo={filtroEtapa === 'todas' ? 'vacio' : 'filtro'}
             icono={filtroEtapa === 'todas' ? 'fa-folder-open' : 'fa-circle-check'}
             titulo={filtroEtapa === 'todas' ? 'Sin asignaciones en el ciclo' : 'Nada en esta etapa'}

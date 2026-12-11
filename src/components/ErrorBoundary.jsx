@@ -1,4 +1,5 @@
 import React from 'react';
+import { reportarErrorFrontend } from '../services/monitoring';
 
 // Red de seguridad global: si cualquier parte de la app lanza un error en
 // render, se muestra esta pantalla de recuperación en vez de quedar en blanco.
@@ -13,10 +14,8 @@ export default class ErrorBoundary extends React.Component {
     return { tieneError: true, detalle: String(error?.message || error || '') };
   }
 
-  componentDidCatch(error, info) {
-    try {
-      console.error('ErrorBoundary capturó:', error, info?.componentStack);
-    } catch { /* noop */ }
+  componentDidCatch(error, _info) {
+    reportarErrorFrontend(error, 'render');
   }
 
   copiarDetalle = async () => {

@@ -45,6 +45,7 @@ export default function AppModals({
   setScanParaConteo,
   scanParaConteo,
   conteoCodigos,
+  handleScanSuccess,
   isQRModalOpen,
   setIsQRModalOpen,
   isBulkQR,
@@ -235,6 +236,7 @@ export default function AppModals({
         conteoActual={conteoCodigos.length}
         modoCampo={modoCampo}
         setModoCampo={setModoCampo}
+        onDecoded={handleScanSuccess}
         STYLES={STYLES}
     />
           {ultimoEscaneo?.bien && (

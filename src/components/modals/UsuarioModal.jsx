@@ -123,13 +123,13 @@ return (
               <div className="mx-6 sm:mx-8 mb-5 -mt-1 rounded-card bg-blue-500/[0.07] border border-blue-500/20 px-4 py-3 flex items-start gap-2.5">
                 <i className="fa-solid fa-circle-info text-blue-500 text-xs mt-0.5 shrink-0"></i>
                 <p className="text-[11px] leading-relaxed text-content-2 dark:text-content-3 font-medium">
-                  El acceso real se crea en Supabase → <strong>Authentication</strong> con el email <strong>usuario@unp.edu.py</strong> y su contraseña. Sin esa cuenta, este perfil no puede entrar aunque exista aquí.
+                  Este perfil queda listo para asignar permisos. Para que pueda iniciar sesión, también debe existir una cuenta activa con el mismo correo en el servicio de autenticación.
                 </p>
               </div>
 
               <div className="flex flex-wrap justify-end gap-2 px-6 py-4 border-t border-line dark:border-zinc-800/80 shrink-0 z-10">
                 <button type="button" onClick={onClose} className="inline-flex items-center justify-center h-10 px-4 rounded-control text-[13px] font-semibold text-content-2 dark:text-content-3 hover:bg-surface-3 dark:hover:bg-surface-1/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Cancelar</button>
-                <button type="submit" className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-control bg-zinc-900 dark:bg-surface-1 text-white dark:text-content-1 font-bold text-[13px] hover:bg-zinc-800 dark:hover:bg-surface-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"><i className="fa-solid fa-check text-xs"></i> Guardar Usuario</button>
+                <button type="submit" className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-control bg-brand text-white font-bold text-[13px] hover:bg-brand-strong transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"><i className="fa-solid fa-check text-xs"></i> Guardar Usuario</button>
               </div>
             </form>
           </div>

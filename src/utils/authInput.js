@@ -16,6 +16,15 @@
 import { rolDesdeCargo } from './postgrest.js';
 
 export const DOMINIO_ACCESO = 'unp.edu.py';
+// Correos de autenticación personalizados. El nombre de usuario del sistema
+// permanece institucional, aunque la cuenta Auth use un correo personal.
+export const CORREOS_AUTH_PERSONALES = Object.freeze({
+  mocampo: 'mattiasocampo25@gmail.com',
+  lsanchez: 'lsanchez@unp.edu.py',
+  jsanchez: 'jsanchez@unp.edu.py',
+  dquintana: 'dquintana@unp.edu.py',
+  contables: 'velazcohector917@gmail.com'
+});
 export const LIMITE_ENTRADA = 254;   // límite práctico de un email
 export const LIMITE_PASSWORD = 200;
 const CLAVE_PROTECCION_LOGIN = 'unp_login_guard_v1';
@@ -72,7 +81,7 @@ export function normalizarEntradaAcceso(entrada) {
   return {
     ok: true,
     esEmail,
-    emailAcceso: esEmail ? minus : `${minus}@${DOMINIO_ACCESO}`,
+    emailAcceso: esEmail ? minus : (CORREOS_AUTH_PERSONALES[minus] || `${minus}@${DOMINIO_ACCESO}`),
     // El perfil se busca por nombre de usuario: para el email se toma la parte
     // antes de la @, en minúsculas (mismo criterio que el backend).
     nombreUsuario: esEmail ? minus.split('@')[0] : minus

@@ -19,6 +19,7 @@ export default function LoginScreen({
   toasts,
   isProcessing = false,
   setCaptchaToken = () => {},
+  captchaToken = '',
   quitarToast = () => {},
   version = APP_VERSION
   ,mfaSetup = null
@@ -27,6 +28,9 @@ export default function LoginScreen({
   ,mfaError = ''
   ,verificarMfaDesarrollador = () => {}
   ,restablecerMfaDesarrollador = () => {}
+  ,modoRecuperacion = false
+  ,solicitarRecuperacion = async () => {}
+  ,actualizarPassword = async () => {}
 }) {
   const [showRecoveryModal, setShowRecoveryModal] = useState(false);
   const [showAyudaModal, setShowAyudaModal] = useState(false);
@@ -36,6 +40,12 @@ export default function LoginScreen({
   });
   const [capsLock, setCapsLock] = useState(false);
   const [mfaQr, setMfaQr] = useState('');
+  const [recoveryEmail, setRecoveryEmail] = useState('');
+  const [recoveryPassword, setRecoveryPassword] = useState('');
+  const [recoveryPasswordConfirm, setRecoveryPasswordConfirm] = useState('');
+  const [recoveryBusy, setRecoveryBusy] = useState(false);
+  const [recoverySent, setRecoverySent] = useState(false);
+  const [recoveryMessage, setRecoveryMessage] = useState('');
   const captchaRef = useRef(null);
   const captchaWidgetId = useRef(null);
   useEffect(() => {
@@ -112,6 +122,53 @@ export default function LoginScreen({
     try { setCapsLock(!!(e.getModifierState && e.getModifierState('CapsLock'))); } catch { /* noop */ }
   };
 
+  const enviarRecuperacion = async (e) => {
+    e.preventDefault(); setRecoveryBusy(true); setRecoveryMessage('');
+    try { await solicitarRecuperacion(recoveryEmail, captchaToken); setRecoverySent(true); setRecoveryMessage('Enlace enviado. Revisá tu Gmail personal para continuar.'); }
+    catch (error) { setRecoveryMessage(error?.message || 'No se pudo enviar el enlace.'); }
+    finally { setRecoveryBusy(false); }
+  };
+
+  const guardarNuevaPassword = async (e) => {
+    e.preventDefault(); setRecoveryBusy(true); setRecoveryMessage('');
+    if (!requisitosPassword.every(item => item.ok)) { setRecoveryMessage('Completá todos los requisitos de seguridad.'); setRecoveryBusy(false); return; }
+    if (recoveryPassword !== recoveryPasswordConfirm) { setRecoveryMessage('Las contraseñas no coinciden.'); setRecoveryBusy(false); return; }
+    try { await actualizarPassword(recoveryPassword); setRecoveryMessage('Contraseña actualizada. Ya podés iniciar sesión.'); }
+    catch (error) { setRecoveryMessage(error?.message || 'No se pudo actualizar la contraseña.'); }
+    finally { setRecoveryBusy(false); }
+  };
+
+  const requisitosPassword = [
+    { texto: 'Al menos 8 caracteres', ok: recoveryPassword.length >= 8 },
+    { texto: 'Una letra mayúscula', ok: /[A-ZÁÉÍÓÚÑ]/.test(recoveryPassword) },
+    { texto: 'Una letra minúscula', ok: /[a-záéíóúñ]/.test(recoveryPassword) },
+    { texto: 'Un número', ok: /\d/.test(recoveryPassword) },
+    { texto: 'Un símbolo (ej.: ! @ # $)', ok: /[^A-Za-zÁÉÍÓÚáéíóúÑñ\d\s]/.test(recoveryPassword) }
+  ];
+
+  if (modoRecuperacion) return (
+    <div className={`relative flex min-h-dvh w-full items-center justify-center bg-canvas px-4 py-8 font-sans text-content-1 ${darkMode ? 'dark' : ''}`}>
+      <section className="w-full max-w-md rounded-3xl border border-line bg-surface-1 p-7 shadow-pop sm:p-9">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand-text"><i className="fa-solid fa-key" aria-hidden="true" /></div>
+        <p className="mt-5 text-center text-label font-bold uppercase tracking-[0.16em] text-brand-text">Recuperación segura</p>
+        <h1 className="mt-2 text-center text-2xl font-bold tracking-tight">Crear nueva contraseña</h1>
+        <p className="mt-3 text-center text-sm leading-6 text-content-3">Usá una contraseña nueva para volver a entrar al sistema.</p>
+        <form onSubmit={guardarNuevaPassword} className="mt-7 space-y-4">
+          <div>
+            <label htmlFor="new-password" className="mb-2 block text-xs font-semibold text-content-2">Nueva contraseña</label>
+            <input id="new-password" type="password" value={recoveryPassword} onChange={e => setRecoveryPassword(e.target.value)} required minLength={8} autoComplete="new-password" placeholder="Creá una contraseña segura" aria-describedby="password-requirements" className="w-full rounded-control border border-line bg-surface-2 px-4 py-3.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30" />
+            <ul id="password-requirements" aria-label="Requisitos de la contraseña" className="mt-3 grid gap-1.5 text-xs text-content-3 sm:grid-cols-2">
+              {requisitosPassword.map(item => <li key={item.texto} className={item.ok ? 'font-semibold text-success' : ''}><i className={`fa-solid ${item.ok ? 'fa-circle-check' : 'fa-circle'} mr-2`} aria-hidden="true" />{item.texto}</li>)}
+            </ul>
+          </div>
+          <div><label htmlFor="confirm-password" className="mb-2 block text-xs font-semibold text-content-2">Repetir contraseña</label><input id="confirm-password" type="password" value={recoveryPasswordConfirm} onChange={e => setRecoveryPasswordConfirm(e.target.value)} required minLength={8} autoComplete="new-password" placeholder="Repetí la contraseña" className="w-full rounded-control border border-line bg-surface-2 px-4 py-3.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30" /></div>
+          {recoveryMessage && <p role="alert" className="rounded-xl bg-surface-2 p-3 text-sm font-medium text-content-2">{recoveryMessage}</p>}
+          <Button type="submit" variante="primary" tamano="lg" cargando={recoveryBusy} disabled={recoveryBusy || !requisitosPassword.every(item => item.ok) || recoveryPassword !== recoveryPasswordConfirm} className="w-full !rounded-xl">Guardar nueva contraseña</Button>
+        </form>
+      </section>
+    </div>
+  );
+
   if (mfaSetup) {
     const qrSvg = mfaSetup.factor?.totp?.qr_code;
     const qrDisponible = Boolean(qrSvg || mfaSetup.factor?.totp?.uri);
@@ -153,8 +210,8 @@ export default function LoginScreen({
         <span className="absolute -bottom-48 -right-40 h-[32rem] w-[32rem] rounded-full bg-brand/10 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 flex w-full max-w-5xl items-center justify-center">
-        <div className="login-card-in login-experience grid w-full overflow-hidden rounded-3xl border border-line bg-surface-1 shadow-pop md:grid-cols-[.94fr_1.06fr]">
+      <div className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center">
+        <div className="login-card-in login-experience login-redesign grid w-full overflow-hidden rounded-3xl border border-line bg-surface-1 shadow-pop md:grid-cols-[.94fr_1.06fr]">
             <aside className="relative hidden min-h-[520px] flex-col justify-between overflow-hidden bg-[#0b2833] p-8 text-white md:flex lg:p-10">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
               <img src={rectoradoPilar} alt="" className="absolute inset-0 h-full w-full object-cover object-[58%_center] opacity-60" />
@@ -168,15 +225,12 @@ export default function LoginScreen({
                 <img src={appLogo || '/publiclogo_unp.png'} alt="Logo de la Universidad Nacional de Pilar" className="h-full w-full object-contain" />
               </span>
               <span>
-                <span className="block text-sm font-bold tracking-wide text-white">UNP · PATRIMONIO</span>
+                <span className="block max-w-[15rem] text-sm font-bold leading-tight tracking-wide text-white">Bienes Patrimoniales</span>
                 <span className="mt-0.5 block text-label font-medium uppercase tracking-[0.16em] text-teal-100/80">Universidad Nacional de Pilar</span>
               </span>
             </div>
 
             <div className="relative z-10 my-8 lg:my-10">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-200/25 bg-teal-300/10 px-3 py-1.5 text-label font-semibold text-teal-100">
-                <i className="fa-solid fa-shield-halved" aria-hidden="true" /> Acceso institucional
-              </span>
               <h1 className="max-w-md text-3xl font-bold leading-tight tracking-tight text-white lg:text-4xl">Tu gestión patrimonial, en un solo lugar.</h1>
               <p className="mt-4 max-w-sm text-sm leading-6 text-slate-200/90">Inventario y trazabilidad por dependencia.</p>
             </div>
@@ -194,7 +248,7 @@ export default function LoginScreen({
               <img src={appLogo || '/publiclogo_unp.png'} alt="Logo de la Universidad Nacional de Pilar" className="h-full w-full object-contain" />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="block text-sm font-bold tracking-tight text-content-1">UNP · Patrimonio</span>
+              <span className="block max-w-[16rem] text-sm font-bold leading-tight tracking-tight text-content-1">Bienes Patrimoniales</span>
               <span className="mt-0.5 block text-label font-medium text-content-2">Universidad Nacional de Pilar</span>
             </div>
           </div>
@@ -204,10 +258,9 @@ export default function LoginScreen({
               <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand-text md:hidden" aria-hidden="true"><i className="fa-solid fa-right-to-bracket" /></span>
               <p className="text-label font-bold uppercase tracking-[0.16em] text-brand-text">Acceso institucional</p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-content-1 sm:text-3xl">Iniciar sesión</h2>
-              <p className="mt-2 text-sm leading-relaxed text-content-3">Usa tu cuenta institucional.</p>
             </div>
 
-            <form onSubmit={handleLogin} className="w-full space-y-4">
+            <form onSubmit={handleLogin} className="login-redesign-form w-full space-y-4">
               {loginError && (
                 <div id="login-error" role="alert" className="rounded-xl bg-danger-soft p-3.5 text-sm text-danger font-medium flex items-center gap-3 border border-danger/25 animate-slide-up shadow-sm">
                   <i className="fa-solid fa-circle-exclamation text-base text-danger shrink-0" aria-hidden="true"></i>
@@ -239,9 +292,12 @@ export default function LoginScreen({
                 </div>
               </div>
 
-              <label htmlFor="remember-username" className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs font-medium text-content-2">
-                <input id="remember-username" type="checkbox" checked={recordarUsuario} onChange={e => setRecordarUsuario(e.target.checked)} className="h-4 w-4 rounded border-line-strong accent-[var(--brand)]" />
-                <span>Recordar usuario</span><span className="text-content-3">No guarda la contraseña</span>
+              <label htmlFor="remember-username" className="login-remember inline-flex min-h-10 cursor-pointer items-start gap-2.5 text-xs font-medium text-content-2">
+                <input id="remember-username" type="checkbox" checked={recordarUsuario} onChange={e => setRecordarUsuario(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 rounded border-line-strong accent-[var(--brand)]" />
+                <span className="login-remember-copy">
+                  <span className="block font-semibold text-content-2">Recordar usuario</span>
+                  <span className="mt-0.5 block text-content-3">No guarda la contraseña</span>
+                </span>
               </label>
 
               <div className="login-rise login-rise-3 space-y-2 text-left">
@@ -249,7 +305,7 @@ export default function LoginScreen({
                   <label htmlFor="pass" className="block text-xs font-semibold uppercase tracking-wider text-content-2">Contraseña</label>
                   <button
                     type="button"
-                    onClick={() => setShowRecoveryModal(true)}
+                    onClick={() => { setRecoverySent(false); setRecoveryMessage(''); setRecoveryEmail(''); setShowRecoveryModal(true); }}
                     className="text-xs font-bold text-content-1 underline underline-offset-2 hover:text-brand cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     ¿Olvidaste tu contraseña?
@@ -303,31 +359,33 @@ export default function LoginScreen({
               </Button>
               <div
                 ref={captchaRef}
-                className="flex min-h-[65px] justify-center"
+                className="login-captcha-shell flex min-h-[65px] justify-center"
                 aria-label="Verificación de seguridad para iniciar sesión"
+                role="status"
               />
-              <p className="-mt-2 text-center text-[11px] leading-relaxed text-content-3">Acceso solo para usuarios autorizados.</p>
             </form>
           </div>
 
-          <div className="border-t border-line bg-surface-2/50 px-6 py-3 sm:px-9 md:px-10">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-center sm:text-left">
-              <Button
-                variante="ghost"
-                tamano="sm"
-                icono="fa-circle-question"
-                onClick={() => setShowAyudaModal(true)}
-                className="text-xs"
-              >
-                Centro de Ayuda
-              </Button>
-              <button type="button" onClick={() => setShowPrivacidadModal(true)} className="rounded-control px-2 py-2 text-xs font-semibold text-content-2 hover:bg-surface-3 hover:text-content-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Privacidad</button>
-              <span className="text-xs font-medium tracking-tight text-content-3">
-                © {new Date().getFullYear()} Universidad Nacional de Pilar · v{version}
-              </span>
-            </div>
+          <footer className="login-page-footer" aria-label="Enlaces y versión">
+          <div className="login-page-footer-actions">
+            <Button
+              variante="ghost"
+              tamano="sm"
+              icono="fa-circle-question"
+              onClick={() => setShowAyudaModal(true)}
+              className="login-help-button"
+            >
+              Ayuda
+            </Button>
+            <button type="button" onClick={() => setShowPrivacidadModal(true)} className="login-page-footer-link">Privacidad</button>
           </div>
+          </footer>
           </section>
+        </div>
+        <div className="login-page-copyright">
+          <span className="login-page-footer-version">
+            © {new Date().getFullYear()} Universidad Nacional de Pilar · v{version}
+          </span>
         </div>
       </div>
 
@@ -357,8 +415,14 @@ export default function LoginScreen({
               <i className="fa-solid fa-headset text-xl"></i>
             </div>
             <h3 className="text-lg font-bold text-content-1 tracking-tight">Recuperar acceso</h3>
+            <form onSubmit={enviarRecuperacion} className="mt-4 text-left">
+              <label htmlFor="recovery-email" className="block text-xs font-semibold text-content-2">Correo registrado en el sistema</label>
+              <input id="recovery-email" type="email" value={recoveryEmail} onChange={e => setRecoveryEmail(e.target.value)} disabled={recoveryBusy || recoverySent} required placeholder="tu-correo@unp.edu.py" className="mt-2 w-full rounded-control border border-line bg-surface-2 px-3.5 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30" />
+              {recoveryMessage && <p role="alert" className="mt-3 rounded-xl bg-surface-2 p-3 text-sm font-medium text-content-2">{recoveryMessage}</p>}
+              {!recoverySent && <button type="submit" disabled={recoveryBusy} className="mt-4 w-full rounded-control bg-brand py-3 text-sm font-bold text-content-inverse hover:bg-brand-hover disabled:opacity-60">Enviar enlace</button>}
+            </form>
             <p className="text-sm text-content-2 dark:text-content-3 font-medium mt-2 leading-relaxed">
-              Para restablecer tu contraseña, solicita ayuda al equipo de soporte patrimonial. Incluye tu nombre de usuario para identificar la cuenta.
+              No necesitás iniciar sesión. El enlace llegará al correo registrado y será enviado desde patrimonio@unp.edu.py.
             </p>
             <div className="mt-4 p-3 rounded-xl bg-surface-2 dark:bg-surface-3/50 border border-line text-sm font-bold text-content-1 dark:text-content-3">
               <i className="fa-solid fa-envelope mr-2 text-brand-text" aria-hidden="true"></i>
@@ -366,7 +430,7 @@ export default function LoginScreen({
             </div>
             <button
               onClick={() => setShowRecoveryModal(false)}
-              className="mt-5 w-full py-2.5 rounded-control bg-brand hover:bg-brand-hover text-content-inverse text-sm font-bold motion cursor-pointer shadow-card active:scale-[0.98]"
+              className="mt-5 w-full py-2.5 rounded-control border border-line bg-transparent text-content-2 text-sm font-bold motion cursor-pointer hover:bg-surface-2"
             >
               Entendido
             </button>
@@ -396,7 +460,7 @@ export default function LoginScreen({
                 <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-content-1">Guía de uso del sistema</span><span className="mt-1 block text-xs leading-relaxed text-content-3">Inventario, actas, firmas y trazabilidad QR.</span></span>
                 <i className="fa-solid fa-arrow-up-right-from-square mt-1 text-xs text-content-3 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-text" aria-hidden="true"></i>
               </button>
-              <button type="button" className="group flex w-full items-start gap-3 rounded-xl border border-line bg-surface-2 p-3.5 text-left transition-colors hover:border-brand/30 hover:bg-brand-soft/40 motion" onClick={() => { setShowRecoveryModal(true); setShowAyudaModal(false); }}>
+              <button type="button" className="group flex w-full items-start gap-3 rounded-xl border border-line bg-surface-2 p-3.5 text-left transition-colors hover:border-brand/30 hover:bg-brand-soft/40 motion" onClick={() => { setRecoverySent(false); setRecoveryMessage(''); setRecoveryEmail(''); setShowRecoveryModal(true); setShowAyudaModal(false); }}>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-text"><i className="fa-solid fa-headset text-sm" aria-hidden="true"></i></span>
                 <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-content-1">Necesito soporte</span><span className="mt-1 block text-xs leading-relaxed text-content-3">¿No puedes ingresar o olvidaste tu contraseña?</span></span>
                 <i className="fa-solid fa-chevron-right mt-1 text-xs text-content-3 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-text" aria-hidden="true"></i>

@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { supabase } from '../supabaseClient';
 import { INACTIVITY_LIMIT_MS } from '../constants/appConstants';
 import { leerUsuarioLocal, registrarActividadLocal, sesionLocalExpirada, sesionMarcadaLocal } from '../utils/sesionLocal';
-import { normalizarEntradaAcceso, validarPassword, construirSesion, estadoProteccionLogin, registrarFalloLogin, limpiarProteccionLogin } from '../utils/authInput';
+import { normalizarEntradaAcceso, validarPassword, construirSesion, estadoProteccionLogin, registrarFalloLogin, limpiarProteccionLogin, CORREOS_AUTH_PERSONALES } from '../utils/authInput';
 import { APP_VERSION } from '../utils/helpers';
 import { clearOfflineQueue } from '../services/offlineSyncService';
 
@@ -39,6 +39,8 @@ export function useAuthSession({ notify }) {
   const [mfaSetup, setMfaSetup] = useState(null);
   const [mfaCode, setMfaCode] = useState('');
   const [mfaError, setMfaError] = useState('');
+  const [modoRecuperacion, setModoRecuperacion] = useState(false);
+  const [recuperacionError, setRecuperacionError] = useState('');
 
   const [isProcessing, setIsProcessing] = useState({ active: false, text: '' });
 
@@ -87,8 +89,39 @@ export function useAuthSession({ notify }) {
   // Sin sesión no hay acceso aunque exista bandera local (cierra la puerta de DevTools).
   useEffect(() => {
     let vivo = true;
-    supabase.auth.getSession().then(async ({ data }) => {
+    const prepararSesionDesdeEnlace = async () => {
+      if (typeof window === 'undefined') return null;
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get('code');
+      if (code) {
+        const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+        if (error) throw error;
+        return data?.session || null;
+      }
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const accessToken = hash.get('access_token');
+      const refreshToken = hash.get('refresh_token');
+      if (accessToken && refreshToken) {
+        const { data, error } = await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+        if (error) throw error;
+        return data?.session || null;
+      }
+      return null;
+    };
+    (async () => {
+      try { await prepararSesionDesdeEnlace(); } catch {
+        if (vivo) setRecuperacionError('El enlace expiró o ya fue utilizado. Solicitá un enlace nuevo.');
+      }
+      const { data } = await supabase.auth.getSession();
       if (!vivo) return;
+      const esRecuperacion = typeof window !== 'undefined'
+        && /(?:type=recovery|access_token=)/i.test(`${window.location.hash} ${window.location.search}`);
+      if (esRecuperacion) {
+        setModoRecuperacion(true);
+        setRecuperacionError('');
+        setIsAuthenticated(false);
+        return;
+      }
       if (!data.session || !sesionMarcadaLocal()) {
         void clearOfflineQueue();
         localStorage.removeItem('is_logged_in');
@@ -104,8 +137,12 @@ export function useAuthSession({ notify }) {
         if (sincronizacionAbortRef.current.signal.aborted) return;
         setIsAuthenticated(true);
       }
-    });
+    })();
     const { data: sub } = supabase.auth.onAuthStateChange((evento) => {
+      if (evento === 'PASSWORD_RECOVERY') {
+        setModoRecuperacion(true);
+        setRecuperacionError('');
+      }
       if (evento === 'SIGNED_OUT') {
         sincronizacionAbortRef.current.abort();
         void clearOfflineQueue();
@@ -117,6 +154,29 @@ export function useAuthSession({ notify }) {
       }
     });
     return () => { vivo = false; try { sub.subscription.unsubscribe(); } catch {} };
+  }, []);
+
+  const solicitarRecuperacion = useCallback(async (email, captchaToken = '') => {
+    const correo = String(email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+      throw new Error('Ingresá un correo válido para recuperar el acceso.');
+    }
+    // Los enlaces de correo deben volver siempre a la aplicación publicada.
+    // Si se usa window.location.origin durante una prueba local, el correo
+    // queda apuntando a localhost y falla para el usuario final.
+    const redirectTo = 'https://sigep-inventario.vercel.app/';
+    const { error } = await supabase.auth.resetPasswordForEmail(correo, { redirectTo, captchaToken: captchaToken || undefined });
+    if (error) throw error;
+  }, []);
+
+  const actualizarPassword = useCallback(async (password) => {
+    const clave = validarPassword(password);
+    if (!clave.ok) throw new Error(clave.error);
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    setModoRecuperacion(false);
+    setRecuperacionError('');
+    await supabase.auth.signOut({ scope: 'local' });
   }, []);
 
   const handleLogin = async (e) => {
@@ -180,10 +240,11 @@ export function useAuthSession({ notify }) {
         }
 
         // Perfil y rol desde la tabla usuarios (solo legible con sesión)
+        const usernamePerfil = Object.entries(CORREOS_AUTH_PERSONALES).find(([, correo]) => correo === acceso.emailAcceso)?.[0] || acceso.nombreUsuario;
         const { data: perfil, error: errorPerfil } = await supabase
             .from('usuarios')
             .select('username, nombre, cargo, dependencia')
-            .eq('username', acceso.nombreUsuario)
+            .eq('username', usernamePerfil)
             .maybeSingle();
 
         if (errorPerfil || !perfil) {
@@ -196,42 +257,9 @@ export function useAuthSession({ notify }) {
 
         const userSession = construirSesion(perfil);
 
-        // MFA TOTP obligatorio únicamente para desarrolladores durante la
-        // primera etapa. El secreto nunca se guarda en el frontend: Supabase
-        // lo administra y Google Authenticator solo genera los códigos.
-        if (userSession.role === 'dev') {
-          const [{ data: aal, error: aalError }, { data: factors, error: factorsError }] = await Promise.all([
-            supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
-            supabase.auth.mfa.listFactors()
-          ]);
-          if (aalError || factorsError) throw aalError || factorsError;
-          const factor = factors?.totp?.find(item => item.status === 'verified');
-          if (aal?.currentLevel !== 'aal2') {
-            let factorPendiente = factor;
-            if (!factorPendiente) {
-              // Si una configuración anterior quedó a medias, Supabase la
-              // conserva como `unverified` y rechaza otro enroll con el mismo
-              // nombre. Se elimina únicamente ese factor pendiente del propio
-              // usuario antes de generar un QR nuevo.
-              const pendienteAnterior = factors?.totp?.find(item => item.status !== 'verified');
-              if (pendienteAnterior?.id) {
-                const { error: unenrollError } = await supabase.auth.mfa.unenroll({ factorId: pendienteAnterior.id });
-                if (unenrollError) throw unenrollError;
-              }
-              const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({
-                factorType: 'totp',
-                friendlyName: 'Google Authenticator · SIGEP'
-              });
-              if (enrollError || !enrolled) throw enrollError || new Error('No se pudo iniciar la configuración MFA.');
-              factorPendiente = enrolled;
-            }
-            setMfaSetup({ factor: factorPendiente, userSession });
-            setMfaCode('');
-            setMfaError('');
-            setIsProcessing({ active: false, text: '' });
-            return;
-          }
-        }
+        // MFA queda opcional durante esta etapa. No se fuerza un segundo paso
+        // que pueda bloquear a los usuarios existentes; la configuración TOTP
+        // se conserva para habilitarla desde el perfil cuando corresponda.
 
         limpiarProteccionLogin();
 
@@ -248,7 +276,7 @@ export function useAuthSession({ notify }) {
         setMostrarLoginDev(false); 
         
         notify(`Bienvenido, ${perfil.nombre} (${userSession.dependencia})`, "success"); 
-    } catch (error) {
+      } catch (error) {
         setLoginError(true);
         const detalle = String(error?.message || '').toLowerCase();
         if (/mfa|factor|aal|multi.factor|authenticator|second factor/.test(detalle)) {
@@ -434,5 +462,6 @@ const saveMantenimiento = async (data) => {
     mostrarLoginDev, setMostrarLoginDev, mantBypass,
     handleLogin, handleLogout, saveMantenimiento, sincronizacionAbortRef,
     mfaSetup, mfaCode, setMfaCode, mfaError, verificarMfaDesarrollador, restablecerMfaDesarrollador
+    , modoRecuperacion, recuperacionError, setRecuperacionError, solicitarRecuperacion, actualizarPassword
   };
 }

@@ -32,6 +32,12 @@ function normalizarComponentesFicha(valor) {
   return Array.isArray(valor) ? valor : [];
 }
 
+const ETIQUETAS_FICHA = {
+  hasQR: 'Código QR', updated_at: 'Última modificación', modificadoEn: 'Última modificación',
+  creadoPor: 'Cargado por', fechaCarga: 'Cargado en el sistema', modificadoPor: 'Modificado por'
+};
+const etiquetaFicha = valor => ETIQUETAS_FICHA[valor] || String(valor || '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').replace(/^./, letra => letra.toUpperCase());
+
 export default function FichaBienModal({ isOpen, onClose, bien, eventos, fc10List = [], fc11List = [], formatCurrency, formatDateText, onAgregarFoto, onEliminarFoto, subiendoFoto, esAdmin, STYLES, onVerEnInventario }) {
   const [fotoAmpliada, setFotoAmpliada] = useState(null);
   const [urlsFotosPrivadas, setUrlsFotosPrivadas] = useState({});
@@ -187,7 +193,7 @@ export default function FichaBienModal({ isOpen, onClose, bien, eventos, fc10Lis
                 <i className="fa-solid fa-circle-exclamation mt-0.5 text-warn" aria-hidden="true" />
                 <div className="min-w-0">
                   <h3 className="text-xs font-bold text-warn">Faltan {incompletos.length} datos por completar</h3>
-                  <p className="mt-1 text-label leading-relaxed text-content-2">{incompletos.join(' · ')}</p>
+                  <p className="mt-1 text-label leading-relaxed text-content-2">{incompletos.map(etiquetaFicha).join(' · ')}</p>
                 </div>
               </div>
             </section>

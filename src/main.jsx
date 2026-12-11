@@ -4,6 +4,9 @@ import './index.css'
 import './styles/visual-system.css'
 import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
+import { iniciarMonitorRendimiento } from './services/monitoring.js'
+
+iniciarMonitorRendimiento();
 
 // PWA: registrar service worker solo en producción (Vercel = HTTPS, requerido en iOS/Android)
 if ('serviceWorker' in navigator && import.meta.env.PROD) {

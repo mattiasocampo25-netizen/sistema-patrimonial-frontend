@@ -227,7 +227,7 @@ export default function Fc10View({
           </div>
           <span aria-live="polite" className="w-full text-label font-semibold text-content-3 sm:w-auto">{listaVisible.length} {listaVisible.length === 1 ? 'resultado' : 'resultados'}</span>
         </div>
-      <div className="min-h-[280px] p-4 sm:p-6">
+      <div className="p-3 sm:p-4">
         {isLoading ? (
           <SkeletonLoader />
         ) : listaVisible.length === 0 ? (

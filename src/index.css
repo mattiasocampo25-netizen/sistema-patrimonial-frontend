@@ -2423,6 +2423,179 @@ select:-webkit-autofill:focus {
 .announcement-workspace .announcement-compose textarea { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; line-height: 1.5; }
 .announcement-workspace .announcement-compose-actions > button { margin-left: auto; }
 .announcement-workspace .announcement-compose-actions > p { max-width: 32rem; }
+
+/* Inventario: una superficie de trabajo continua, sin las separaciones heredadas
+   de las variantes anteriores. Los colores provienen del tema institucional. */
+.inventory-workspace.inventory-canvas {
+  --inv-canvas: var(--surface-1);
+  --inv-canvas-soft: var(--surface-2);
+  --inv-canvas-line: var(--line);
+  --inv-canvas-ink: var(--content-1);
+  --inv-canvas-muted: var(--content-2);
+  --inv-canvas-accent: var(--brand-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  width: 100%;
+  max-width: 1540px !important;
+  padding: .75rem clamp(.75rem, 2vw, 1.75rem) 2rem !important;
+  background: transparent !important;
+  color: var(--inv-canvas-ink) !important;
+}
+.inventory-workspace.inventory-canvas > * { margin-top: 0 !important; }
+.inventory-workspace.inventory-canvas > :first-child,
+.inventory-workspace.inventory-canvas > .inventory-filter-panel,
+.inventory-workspace.inventory-canvas > .inventory-results-toolbar {
+  background: var(--inv-canvas) !important;
+  box-shadow: none !important;
+}
+.inventory-workspace.inventory-canvas > :first-child {
+  border: 1px solid var(--inv-canvas-line) !important;
+  border-bottom: 0 !important;
+  border-radius: 1rem 1rem 0 0 !important;
+}
+.inventory-workspace.inventory-canvas > :first-child .inventory-header {
+  padding: 1.1rem 1.25rem .45rem !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.inventory-workspace.inventory-canvas .inventory-header-main { min-height: 3rem; }
+.inventory-workspace.inventory-canvas .inventory-header-content > p { display: none !important; }
+.inventory-workspace.inventory-canvas .inventory-header-content .page-header-icon,
+.inventory-workspace.inventory-canvas .inventory-header-content > div:first-child > span:first-child { display: flex !important; }
+.inventory-workspace.inventory-canvas .inventory-header-content h1 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem) !important;
+  color: var(--inv-canvas-ink) !important;
+  letter-spacing: -.04em !important;
+}
+.inventory-workspace.inventory-canvas .inventory-header-content h1 + p {
+  display: block !important;
+  margin-top: .2rem !important;
+  color: var(--inv-canvas-muted) !important;
+  font-size: .83rem;
+}
+.inventory-workspace.inventory-canvas .inventory-view-count {
+  border-left: 1px solid var(--inv-canvas-line) !important;
+  background: transparent !important;
+  padding-left: 1rem !important;
+}
+.inventory-workspace.inventory-canvas .inventory-view-count-label { color: var(--inv-canvas-muted) !important; }
+.inventory-workspace.inventory-canvas .inventory-view-count-value { color: var(--inv-canvas-ink) !important; }
+.inventory-workspace.inventory-canvas > :first-child .inventory-filter-pills {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: .25rem !important;
+  margin: .7rem 0 0 !important;
+  padding: .35rem 0 0 !important;
+  border-top: 1px solid var(--inv-canvas-line) !important;
+  background: transparent !important;
+  overflow-x: auto;
+}
+.inventory-workspace.inventory-canvas .inventory-filter-pills button {
+  min-height: 2.3rem !important;
+  border: 0 !important;
+  border-radius: .5rem .5rem 0 0 !important;
+  padding: .4rem .65rem !important;
+  background: transparent !important;
+  color: var(--inv-canvas-muted) !important;
+  white-space: nowrap;
+}
+.inventory-workspace.inventory-canvas .inventory-filter-pills button[aria-pressed="true"] {
+  background: var(--brand-soft) !important;
+  color: var(--inv-canvas-accent) !important;
+}
+.inventory-workspace.inventory-canvas .inventory-command-surface {
+  margin: 0 !important;
+  padding: .5rem 1.25rem !important;
+  border: 0 !important;
+  border-top: 1px solid var(--inv-canvas-line) !important;
+  border-radius: 0 !important;
+  background: var(--inv-canvas-soft) !important;
+}
+.inventory-workspace.inventory-canvas .inventory-toolbar { min-height: 2.4rem !important; }
+.inventory-workspace.inventory-canvas .inventory-actions button {
+  min-height: 2.2rem !important;
+  border-radius: .5rem !important;
+  color: var(--inv-canvas-ink) !important;
+}
+.inventory-workspace.inventory-canvas .inventory-actions button[class*="primary"] {
+  background: var(--brand) !important;
+  color: var(--content-inverse) !important;
+}
+.inventory-workspace.inventory-canvas > .inventory-filter-panel {
+  padding: .85rem 1.25rem .7rem !important;
+  border: 1px solid var(--inv-canvas-line) !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+}
+.inventory-workspace.inventory-canvas .inventory-filter-panel .inventory-search-input {
+  height: 2.6rem !important;
+  border: 1px solid var(--inv-canvas-line) !important;
+  border-radius: .55rem !important;
+  background: var(--inv-canvas) !important;
+  color: var(--inv-canvas-ink) !important;
+}
+.inventory-workspace.inventory-canvas .inventory-filter-panel > .grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem !important;
+  padding-top: .15rem !important;
+}
+.inventory-workspace.inventory-canvas .inventory-filter-panel .grid > button,
+.inventory-workspace.inventory-canvas .inventory-filter-panel [role="button"] {
+  min-height: 2.35rem !important;
+  border: 1px solid var(--inv-canvas-line) !important;
+  border-radius: .55rem !important;
+  background: var(--inv-canvas) !important;
+  color: var(--inv-canvas-ink) !important;
+}
+.inventory-workspace.inventory-canvas .inventory-filter-panel > div:last-child { margin-top: .3rem !important; }
+.inventory-workspace.inventory-canvas > .inventory-results-toolbar {
+  min-height: 3.6rem;
+  padding: .55rem 1.25rem !important;
+  border: 1px solid var(--inv-canvas-line) !important;
+  border-top: 1px solid var(--inv-canvas-line) !important;
+  border-radius: 0 0 1rem 1rem !important;
+}
+.inventory-workspace.inventory-canvas .table-scroll-region {
+  margin-top: .75rem;
+  border: 1px solid var(--inv-canvas-line) !important;
+  border-radius: .8rem !important;
+  background: var(--inv-canvas) !important;
+}
+.inventory-workspace.inventory-canvas .table-scroll-region thead th {
+  background: var(--inv-canvas-soft) !important;
+  border-bottom: 1px solid var(--inv-canvas-line) !important;
+  color: var(--inv-canvas-muted) !important;
+}
+.inventory-workspace.inventory-canvas .table-scroll-region tbody tr,
+.inventory-workspace.inventory-canvas .table-scroll-region tbody td {
+  background: var(--inv-canvas) !important;
+  border-bottom-color: var(--inv-canvas-line) !important;
+  color: var(--inv-canvas-ink) !important;
+}
+.inventory-workspace.inventory-canvas .table-scroll-region tbody tr:hover td { background: var(--inv-canvas-soft) !important; }
+.inventory-workspace.inventory-canvas .table-scroll-region tbody td p { color: var(--inv-canvas-ink) !important; }
+.dark .inventory-workspace.inventory-canvas .inventory-filter-pills button[aria-pressed="true"] {
+  background: var(--brand-soft) !important;
+  color: #6de0d0 !important;
+}
+.dark .inventory-workspace.inventory-canvas .inventory-actions button:not([class*="primary"]) { color: var(--content-1) !important; }
+.dark .inventory-workspace.inventory-canvas .inventory-filter-panel .inventory-search-input::placeholder { color: var(--content-3) !important; }
+@media (max-width: 950px) {
+  .inventory-workspace.inventory-canvas .inventory-filter-panel > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inventory-workspace.inventory-canvas > .inventory-results-toolbar { align-items: flex-start; }
+}
+@media (max-width: 620px) {
+  .inventory-workspace.inventory-canvas > :first-child .inventory-header,
+  .inventory-workspace.inventory-canvas > .inventory-filter-panel,
+  .inventory-workspace.inventory-canvas > .inventory-results-toolbar { padding-inline: .8rem !important; }
+  .inventory-workspace.inventory-canvas .inventory-command-surface { padding-inline: .8rem !important; }
+  .inventory-workspace.inventory-canvas .inventory-header-main { flex-wrap: wrap !important; }
+  .inventory-workspace.inventory-canvas .inventory-view-count { margin-left: 0; padding-left: 0 !important; border-left: 0 !important; }
+  .inventory-workspace.inventory-canvas .inventory-filter-panel > .grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
   .announcement-workspace .announcement-compose-actions > button { width: 100%; margin-left: 0; }
   .announcement-workspace .announcement-compose-actions > p { width: 100%; }

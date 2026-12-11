@@ -329,7 +329,7 @@ export default function InventarioView({
   );
   const hayFiltroActivo = chips.length > 0;
   return (
-<div className="inventory-view inventory-workspace inventory-stagger min-w-0 space-y-4 pb-8 font-sans text-content-1 dark:text-content-1">
+<div className="inventory-view inventory-workspace inventory-canvas inventory-stagger min-w-0 pb-8 font-sans text-content-1 dark:text-content-1">
 
   {/* 1. ENCABEZADO Y ACCIONES PRINCIPALES */}
   <Card className="relative z-10 overflow-visible border-brand/15 p-0 shadow-panel">
@@ -410,7 +410,7 @@ export default function InventarioView({
   </Card>
 
   {/* 2. PANEL DE FILTROS BaSQUEDA Y SELECCIÓN EN GRID */}
-    <div className="w-full min-w-0 space-y-2 rounded-2xl border border-line bg-surface-1 p-2.5 shadow-sm sm:p-3">
+    <div className="inventory-filter-panel w-full min-w-0 space-y-2 border border-line bg-surface-1 p-2.5 sm:p-3">
 
     {/* Solo se muestra una instancia del buscador: la flotante reemplaza a la de arriba mientras se desplaza. */}
     <div ref={buscadorPrincipalRef} aria-hidden={mostrarBuscadorFlotante} className={`space-y-1.5 transition-opacity duration-150 ${mostrarBuscadorFlotante ? 'pointer-events-none invisible' : ''}`}>
@@ -605,7 +605,7 @@ export default function InventarioView({
 
   {/* 3. TABLA Y LISTADO DE BIENES CON MATRIZ COMPLETA DE ACCIONES */}
   {/* Chips de filtros + controles de vista */}
-    <div className="relative z-20 flex flex-wrap items-center gap-2">
+    <div className="inventory-results-toolbar relative z-20 flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
           {chips.length === 0 && (
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-content-3 dark:text-content-2">Sin filtros</span>

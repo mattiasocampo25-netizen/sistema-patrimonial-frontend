@@ -2482,6 +2482,32 @@ select:-webkit-autofill:focus {
 .fc10-redesign .fc10-empty-state { min-height: 0 !important; padding: 1.5rem 1rem !important; border-color: var(--fc10-line) !important; background: #fbfdfc !important; }
 .fc10-redesign .fc10-empty-state > span { width: 3rem; height: 3rem; margin-bottom: .7rem; background: #dff3ed !important; color: #087f78 !important; }
 .fc10-redesign .fc10-empty-state .text-title { color: var(--fc10-ink) !important; }
+.dark .fc10-redesign {
+  --fc10-ink: #e6f2f0;
+  --fc10-muted: #a8c1c2;
+  --fc10-line: #31535a;
+}
+.dark .fc10-redesign .records-hero,
+.dark .fc10-redesign .fc10-results { background: #102c34 !important; box-shadow: 0 8px 22px rgb(0 0 0 / .16) !important; }
+.dark .fc10-redesign .module-page-header > div:first-child > span { background: #184d50 !important; color: #83e2d1 !important; }
+.dark .fc10-redesign .module-page-header > div:last-child > button,
+.dark .fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button,
+.dark .fc10-redesign .fc10-period button[aria-haspopup="listbox"] { background: #193b43 !important; color: var(--fc10-ink) !important; }
+.dark .fc10-redesign .module-page-header > div:last-child > button:hover,
+.dark .fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button:not([aria-pressed="true"]):hover { background: #24515a !important; }
+.dark .fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button[aria-pressed="true"] { background: #0a8a7e !important; border-color: #0a8a7e !important; color: #fff !important; }
+.dark .fc10-redesign .fc10-period { background: #173840 !important; }
+.dark .fc10-redesign .fc10-period button[aria-haspopup="listbox"] span { color: var(--fc10-ink) !important; }
+.dark .fc10-redesign .fc10-results > div:first-child,
+.dark .fc10-redesign .fc10-results > div:nth-child(2) { background: #102c34 !important; }
+.dark .fc10-redesign .fc10-results input { background: #193b43 !important; border-color: var(--fc10-line) !important; color: var(--fc10-ink) !important; }
+.dark .fc10-redesign .fc10-results input::placeholder { color: var(--fc10-muted) !important; }
+.dark .fc10-redesign .fc10-empty-state { background: #173840 !important; }
+.dark .fc10-redesign .fc10-empty-state > span { background: #20534f !important; color: #83e2d1 !important; }
+.dark .fc10-redesign .fc10-empty-state p { color: var(--fc10-muted) !important; }
+.dark .fc10-redesign .fc10-empty-state .text-title { color: var(--fc10-ink) !important; }
+.dark .fc10-redesign .fc10-results [role="status"]:not(.fc10-empty-state) { background: #193b43 !important; }
+.dark .fc10-redesign .fc10-results .group.relative { background: #173840 !important; border-color: var(--fc10-line) !important; }
 @media (max-width: 760px) {
   .fc10-redesign { margin-inline: -.5rem; padding-inline: .5rem; border-radius: 0; }
   .fc10-redesign .fc10-hero { padding: 1rem .75rem .8rem !important; }

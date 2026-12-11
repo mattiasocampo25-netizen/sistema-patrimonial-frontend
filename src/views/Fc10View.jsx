@@ -134,7 +134,7 @@ export default function Fc10View({
   };
 
   return (
-    <div className="module-screen records-workspace flex flex-col flex-1 space-y-3.5 pb-6">
+    <div className="module-screen records-workspace fc10-redesign flex flex-col flex-1 space-y-3.5 pb-6">
       <Card className="records-hero overflow-hidden border-brand/15 p-0 shadow-panel">
         <div className="fc10-hero bg-transparent p-0 text-content-1 sm:p-0">
           {/* Cabecera: identidad a la izquierda, acciones a la derecha.
@@ -213,7 +213,7 @@ export default function Fc10View({
           </div>
         </div>
       </Card>
-      <section className="overflow-hidden rounded-panel border border-line bg-surface-1 shadow-card" aria-label="Resultados del historial FC-10">
+      <section className="fc10-results overflow-hidden rounded-panel border border-line bg-surface-1 shadow-card" aria-label="Resultados del historial FC-10">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2/70 px-4 py-3 sm:px-5">
           <div>
             <h2 className="text-body font-bold text-content-1">Actas de {nombreMes} {fc10Year} <span className="ml-1 inline-flex rounded-full bg-brand-soft px-2 py-0.5 align-middle text-label font-bold text-brand-text">{filteredFC10.length}</span></h2>

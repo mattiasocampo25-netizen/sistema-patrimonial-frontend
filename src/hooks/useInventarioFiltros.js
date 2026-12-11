@@ -112,6 +112,10 @@ export function useInventarioFiltros({ bienes, dependenciaActual, fc10List, user
     setSeleccionados(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
     anclaSeleccionRef.current = id;
   }, []);
+  const quitarDeSeleccion = useCallback(ids => {
+    const quitar = new Set(ids);
+    setSeleccionados(prev => prev.filter(id => !quitar.has(id)));
+  }, []);
   const limpiarSeleccion = useCallback(() => { anclaSeleccionRef.current = null; setSeleccionados([]); }, []);
   // La selección pertenece al usuario, no al filtro/página visible: se conserva
   // al buscar o paginar para poder construir un FC-03 con bienes de varias
@@ -134,7 +138,6 @@ useEffect(() => {
     setFiltroMes(''); setFiltroSubcuenta(''); setFiltroAnalitico1('');
     setFiltroAnalitico2(''); setFiltroQR('ALL'); setFiltroFC10('ALL');
     setFiltroEstado('ALL'); setFiltroPendiente(''); setSearchInput(''); setSearchTerm(''); setOrden({ campo: 'rotulo', dir: 'asc' }); setCurrentPage(1);
-    setSeleccionados([]);
   }, []);
 
   const hasFilters = Boolean(
@@ -569,7 +572,7 @@ useEffect(() => {
     funcionariosUnicos, ubicacionesUnicas, ubicacionesConBienes, aniosUnicos,
     subcuentasUnicas, analiticos1Unicos, analiticos2Unicos,
     stats, pendientes, bienesLibresParaAsignar, filteredBienes, paginatedBienes, itemsPaginados, totalPages,
-    itemsPorPagina, cambiarPaginaTam, seleccionados, toggleSeleccion, limpiarSeleccion,
+    itemsPorPagina, cambiarPaginaTam, seleccionados, toggleSeleccion, quitarDeSeleccion, limpiarSeleccion,
     vistaInv, cambiarVistaInv, urlFiltrosActual
   };
 }

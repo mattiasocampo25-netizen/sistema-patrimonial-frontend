@@ -149,6 +149,8 @@ export default function InventarioView({
   renderPagination,
   seleccionados,
   toggleSeleccion,
+  quitarDeSeleccion,
+  avisar,
   limpiarSeleccion,
   vistaInv,
   cambiarVistaInv,
@@ -289,6 +291,42 @@ export default function InventarioView({
   if (filtroFC10 !== 'ALL') chips.push({ id: 'fc10', label: 'FC-10: ' + (filtroFC10 === 'YES' ? 'Con acta' : 'Sin acta'), limpiar: limpiarPag(() => setFiltroFC10('ALL')) });
   if (filtroEstado !== 'ALL') chips.push({ id: 'est', label: filtroEstado, limpiar: limpiarPag(() => setFiltroEstado('ALL')) });
   if (filtroPendiente) chips.push({ id: 'pend', label: PENDIENTE_LABELS[filtroPendiente] || filtroPendiente, limpiar: limpiarPag(() => setFiltroPendiente('')) });
+  function abrirTrasladoSeleccionado() {
+    const lote = bienes.filter(bien => seleccionados.includes(bien.id));
+    if (lote.length !== seleccionados.length) {
+      avisar('Hay bienes seleccionados que ya no están disponibles. Revisá la selección antes de crear el traslado.', 'warning');
+      return;
+    }
+    openFC11Modal(lote);
+  }
+
+  async function aplicarEstadoMasivo() {
+    setCambiandoEstadoMasivo(true);
+    const completados = [];
+    try {
+      for (const bien of bienes.filter(item => seleccionados.includes(item.id))) {
+        if (await onMoverEstado(bien, estadoMasivo, { enLote: true })) completados.push(bien.id);
+      }
+    } finally {
+      quitarDeSeleccion(completados);
+      const pendientes = seleccionados.length - completados.length;
+      avisar(completados.length + ' de ' + seleccionados.length + ' bienes en el estado elegido.' +
+        (pendientes ? ' Quedan ' + pendientes + ' seleccionados para reintentar.' : ''), pendientes ? 'warning' : 'success');
+      if (!pendientes) setEstadoMasivo('');
+      setCambiandoEstadoMasivo(false);
+    }
+  }
+
+  const estadoVacio = (
+    <EmptyState
+      icon={hasFilters ? 'fa-filter-circle-xmark' : 'fa-boxes-packing'}
+      titulo={hasFilters ? 'Ningún bien coincide con los filtros' : 'Todavía no hay bienes cargados'}
+      descripcion={hasFilters ? 'Probá con menos filtros o restablecelos para ver todo el inventario.'
+        : isAdmin ? 'Importá un CSV con la plantilla o creá el primer registro a mano.' : 'Los bienes aparecerán aquí cuando se registren.'}
+      accionLabel={hasFilters ? 'Restablecer filtros' : isAdmin ? 'Añadir bien' : undefined}
+      onAccion={hasFilters ? clearAllFilters : isAdmin ? () => { setBienEditing(null); setIsBienModalOpen(true); } : undefined}
+    />
+  );
   const hayFiltroActivo = chips.length > 0;
   return (
 <div className="inventory-view inventory-stagger min-w-0 space-y-2.5 pb-6 font-sans text-content-1 dark:text-content-1">
@@ -376,7 +414,15 @@ export default function InventarioView({
 
     {/* Solo se muestra una instancia del buscador: la flotante reemplaza a la de arriba mientras se desplaza. */}
     <div ref={buscadorPrincipalRef} aria-hidden={mostrarBuscadorFlotante} className={`space-y-1.5 transition-opacity duration-150 ${mostrarBuscadorFlotante ? 'pointer-events-none invisible' : ''}`}>
-    <div className="relative block w-full min-w-0">
+    <div className="relative block w-full min-w-0"
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setShowHistorial(false); }}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && showHistorial) {
+          event.stopPropagation();
+          searchRef?.current?.focus();
+          setShowHistorial(false);
+        }
+      }}>
       <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-content-3 text-sm pointer-events-none"></i>
       <input
         type="search"
@@ -390,7 +436,6 @@ export default function InventarioView({
         value={searchTerm}
         onChange={(e) => { setSearchTerm(e.target.value); setSearchInput(e.target.value); setCurrentPage(1); }}
         onFocus={() => setShowHistorial(true)}
-        onBlur={() => setTimeout(() => setShowHistorial(false), 150)}
         onKeyDown={(e) => { if (e.key === 'Enter' && searchTerm.trim()) { guardarReciente(searchTerm); setShowHistorial(false); } }}
         className="inventory-search-input block h-10 w-full min-w-0 rounded-control border border-line bg-surface-1 py-2 pl-11 pr-11 text-sm font-medium text-content-1 placeholder:text-content-3 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-[border-color,box-shadow] duration-[var(--dur-fast)]"
       />
@@ -699,10 +744,10 @@ export default function InventarioView({
                           <i className="fa-solid fa-user-gear text-[11px]"></i> Asignar
                         </button>}
                         {isAdmin && onMoverEstado && <span className="inline-flex items-center gap-1 rounded-control bg-white/10 px-2">
-                          <select value={estadoMasivo} onChange={event => setEstadoMasivo(event.target.value)} aria-label="Nuevo estado de los bienes seleccionados" className="h-9 max-w-32 bg-transparent text-xs font-semibold text-white outline-none [&>option]:text-zinc-900"><option value="">Estado…</option>{ESTADOS_CONSERVACION.filter(estado => estado !== 'De Baja').map(estado => <option key={estado} value={estado}>{estado}</option>)}</select>
-                          <button type="button" disabled={!estadoMasivo || cambiandoEstadoMasivo} onClick={async () => { setCambiandoEstadoMasivo(true); try { for (const item of bienes.filter(bien => seleccionados.includes(bien.id))) await onMoverEstado(item, estadoMasivo); setEstadoMasivo(''); limpiarSeleccion(); } finally { setCambiandoEstadoMasivo(false); } }} className="rounded px-2 py-1 text-xs font-bold hover:bg-white/15 disabled:opacity-40">{cambiandoEstadoMasivo ? 'Guardando…' : 'Aplicar'}</button>
+                          <select disabled={cambiandoEstadoMasivo} value={estadoMasivo} onChange={event => setEstadoMasivo(event.target.value)} aria-label="Nuevo estado de los bienes seleccionados" className="h-9 max-w-32 bg-transparent text-xs font-semibold text-white outline-none [&>option]:text-zinc-900"><option value="">Estado…</option>{ESTADOS_CONSERVACION.filter(estado => estado !== 'De Baja').map(estado => <option key={estado} value={estado}>{estado}</option>)}</select>
+                          <button type="button" disabled={!estadoMasivo || cambiandoEstadoMasivo} onClick={aplicarEstadoMasivo} className="rounded px-2 py-1 text-xs font-bold hover:bg-white/15 disabled:opacity-40">{cambiandoEstadoMasivo ? 'Guardando…' : 'Aplicar'}</button>
                         </span>}
-                        {isAdmin && openFC11Modal && <button onClick={() => openFC11Modal(filteredBienes.filter(item => seleccionados.includes(item.id)))} title="Crear un FC-11 único para todos los bienes seleccionados" className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-control text-xs font-bold bg-surface-1/15 dark:bg-surface-1/10 hover:bg-surface-1/25 dark:hover:bg-surface-2/20 transition-all cursor-pointer">
+                        {isAdmin && openFC11Modal && <button onClick={abrirTrasladoSeleccionado} title="Crear un FC-11 único para todos los bienes seleccionados" className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-control text-xs font-bold bg-surface-1/15 dark:bg-surface-1/10 hover:bg-surface-1/25 dark:hover:bg-surface-2/20 transition-all cursor-pointer">
                           <i className="fa-solid fa-truck-fast text-[11px]"></i> FC-11 ({seleccionados.length})
                         </button>}
                         <button onClick={() => onExportarSeleccion?.('csv')} title="Exportar bienes seleccionados a CSV" className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-control text-xs font-bold bg-surface-1/15 dark:bg-surface-1/10 hover:bg-surface-1/25 dark:hover:bg-surface-2/20 transition-all cursor-pointer">
@@ -792,7 +837,7 @@ export default function InventarioView({
                             );
                           })}
                         </div>
-                      ) : <div className="py-8"><EmptyState icon="fa-filter-circle-xmark" titulo="No hay bienes para mostrar" descripcion="Prueba quitando algún filtro o cambia las palabras de búsqueda." accionLabel="Restablecer filtros" onAccion={clearAllFilters} /></div>}
+                      ) : <div className="py-8">{estadoVacio}</div>}
                     </div>
                     ) : vistaInv === 'tarjetas' ? (
                     <div className="p-4 sm:p-5">
@@ -823,15 +868,7 @@ export default function InventarioView({
                         ))}
                         {itemsPaginados.length === 0 && (
                           <div className="col-span-full">
-                            <EmptyState
-                              icon={hasFilters ? 'fa-filter-circle-xmark' : 'fa-boxes-packing'}
-                              titulo={hasFilters ? 'Ningún bien coincide con los filtros' : 'Todavía no hay bienes cargados'}
-                              descripcion={hasFilters
-                                ? 'Probá con menos filtros o restablecelos para ver todo el inventario.'
-                                : 'Importá un CSV con la plantilla o creá el primer registro a mano.'}
-                              accionLabel={hasFilters ? 'Restablecer filtros' : 'Añadir bien'}
-                              onAccion={hasFilters ? clearAllFilters : (isAdmin ? () => { setBienEditing(null); setIsBienModalOpen(true); } : undefined)}
-                            />
+                            {estadoVacio}
                           </div>
                         )}
                       </div>
@@ -840,15 +877,7 @@ export default function InventarioView({
                     /* Kanban: una columna por estado, arrastrar para reclasificar */
                     <div className="p-4 sm:p-5 bg-surface-2/50 dark:bg-black/10">
                       {filteredBienes.length === 0 ? (
-                        <EmptyState
-                          icon={hasFilters ? 'fa-filter-circle-xmark' : 'fa-boxes-packing'}
-                          titulo={hasFilters ? 'Ningún bien coincide con los filtros' : 'Todavía no hay bienes cargados'}
-                          descripcion={hasFilters
-                            ? 'Probá con menos filtros o restablecelos para ver todo el inventario.'
-                            : 'Importá un CSV con la plantilla o creá el primer registro a mano.'}
-                          accionLabel={hasFilters ? 'Restablecer filtros' : isAdmin ? 'Añadir bien' : undefined}
-                          onAccion={hasFilters ? clearAllFilters : (isAdmin ? () => { setBienEditing(null); setIsBienModalOpen(true); } : undefined)}
-                        />
+                        estadoVacio
                       ) : (
                         <KanbanBienes
                           bienes={filteredBienes}
@@ -1020,15 +1049,7 @@ export default function InventarioView({
                           {itemsPaginados.length === 0 && (
                             <TRow>
                               <TD colSpan="5" className="p-0">
-                                <EmptyState
-                                  icon={hasFilters ? 'fa-filter-circle-xmark' : 'fa-boxes-packing'}
-                                  titulo={hasFilters ? 'Ningún bien coincide con los filtros' : 'Todavía no hay bienes cargados'}
-                                  descripcion={hasFilters
-                                    ? 'Probá con menos filtros o restablecelos para ver todo el inventario.'
-                                    : 'Importá un CSV con la plantilla o creá el primer registro a mano.'}
-                                  accionLabel={hasFilters ? 'Restablecer filtros' : 'Añadir bien'}
-                                  onAccion={hasFilters ? clearAllFilters : (isAdmin ? () => { setBienEditing(null); setIsBienModalOpen(true); } : undefined)}
-                                />
+                                {estadoVacio}
                               </TD>
                             </TRow>
                           )}

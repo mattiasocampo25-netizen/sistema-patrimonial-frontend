@@ -898,9 +898,10 @@ useEffect(() => {
     setEstructurasDB, setUsuariosList, setFuncionariosPadron,
     setDbError, setIsLoading, setFichaBien
   });
-  const anuncioPendienteLectura = isAuthenticated
-    ? misNotificaciones.find(n => n.accion === 'anuncio' && !n.leido)
-    : null;
+  // Las novedades de versión se muestran únicamente mediante el changelog
+  // global de app_config. Los anuncios manuales no deben bloquear la app ni
+  // duplicarse como modales de lectura obligatoria.
+  const anuncioPendienteLectura = null;
   const resolverConflictoOffline = async (conflicto) => {
     if (!conflicto?.clave) return;
     await descartarAccionOffline(conflicto.clave);

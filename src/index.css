@@ -2407,6 +2407,18 @@ select:-webkit-autofill:focus {
   .records-workspace .fc10-hero .border-t > span { text-align: left; }
   .records-workspace .fc10-selection-row { grid-template-columns: 1fr; row-gap: .45rem; }
 }
+.inventory-workspace { gap: .75rem !important; }
+.inventory-workspace > :first-child .inventory-header { padding: 1rem 1.25rem .8rem !important; }
+.inventory-workspace > :first-child .inventory-filter-pills { margin-top: .6rem !important; padding-top: .6rem !important; }
+.inventory-workspace .inventory-command-surface { margin-top: 0 !important; padding-block: .3rem !important; }
+.inventory-workspace .inventory-toolbar { min-height: 2.5rem !important; }
+.inventory-workspace .inventory-actions button { min-height: 2.25rem !important; }
+.inventory-workspace > :nth-child(2) { gap: .6rem !important; padding: .7rem !important; }
+.inventory-workspace > :nth-child(2) .inventory-search-input { height: 2.55rem !important; }
+.inventory-workspace > :nth-child(2) .grid { gap: .35rem !important; }
+.inventory-workspace > :nth-child(2) .grid > button,
+.inventory-workspace > :nth-child(2) [role="button"] { min-height: 2.3rem !important; }
+.inventory-workspace > :nth-child(3) { padding-block: .35rem !important; }
 .announcement-workspace .announcement-compose-fields { width: 100%; }
 .announcement-workspace .announcement-compose textarea { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; line-height: 1.5; }
 .announcement-workspace .announcement-compose-actions > button { margin-left: auto; }

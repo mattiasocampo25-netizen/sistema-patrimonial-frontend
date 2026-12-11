@@ -2667,6 +2667,28 @@ select:-webkit-autofill:focus {
 .bien-modal-dialog [id^="bien-seccion-"] { border-radius: .65rem !important; box-shadow: none !important; }
 .dark .users-workspace .users-hero,
 .dark .users-workspace .users-summary > div { background: var(--surface-1) !important; border-color: var(--line) !important; }
+/* Los módulos administrativos deben seguir el ancho del workspace. Algunas
+   combinaciones de flex y max-width los estaban encogiendo al tamaño de su
+   contenido y dejaban grandes zonas vacías en pantallas amplias. */
+@media (min-width: 1024px) {
+  .workspace-main > .tab-enter {
+    width: 100% !important;
+    max-width: none !important;
+    align-self: stretch !important;
+  }
+  .workspace-main > .tab-enter > .module-screen,
+  .workspace-main > .tab-enter > .inventory-view {
+    width: 100% !important;
+    max-width: none !important;
+    align-self: stretch !important;
+  }
+  .workspace-main > .tab-enter > .users-workspace,
+  .workspace-main > .tab-enter > .audit-workspace,
+  .workspace-main > .tab-enter > .approvals-workspace,
+  .workspace-main > .tab-enter > .announcement-workspace {
+    flex: 1 1 auto !important;
+  }
+}
 @media (max-width: 800px) {
   .dashboard-redesign > header { padding-block: .6rem !important; }
   .approvals-workspace .hero-institutional,

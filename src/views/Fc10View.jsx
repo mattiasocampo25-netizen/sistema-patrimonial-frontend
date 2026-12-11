@@ -177,7 +177,7 @@ export default function Fc10View({
             }
           />
 
-          <Toolbar className="mt-5 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(410px,0.92fr)]">
+          <Toolbar className="fc10-filters mt-4 grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(410px,0.92fr)]">
             <div className="min-w-0 self-end">
               <span id="fc10-stage-label" className="mb-1.5 block text-[10px] font-bold uppercase tracking-widest text-content-3">Mostrar actas por firma</span>
               <ChipGroup aria-labelledby="fc10-stage-label" className="w-full">
@@ -201,7 +201,7 @@ export default function Fc10View({
               descripcion="Periodo del historial"
               ayuda="Se incluyen actas entregadas o devueltas durante el mes seleccionado."
               conteosMes={conteosFC10PorMes}
-              className="w-full self-end"
+              className="fc10-period w-full self-end"
             />
           </Toolbar>
           <div className="fc10-selection-row mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3">

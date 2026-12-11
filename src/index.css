@@ -2428,63 +2428,58 @@ select:-webkit-autofill:focus {
   .announcement-workspace .announcement-compose-actions > p { width: 100%; }
 }
 
-/* FC-10 v3: módulo rediseñado como bandeja de trámite, con identidad propia. */
+/* FC-10: superficie de trabajo clara con controles legibles. */
 .fc10-redesign {
-  --fc10-ink: #103b43;
-  --fc10-muted: #617981;
-  --fc10-line: #dce9e6;
-  --fc10-soft: #eef8f5;
-  gap: .8rem !important;
-  background: #f3f8f7;
-  border-radius: 1.25rem;
-  padding: 1rem clamp(.75rem, 1.8vw, 1.5rem) 1.5rem;
+  --fc10-ink: #17343d;
+  --fc10-muted: #60757b;
+  --fc10-line: #dce7e5;
+  gap: .75rem !important;
+  padding-bottom: 1.5rem;
 }
 .fc10-redesign .records-hero {
-  border: 0 !important;
-  border-radius: 1.1rem !important;
-  background: linear-gradient(135deg, #0e3e47 0%, #0d6d68 58%, #159184 100%) !important;
-  box-shadow: 0 14px 30px rgb(10 68 70 / .16) !important;
-  color: #fff;
+  border: 1px solid var(--fc10-line) !important;
+  border-radius: 1rem !important;
+  background: var(--surface-1) !important;
+  box-shadow: 0 5px 18px rgb(17 55 59 / .05) !important;
 }
-.fc10-redesign .fc10-hero { padding: 1.25rem 1.35rem 1rem !important; }
-.fc10-redesign .module-page-header { align-items: flex-start !important; gap: 1rem !important; }
+.fc10-redesign .fc10-hero { padding: 1.1rem 1.25rem .8rem !important; }
+.fc10-redesign .module-page-header { align-items: center !important; gap: 1rem !important; }
 .fc10-redesign .module-page-header > div:first-child { align-items: center; }
 .fc10-redesign .module-page-header > div:first-child > span {
-  background: rgb(255 255 255 / .14) !important;
-  color: #fff !important;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16);
+  background: #e3f4ef !important;
+  color: #087f78 !important;
 }
 .fc10-redesign .module-page-header h1,
-.fc10-redesign .module-page-header p { color: #fff !important; }
-.fc10-redesign .module-page-header p { opacity: .78; }
+.fc10-redesign .module-page-header p { color: var(--fc10-ink) !important; }
+.fc10-redesign .module-page-header p { color: var(--fc10-muted) !important; }
 .fc10-redesign .module-page-header > div:last-child > button {
-  border-color: rgb(255 255 255 / .2) !important;
-  background: rgb(255 255 255 / .12) !important;
-  color: #fff !important;
-  box-shadow: none !important;
+  border-color: var(--fc10-line) !important;
+  background: var(--surface-1) !important;
+  color: var(--fc10-ink) !important;
 }
-.fc10-redesign .module-page-header > div:last-child > button:hover { background: rgb(255 255 255 / .2) !important; }
-.fc10-redesign .fc10-hero > .toolbar {
-  margin-top: 1.15rem !important;
-  padding: .75rem;
-  border: 1px solid rgb(255 255 255 / .16);
-  border-radius: .9rem;
-  background: rgb(4 44 51 / .25);
-}
-.fc10-redesign .fc10-hero .text-content-3 { color: rgb(230 249 244 / .68) !important; }
-.fc10-redesign .fc10-hero [role="group"] { border-color: rgb(255 255 255 / .15) !important; background: rgb(255 255 255 / .1) !important; }
-.fc10-redesign .fc10-hero [role="group"] button[aria-pressed="true"] { background: #fff !important; color: var(--fc10-ink) !important; }
-.fc10-redesign .fc10-hero [role="group"] button:not([aria-pressed="true"]) { color: #fff !important; }
-.fc10-redesign .fc10-selection-row { margin-top: .8rem !important; border-color: rgb(255 255 255 / .16) !important; padding-top: .75rem !important; }
+.fc10-redesign .module-page-header > div:last-child > button:hover { background: #edf7f4 !important; }
+.fc10-redesign .module-page-header > div:last-child > button:disabled { opacity: .5; }
+.fc10-redesign .fc10-filters { align-items: end; }
+.fc10-redesign .fc10-filters > div:first-child > span { color: var(--fc10-muted) !important; }
+.fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] { background: transparent !important; }
+.fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button { color: var(--fc10-ink) !important; background: var(--surface-1) !important; border-color: var(--fc10-line) !important; }
+.fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button[aria-pressed="true"] { background: #087f78 !important; border-color: #087f78 !important; color: #fff !important; }
+.fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button span { color: inherit !important; }
+.fc10-redesign .fc10-period { background: #f4f8f7 !important; border-color: var(--fc10-line) !important; }
+.fc10-redesign .fc10-period span { color: var(--fc10-muted) !important; }
+.fc10-redesign .fc10-period > div:first-child span:nth-child(2) { color: var(--fc10-ink) !important; }
+.fc10-redesign .fc10-period button[aria-haspopup="listbox"] { background: var(--surface-1) !important; color: var(--fc10-ink) !important; border-color: var(--fc10-line) !important; }
+.fc10-redesign .fc10-period button[aria-haspopup="listbox"] span { color: var(--fc10-ink) !important; }
+.fc10-redesign .fc10-selection-row { margin-top: .8rem !important; border-color: var(--fc10-line) !important; padding-top: .75rem !important; }
 .fc10-redesign .fc10-selection-row label,
-.fc10-redesign .fc10-selection-row span { color: rgb(255 255 255 / .78) !important; }
+.fc10-redesign .fc10-selection-row span { color: var(--fc10-muted) !important; }
 .fc10-redesign .fc10-results { border: 1px solid var(--fc10-line) !important; border-radius: 1.1rem !important; box-shadow: 0 10px 26px rgb(20 70 70 / .06) !important; }
 .fc10-redesign .fc10-results > div:first-child { background: #fff !important; border-color: var(--fc10-line) !important; padding: 1rem 1.2rem !important; }
 .fc10-redesign .fc10-results > div:first-child h2 { color: var(--fc10-ink) !important; font-size: 1rem !important; }
 .fc10-redesign .fc10-results > div:first-child p,
 .fc10-redesign .fc10-results > div:first-child span { color: var(--fc10-muted) !important; }
 .fc10-redesign .fc10-results > div:nth-child(2) { padding: 1rem !important; background: #fbfefd; }
-.fc10-redesign .fc10-empty-state { min-height: 0 !important; padding: 2rem 1rem !important; border-color: #cfe2de !important; background: linear-gradient(180deg, #fbfefd, #f3faf8) !important; }
+.fc10-redesign .fc10-empty-state { min-height: 0 !important; padding: 1.5rem 1rem !important; border-color: var(--fc10-line) !important; background: #fbfdfc !important; }
 .fc10-redesign .fc10-empty-state > span { width: 3rem; height: 3rem; margin-bottom: .7rem; background: #dff3ed !important; color: #087f78 !important; }
 .fc10-redesign .fc10-empty-state .text-title { color: var(--fc10-ink) !important; }
 @media (max-width: 760px) {

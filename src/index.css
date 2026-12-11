@@ -2387,7 +2387,7 @@ select:-webkit-autofill:focus {
 .records-workspace .fc10-selection-row { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: center; column-gap: 1rem; }
 .records-workspace .fc10-selection-row > span { width: 100%; justify-self: stretch; }
 .records-workspace .fc10-hero .empty-state-actions button { background: var(--brand); color: white; }
-.records-workspace .fc10-empty-state { min-height: 11rem; padding-block: 1.5rem; }
+.records-workspace .fc10-empty-state { min-height: 0 !important; padding: 1.25rem 1rem !important; }
 .records-workspace .fc10-empty-state > span { margin-bottom: .75rem; }
 .records-workspace .fc10-empty-state > p + p { max-width: 30rem; }
 @media (max-width: 1180px) {

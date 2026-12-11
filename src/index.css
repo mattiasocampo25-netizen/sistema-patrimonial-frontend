@@ -2596,6 +2596,84 @@ select:-webkit-autofill:focus {
   .inventory-workspace.inventory-canvas .inventory-view-count { margin-left: 0; padding-left: 0 !important; border-left: 0 !important; }
   .inventory-workspace.inventory-canvas .inventory-filter-panel > .grid { grid-template-columns: 1fr; }
 }
+
+/* Ritmo compartido de los módulos administrativos. */
+@media (min-width: 1024px) {
+  .sidebar-premium[class*="lg:w-[256px]"] { width: 264px !important; }
+}
+.sidebar-premium nav button { min-height: 2.4rem !important; padding-block: .45rem !important; }
+.sidebar-premium nav .text-body,
+.sidebar-premium nav .text-label { font-size: .78rem !important; line-height: 1.3 !important; }
+.sidebar-premium nav button[aria-current="page"] { border-radius: .65rem !important; }
+.dashboard-redesign,
+.approvals-workspace,
+.audit-workspace,
+.users-workspace,
+.announcement-workspace { max-width: 1540px; margin-inline: auto; }
+.dashboard-redesign > header { padding: .35rem .25rem 1rem !important; min-height: 0 !important; }
+.dashboard-redesign > header > div:first-child > div:first-child { margin-bottom: .65rem !important; }
+.dashboard-redesign > header h1 { font-size: clamp(1.85rem, 2.6vw, 2.6rem) !important; line-height: 1.12 !important; }
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button { min-height: 7rem !important; padding: 1.15rem 1.25rem !important; }
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button > span:nth-child(2) { margin-top: .65rem !important; font-size: clamp(1.8rem, 2.2vw, 2.15rem) !important; }
+.dashboard-redesign .dashboard-workspaces-grid { gap: .85rem !important; }
+.dashboard-redesign .dashboard-workspaces-grid > section > div.divide-y > button { min-height: 3.75rem !important; }
+.approvals-workspace .hero-institutional,
+.audit-workspace .audit-hero,
+.announcement-workspace .announcement-hero .hero-institutional {
+  border-radius: .9rem !important;
+  padding: 1.2rem 1.35rem !important;
+  box-shadow: none !important;
+}
+.approvals-workspace .hero-institutional h1,
+.audit-workspace .audit-hero h1,
+.announcement-workspace .announcement-hero h1 { font-size: clamp(1.5rem, 2vw, 1.8rem) !important; line-height: 1.15 !important; }
+.approvals-workspace .hero-institutional .mt-5,
+.audit-workspace .audit-hero .relative.mt-6,
+.announcement-workspace .announcement-hero .mt-4 { margin-top: .8rem !important; }
+.approvals-workspace .hero-institutional p,
+.audit-workspace .audit-hero p,
+.announcement-workspace .announcement-hero p { line-height: 1.45 !important; }
+.approvals-workspace > div:last-child,
+.users-workspace .users-table-panel,
+.announcement-workspace > div:last-child { box-shadow: none !important; }
+.approvals-workspace .table-scroll-region tbody td { vertical-align: top; }
+.approvals-workspace .table-scroll-region tbody tr + tr { border-top: 1px solid var(--line) !important; }
+.audit-workspace .audit-nav { gap: .4rem !important; }
+.audit-workspace .audit-tab { min-height: 3.35rem !important; }
+.users-workspace .users-hero {
+  padding: 1.1rem 1.25rem !important;
+  border: 1px solid var(--line) !important;
+  border-radius: .9rem !important;
+  background: var(--surface-1) !important;
+}
+.users-workspace .users-hero-content > p:first-child { margin-bottom: .5rem !important; }
+.users-workspace .users-actions { margin-top: .8rem !important; }
+.users-workspace .users-filter-row { margin-top: .75rem !important; }
+.users-workspace .users-summary { gap: .7rem !important; }
+.users-workspace .users-summary > div { padding: .8rem 1rem !important; border-radius: .75rem !important; box-shadow: none !important; }
+.users-workspace .users-summary strong { font-size: 1.5rem !important; }
+.users-workspace .users-guide { box-shadow: none !important; }
+.announcement-workspace .announcement-hero .grid > div { border-radius: .6rem !important; }
+.announcement-workspace .announcement-compose { padding: 1rem 1.2rem !important; }
+.announcement-workspace .announcement-compose h3 { margin-bottom: .75rem !important; }
+.announcement-workspace .announcement-compose-actions { margin-top: .8rem !important; }
+.bien-modal-dialog .bien-modal-header { padding: .8rem 1.2rem !important; }
+.bien-modal-dialog form > div:first-of-type { padding: .9rem 1rem !important; }
+.bien-modal-dialog form > div:first-of-type > .grid { gap: .75rem !important; }
+.bien-modal-dialog form input,
+.bien-modal-dialog form textarea,
+.bien-modal-dialog form select { text-overflow: clip !important; }
+.bien-modal-dialog form textarea { resize: vertical !important; }
+.bien-modal-dialog [id^="bien-seccion-"] { border-radius: .65rem !important; box-shadow: none !important; }
+.dark .users-workspace .users-hero,
+.dark .users-workspace .users-summary > div { background: var(--surface-1) !important; border-color: var(--line) !important; }
+@media (max-width: 800px) {
+  .dashboard-redesign > header { padding-block: .6rem !important; }
+  .approvals-workspace .hero-institutional,
+  .audit-workspace .audit-hero,
+  .announcement-workspace .announcement-hero .hero-institutional { padding: 1rem !important; }
+  .users-workspace .users-hero { padding: 1rem !important; }
+}
 @media (max-width: 640px) {
   .announcement-workspace .announcement-compose-actions > button { width: 100%; margin-left: 0; }
   .announcement-workspace .announcement-compose-actions > p { width: 100%; }

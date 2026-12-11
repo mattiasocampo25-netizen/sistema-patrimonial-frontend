@@ -750,7 +750,7 @@ export function useRealtimeSync({
     // Broadcast (TODOS) + directas. En el broadcast el leído es por
     // usuario (array `leidos`); se mapea a `leido` efectivo para la UI.
     const directas = notificaciones
-      .filter(n => n.tipoRegistro === 'NOTIFICACION' && (n.usuarioDestino === currentUser?.username || n.usuarioDestino === 'TODOS'))
+      .filter(n => n.tipoRegistro === 'NOTIFICACION' && !String(n.id || '').startsWith('release-') && (n.usuarioDestino === currentUser?.username || n.usuarioDestino === 'TODOS'))
       .map(n => (esAnuncioGlobal(n) ? { ...n, leido: (n.leidos || []).includes(currentUser?.username) } : n));
 
     if (isAdmin) {

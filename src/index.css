@@ -2781,6 +2781,28 @@ select:-webkit-autofill:focus {
 .dark .fc10-redesign .fc10-empty-state .text-title { color: var(--fc10-ink) !important; }
 .dark .fc10-redesign .fc10-results [role="status"]:not(.fc10-empty-state) { background: #193b43 !important; }
 .dark .fc10-redesign .fc10-results .group.relative { background: #173840 !important; border-color: var(--fc10-line) !important; }
+
+/* Corrección transversal de contraste: los estados internos usan tokens y no
+   superficies claras heredadas de la primera versión del rediseño. */
+.dark .fc10-redesign .module-page-header > div:last-child > button:hover,
+.dark .fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button:not([aria-pressed="true"]):hover {
+  color: var(--content-1) !important;
+}
+.dark .fc10-redesign .fc10-results > div:first-child h2,
+.dark .fc10-redesign .fc10-empty-state .text-title { color: var(--content-1) !important; }
+.dark .fc10-redesign .fc10-results > div:first-child p,
+.dark .fc10-redesign .fc10-results > div:first-child span,
+.dark .fc10-redesign .fc10-empty-state p { color: var(--content-2) !important; }
+.dark .fc10-redesign input,
+.dark .fc10-redesign select,
+.dark .fc10-redesign textarea { color: var(--content-1); }
+
+/* Tamaños operativos mínimos en controles y metadatos críticos. */
+.fc10-redesign button,
+.fc10-redesign input,
+.fc10-redesign select { min-height: 2.5rem; }
+.fc10-redesign .fc10-results [role="status"] { font-size: .8125rem; }
+.ui-toast { max-width: min(28rem, calc(100vw - 2rem)); }
 @media (max-width: 760px) {
   .fc10-redesign { margin-inline: -.5rem; padding-inline: .5rem; border-radius: 0; }
   .fc10-redesign .fc10-hero { padding: 1rem .75rem .8rem !important; }

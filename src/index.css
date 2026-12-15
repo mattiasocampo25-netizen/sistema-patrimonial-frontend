@@ -2809,4 +2809,19 @@ select:-webkit-autofill:focus {
   .fc10-redesign .module-page-header > div:last-child { width: 100%; }
   .fc10-redesign .module-page-header > div:last-child > button { flex: 1 1 auto; }
   .fc10-redesign .fc10-results > div:first-child { padding-inline: .85rem !important; }
+  .fc10-redesign .fc10-filters > div:first-child,
+  .fc10-redesign .fc10-filters .fc10-period { min-width: 0; }
+  .fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button { min-width: 0; justify-content: center; }
+  .fc10-redesign .fc10-selection-row > span { flex: 1 1 100%; line-height: 1.45; }
+  .fc10-redesign .fc10-results > div:first-child { align-items: stretch; }
+  .fc10-redesign .fc10-results > div:first-child > div { min-width: 0; }
+  .fc10-redesign .fc10-results > div:first-child .relative { width: 100%; }
+}
+
+/* Evita que los modales altos queden ocultos detrás de la barra del móvil. */
+@media (max-width: 640px) {
+  [role="dialog"] { max-height: calc(100dvh - 1rem); }
+  .modalOverlay [role="dialog"],
+  .fixed.inset-0 [role="dialog"] { margin-block: .5rem; }
 }

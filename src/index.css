@@ -2825,3 +2825,16 @@ select:-webkit-autofill:focus {
   .modalOverlay [role="dialog"],
   .fixed.inset-0 [role="dialog"] { margin-block: .5rem; }
 }
+
+/* Metadatos administrativos: 9–10px se vuelven difíciles de leer en
+   pantallas reales. Se eleva solo la información secundaria, no los iconos
+   ni la tipografía principal de las tablas. */
+.approvals-workspace [class*="text-[9px]"],
+.audit-workspace [class*="text-[9px]"],
+.announcement-workspace [class*="text-[9px]"],
+.approvals-workspace [class*="text-[10px]"],
+.audit-workspace [class*="text-[10px]"],
+.announcement-workspace [class*="text-[10px]"] {
+  font-size: .75rem;
+  line-height: 1.25rem;
+}

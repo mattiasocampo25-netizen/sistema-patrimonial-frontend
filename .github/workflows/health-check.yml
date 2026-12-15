@@ -66,12 +66,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - name: Ejecutar pruebas deterministas
-        run: |
-          find test -maxdepth 1 -name '*.test.mjs' \
-            ! -name 'harness.test.mjs' \
-            ! -name 'smoke.test.mjs' \
-            ! -name 'modulos.smoke.test.mjs' \
-            -print0 | xargs -0 node --test --test-force-exit
+        run: npm run test:ci
       - run: npm run build
 
   notify-failure:

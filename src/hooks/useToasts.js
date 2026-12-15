@@ -53,10 +53,11 @@ export function useToasts() {
 
   useEffect(() => {
     const timers = timersRef.current;
+    const keys = keysRef.current;
     return () => {
       timers.forEach(timer => clearTimeout(timer));
       timers.clear();
-      keysRef.current.clear();
+      keys.clear();
     };
   }, []);
 

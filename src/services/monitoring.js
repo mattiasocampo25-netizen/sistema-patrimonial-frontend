@@ -1,4 +1,5 @@
 import { supabase } from '../supabaseClient';
+import { crearTraceId } from '../utils/trace';
 
 const LIMITE_DETALLE = 600;
 const CLAVE_EVENTOS = 'sigep_monitor_eventos';
@@ -26,6 +27,7 @@ async function informarAlDesarrollador(evento) {
       dependencia: null,
       titulo: `Error de usuario · ${evento.contexto}`,
       mensaje: JSON.stringify({
+        trace_id: evento.trace_id,
         detalle: evento.detalle,
         url: evento.url,
         fecha: evento.fecha,
@@ -43,7 +45,7 @@ async function informarAlDesarrollador(evento) {
 }
 
 export function reportarErrorFrontend(error, contexto = 'app') {
-  const evento = { tipo: 'error_frontend', contexto, detalle: detalleSeguro(error), fecha: new Date().toISOString(), url: window.location.pathname };
+  const evento = { tipo: 'error_frontend', contexto, detalle: detalleSeguro(error), fecha: new Date().toISOString(), url: window.location.pathname, trace_id: crearTraceId('error') };
   let repetido = false;
   try {
     const recientes = JSON.parse(sessionStorage.getItem(CLAVE_RECIENTES) || '{}');

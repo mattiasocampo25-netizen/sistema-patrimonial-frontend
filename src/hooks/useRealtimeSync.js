@@ -622,12 +622,12 @@ export function useRealtimeSync({
           // Realtime de notificaciones desactivado en favor del sondeo: en el plan
           // free cada conexión y cada mensaje cuentan, y el sondeo cada 60 s
           const notifChannel = REALTIME_NOTIF_ACTIVO
-            ? supabase.channel("notif-realtime").on("postgres_changes", { event: "*", schema: "public", table: "notificaciones" }, (payload) => { if (!signal.aborted) fusionarNotificacion(payload); }).subscribe()
+            ? supabase.channel("notif-realtime").on("postgres_changes", { event: "*", schema: "public", table: "notificaciones", select: ['id', 'data', 'updated_at'] }, (payload) => { if (!signal.aborted) fusionarNotificacion(payload); }).subscribe()
             : null;
           // Tiempo real en bienes: lo que cambia en un equipo (ej: foto desde el celular)
           // se refleja solo en los demás, sin refrescar. Este canal sí se mantiene:
           // es el que hace útil la app en campo, y el delta cubre el resto del tráfico.
-          const bensChannel = REALTIME_BENS_ACTIVO ? supabase.channel("bens-realtime").on("postgres_changes", { event: "*", schema: "public", table: "bens" }, (payload) => {
+          const bensChannel = REALTIME_BENS_ACTIVO ? supabase.channel("bens-realtime").on("postgres_changes", { event: "*", schema: "public", table: "bens", select: ['id', 'data', 'updated_at'] }, (payload) => {
               if (signal.aborted) return;
               try {
                   if (payload.eventType === 'DELETE') {

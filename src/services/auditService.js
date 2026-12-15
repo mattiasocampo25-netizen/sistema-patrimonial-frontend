@@ -1,4 +1,5 @@
 import { supabase } from '../supabaseClient';
+import { conTrace } from '../utils/trace';
 
 export const registrarAuditoria = async ({ usuario, dependencia, accion, entidad, entidadId, detalles }) => {
   try {
@@ -13,7 +14,7 @@ export const registrarAuditoria = async ({ usuario, dependencia, accion, entidad
       usuario: usuario || null,
       dependencia: dependencia || null,
       titulo: `${accion || 'ACCION'} - ${entidad || 'SISTEMA'}`,
-      mensaje: typeof detalles === 'object' ? JSON.stringify(detalles) : String(detalles || ''),
+      mensaje: JSON.stringify(conTrace(detalles)),
       leido: 0,
       fecha: new Date().toISOString(),
       bienid: entidadId ? String(entidadId) : null,

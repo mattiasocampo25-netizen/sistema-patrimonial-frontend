@@ -201,6 +201,27 @@ export default function InventarioView({
   };
   const [menuCols, setMenuCols] = useState(false);
   const [mostrarImportExport, setMostrarImportExport] = useState(false);
+  const exportMenuButtonRef = useRef(null);
+  const [exportMenuPosition, setExportMenuPosition] = useState(null);
+
+  useEffect(() => {
+    if (!mostrarImportExport) {
+      setExportMenuPosition(null);
+      return undefined;
+    }
+    const actualizarPosicion = () => {
+      const rect = exportMenuButtonRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      setExportMenuPosition({ top: rect.bottom + 6, left: Math.max(8, rect.left), width: Math.min(512, Math.max(280, window.innerWidth - Math.max(8, rect.left) - 8)) });
+    };
+    actualizarPosicion();
+    window.addEventListener('resize', actualizarPosicion);
+    window.addEventListener('scroll', actualizarPosicion, true);
+    return () => {
+      window.removeEventListener('resize', actualizarPosicion);
+      window.removeEventListener('scroll', actualizarPosicion, true);
+    };
+  }, [mostrarImportExport]);
   const [showHistorial, setShowHistorial] = useState(false);
   const [mostrarFiltrosAvanzados, setMostrarFiltrosAvanzados] = useState(false);
   const [estadoMasivo, setEstadoMasivo] = useState('');
@@ -372,7 +393,7 @@ export default function InventarioView({
       {/* Barra de Acciones Rápidas: secundarias con scroll, CTA primario siempre visible */}
       <div className="inventory-actions flex flex-wrap items-center gap-2">
       <div className="inventory-actions-scroll flex flex-wrap items-center gap-2 min-w-0 py-0.5">
-        <button type="button" className="inventory-export-toggle inline-flex h-10 shrink-0 items-center gap-2 rounded-control border border-line bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-xs transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-expanded={mostrarImportExport} aria-controls="inventory-export-options" onClick={() => setMostrarImportExport(open => !open)}>Importar / Exportar <i className={`fa-solid fa-chevron-${mostrarImportExport ? 'up' : 'down'} text-[10px]`} aria-hidden="true" /></button>
+        <button ref={exportMenuButtonRef} type="button" className="inventory-export-toggle inline-flex h-10 shrink-0 items-center gap-2 rounded-control border border-line bg-surface-1 px-3 text-xs font-semibold text-content-1 shadow-xs transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-expanded={mostrarImportExport} aria-controls="inventory-export-options" onClick={() => setMostrarImportExport(open => !open)}>Importar / Exportar <i className={`fa-solid fa-chevron-${mostrarImportExport ? 'up' : 'down'} text-[10px]`} aria-hidden="true" /></button>
 
         {ultimaExportacion && (
           <Button variante="subtle" icono="fa-rotate-right" onClick={onRepetirExport} title={`Repetir última exportación (${ultimaExportacion.formato.toUpperCase()}) con los filtros actuales`}>
@@ -397,7 +418,7 @@ export default function InventarioView({
       </div>
 
       </Toolbar>
-      {mostrarImportExport && <div id="inventory-export-options" className="max-h-[min(20rem,calc(100dvh-14rem))] overflow-y-auto custom-scrollbar grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
+      {mostrarImportExport && exportMenuPosition && createPortal(<div id="inventory-export-options" style={{ top: exportMenuPosition.top, left: exportMenuPosition.left, width: exportMenuPosition.width }} className="inventory-export-menu fixed z-[1000] max-h-[min(20rem,calc(100dvh-14rem))] overflow-y-auto custom-scrollbar grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
         <button type="button" onClick={handleDownloadTemplateCSV} className={exportOptionClass}>Plantilla CSV</button>
         {isAdmin && <button type="button" onClick={() => fileInputRef.current?.click()} className={exportOptionClass}>Importar CSV</button>}
         <button type="button" onClick={() => handleExportInventarioExcel()} className={exportOptionClass}>Exportar Excel</button>
@@ -405,7 +426,7 @@ export default function InventarioView({
         <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioCSV(bienesLibresParaAsignar)} className={exportOptionClass}>CSV de bienes libres</button>
         <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioExcel(bienesLibresParaAsignar)} className={exportOptionClass}>Excel de bienes libres</button>
         <button type="button" disabled={!bienesLibresParaAsignar.length} onClick={() => handleExportInventarioPDF(bienesLibresParaAsignar)} className={exportOptionClass}>PDF de bienes libres</button>
-      </div>}
+      </div>, document.body)}
     </div>
   </Card>
 

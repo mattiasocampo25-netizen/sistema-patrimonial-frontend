@@ -366,7 +366,7 @@ export default function InventarioView({
           un contador. El total de bienes ya se ve en la paginación
           ("Mostrando X de Y"), así que la cabecera queda solo con la
           identidad del módulo. */}
-      <div className="inventory-command-surface relative z-[60] mt-1.5 rounded-panel border border-line overflow-visible px-3 py-1.5 sm:px-4">
+      <div className="inventory-command-surface relative z-[300] mt-1.5 rounded-panel border border-line overflow-visible px-3 py-1.5 sm:px-4">
       <Toolbar className="inventory-toolbar">
 
       {/* Barra de Acciones Rápidas: secundarias con scroll, CTA primario siempre visible */}
@@ -397,7 +397,7 @@ export default function InventarioView({
       </div>
 
       </Toolbar>
-      {mostrarImportExport && <div id="inventory-export-options" className="max-h-[min(24rem,calc(100dvh-14rem))] overflow-y-auto custom-scrollbar grid grid-cols-1 gap-2" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
+      {mostrarImportExport && <div id="inventory-export-options" className="max-h-[min(20rem,calc(100dvh-14rem))] overflow-y-auto custom-scrollbar grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Opciones de importación y exportación" onClick={event => { if (event.target.closest('button')) setMostrarImportExport(false); }}>
         <button type="button" onClick={handleDownloadTemplateCSV} className={exportOptionClass}>Plantilla CSV</button>
         {isAdmin && <button type="button" onClick={() => fileInputRef.current?.click()} className={exportOptionClass}>Importar CSV</button>}
         <button type="button" onClick={() => handleExportInventarioExcel()} className={exportOptionClass}>Exportar Excel</button>

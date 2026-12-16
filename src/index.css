@@ -2349,14 +2349,15 @@ select:-webkit-autofill:focus {
   position: absolute;
   top: calc(100% + .4rem);
   left: .75rem;
-  z-index: 120;
-  width: min(28rem, calc(100vw - 2rem));
+  z-index: 301;
+  width: min(32rem, calc(100vw - 2rem));
   padding: .65rem;
   border: 1px solid var(--line);
   border-radius: .75rem;
   background: var(--surface-1);
   box-shadow: 0 18px 40px rgb(10 46 52 / .16);
 }
+.inventory-workspace .inventory-command-surface:has(#inventory-export-options) { z-index: 300 !important; }
 .inventory-workspace .inventory-command-surface #inventory-export-options button {
   min-height: 2.35rem;
   justify-content: flex-start;
@@ -2401,6 +2402,7 @@ select:-webkit-autofill:focus {
 .restore-backup-file-picker:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent); }
 @media (max-width: 760px) {
   .inventory-workspace .inventory-command-surface #inventory-export-options { left: .5rem; width: calc(100vw - 2rem); }
+  .inventory-workspace .inventory-command-surface #inventory-export-options { grid-template-columns: minmax(0, 1fr); }
   .records-workspace .fc10-hero .border-t { flex-direction: column; align-items: stretch; }
   .records-workspace .fc10-hero .border-t > span { max-width: none; }
   .records-workspace .fc10-hero .border-t > span { text-align: left; }

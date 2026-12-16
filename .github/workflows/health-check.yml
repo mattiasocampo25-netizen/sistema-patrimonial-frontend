@@ -70,15 +70,21 @@ jobs:
       - run: npm run build
 
   supabase-keepalive:
-    if: ${{ github.event_name == 'schedule' && vars.SUPABASE_REST_HEALTH_URL != '' && secrets.SUPABASE_ANON_KEY != '' }}
+    if: ${{ github.event_name == 'schedule' && vars.SUPABASE_REST_HEALTH_URL != '' }}
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
     steps:
       - name: Consultar Supabase sin descargar datos
         run: |
           set -euo pipefail
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "SUPABASE_ANON_KEY no está configurado; se omite el keep-alive."
+            exit 0
+          fi
           curl --fail --silent --show-error --location --max-time 20 \
-            --header 'apikey: ${{ secrets.SUPABASE_ANON_KEY }}' \
-            --header 'Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}' \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
             '${{ vars.SUPABASE_REST_HEALTH_URL }}?select=id&limit=1' >/dev/null
           echo "Consulta mínima de Supabase completada"
 

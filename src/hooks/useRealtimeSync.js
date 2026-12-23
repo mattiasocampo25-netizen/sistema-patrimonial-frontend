@@ -206,6 +206,7 @@ export function useRealtimeSync({
     // en el `finally` (son ámbitos léxicos distintos) y `clearTimeout(timeoutId)`
     // lanzaba ReferenceError en cada carga de datos.
     let timeoutId = null;
+    let vencido = false;
     try {
       if (!isSilent && guardaGen.vigente(turno)) setIsLoading(true);
 
@@ -288,7 +289,8 @@ export function useRealtimeSync({
       }
     // --- FIN DE VALIDACIÓN DE ROL ---
 
-    let vencido = false;
+    // Visible también en finally para cerrar el indicador si vence la carga.
+    vencido = false;
     // La carga inicial descarga TODO el inventario de la dependencia (miles de
     // filas). El margen de 8 s estaba pensado para una peticion colgada y se
     // cumplia en cada primera carga: la descarga se abortaba y el inventario

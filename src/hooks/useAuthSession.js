@@ -4,6 +4,7 @@ import { INACTIVITY_LIMIT_MS } from '../constants/appConstants';
 import { leerUsuarioLocal, registrarActividadLocal, sesionLocalExpirada, sesionMarcadaLocal } from '../utils/sesionLocal';
 import { normalizarEntradaAcceso, validarPassword, construirSesion, estadoProteccionLogin, registrarFalloLogin, limpiarProteccionLogin, CORREOS_AUTH_PERSONALES } from '../utils/authInput';
 import { APP_VERSION } from '../utils/helpers';
+import { clearOfflineQueue } from '../services/offlineSyncService';
 
 // Sesión y autenticación (extraído de App.jsx, Fase 6).
 // Autosuficiente a propósito: incluye dependenciaActual, isProcessing y

@@ -48,9 +48,10 @@ export const cargarConReintento = async (importador) => {
         // Fuerza una solicitud nueva del documento SPA. `reload()` puede
         // conservar una respuesta intermedia de una ruta reescrita por Vercel
         // y volver a referenciar el chunk del deploy anterior.
-        const url = new URL(window.location.href);
-        url.searchParams.set('__app_refresh', String(Date.now()));
-        window.location.replace(url.toString());
+        // Mantener `reload()` también permite que los navegadores que
+        // interceptan la navegación (y las pruebas del recovery) completen el
+        // ciclo; las cabeceras no-cache del HTML fuerzan el documento nuevo.
+        window.location.reload();
       } else {
         // Ya se reintento una vez en esta sesión y el chunk sigue fallando:
         // recargar otra vez entraría en bucle. Se deja propagating el error

@@ -1,6 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
+import process from 'node:process';
 
 const excluidos = new Set(['harness.test.mjs', 'smoke.test.mjs', 'modulos.smoke.test.mjs']);
 const archivos = (await readdir(new URL('../test/', import.meta.url)))

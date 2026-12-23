@@ -112,6 +112,50 @@ html {
   max-height: 21.75rem;
 }
 
+/* FC-10: archivo institucional, con estados fáciles de reconocer. */
+.fc10-redesign {
+  --fc10-teal: #087f78;
+  --fc10-teal-soft: #e6f7f4;
+  --fc10-amber: #b86e0b;
+  --fc10-amber-soft: #fff3df;
+  --fc10-blue: #1677a8;
+  --fc10-blue-soft: #eaf5fb;
+}
+.fc10-redesign .records-hero,
+.fc10-redesign .fc10-results {
+  border-color: #d7e5e5 !important;
+  box-shadow: 0 12px 30px rgba(22, 62, 68, .07) !important;
+}
+.fc10-redesign .records-hero { background: #fff !important; }
+.fc10-redesign .fc10-hero { background: linear-gradient(120deg, #f4fbfa, #fff) !important; }
+.fc10-redesign .module-page-header h1 { color: #102f38 !important; letter-spacing: -.04em !important; }
+.fc10-redesign .module-page-header p { color: #5c7580 !important; }
+.fc10-redesign .fc10-filters { background: transparent !important; }
+.fc10-redesign .fc10-filters [aria-labelledby="fc10-stage-label"] button[aria-pressed="true"] { background: var(--fc10-teal) !important; border-color: var(--fc10-teal) !important; }
+.fc10-redesign .fc10-period { background: #f3f9f8 !important; border-color: #d7e5e5 !important; }
+.fc10-redesign .fc10-results { background: #f6faf9 !important; }
+.fc10-redesign .fc10-results > div:first-child { background: #fff !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div {
+  border-color: #dce9e8 !important;
+  box-shadow: 0 5px 16px rgba(22, 62, 68, .055) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div:hover {
+  transform: translateY(-2px);
+  border-color: #9ed8d2 !important;
+  box-shadow: 0 10px 24px rgba(22, 62, 68, .10) !important;
+}
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div > .h-1 { height: .28rem !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div .bg-surface-2 { background: #f0f7f6 !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div .bg-brand { background: var(--fc10-teal) !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div .bg-emerald-500\/\[0\.08\] { background: var(--fc10-teal-soft) !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div button:hover { background: var(--fc10-blue-soft) !important; color: var(--fc10-blue) !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div h4 { color: #102f38 !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div .border-amber-500\/25 { border-color: #f2d39e !important; background: var(--fc10-amber-soft) !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div .text-amber-600 { color: var(--fc10-amber) !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div .text-danger { color: #c94a57 !important; }
+.fc10-redesign .fc10-results > div:nth-child(2) > .grid > div .border-emerald-500\/25 { border-color: #a7dfd4 !important; }
+
 /* Inventario workspace/ERP: superficie continua y tabla como protagonista. */
 .inventory-workspace {
   --ws-bg: #f7f9f8;

@@ -1180,7 +1180,8 @@ export function useFcModals({
               estadoConservacion: actualizado.estadoConservacion || bien.estadoConservacion,
               funcionario: isDevuelto ? '' : (actualizado.funcionarioNombre || bien.funcionario)
           };
-          await supabase.from('bens').update(conSello({ data: bienActualizado })).eq('id', bien.id);
+          const { error: errorBien } = await supabase.from('bens').update(conSello({ data: bienActualizado })).eq('id', bien.id);
+          if (errorBien) throw errorBien;
           setBienes(prev => prev.map(b => (b.id === bien.id ? bienActualizado : b)));
       }
   };
@@ -1303,7 +1304,8 @@ export function useFcModals({
           const bien = bienes.find(b => b.id === actualizado.bienId);
           if (bien && !actualizado.devolucionFecha && bien.hasFC10) {
               const bienActualizado = { ...bien, hasFC10: false };
-              await supabase.from('bens').update(conSello({ data: bienActualizado })).eq('id', bien.id);
+              const { error: errorBien } = await supabase.from('bens').update(conSello({ data: bienActualizado })).eq('id', bien.id);
+              if (errorBien) throw errorBien;
               setBienes(prev => prev.map(b => (b.id === bien.id ? bienActualizado : b)));
           }
 

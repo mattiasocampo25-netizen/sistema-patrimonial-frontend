@@ -4,7 +4,6 @@ import { INACTIVITY_LIMIT_MS } from '../constants/appConstants';
 import { leerUsuarioLocal, registrarActividadLocal, sesionLocalExpirada, sesionMarcadaLocal } from '../utils/sesionLocal';
 import { normalizarEntradaAcceso, validarPassword, construirSesion, estadoProteccionLogin, registrarFalloLogin, limpiarProteccionLogin, CORREOS_AUTH_PERSONALES } from '../utils/authInput';
 import { APP_VERSION } from '../utils/helpers';
-import { clearOfflineQueue } from '../services/offlineSyncService';
 
 // Sesión y autenticación (extraído de App.jsx, Fase 6).
 // Autosuficiente a propósito: incluye dependenciaActual, isProcessing y
@@ -75,7 +74,8 @@ export function useAuthSession({ notify }) {
 
   const handleLogout = useCallback(() => {
     sincronizacionAbortRef.current.abort();
-    void clearOfflineQueue();
+    // La cola offline se conserva al cerrar sesión para no perder trabajo
+    // durante el cierre automático por inactividad.
     localStorage.removeItem('is_logged_in');
     localStorage.removeItem('current_user');
     localStorage.removeItem('unp_session_last_activity');

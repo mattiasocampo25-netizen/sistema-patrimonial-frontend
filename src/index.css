@@ -453,6 +453,79 @@ html {
 .bien-modal-dialog .bien-location-field { min-width: 0 !important; }
 .bien-modal-dialog .bien-similar-notice { min-height: 2rem; }
 
+/* Edición patrimonial: jerarquía visual sobria, orientada a captura rápida. */
+.bien-modal-dialog {
+  --bien-accent: #0f766e;
+  --bien-accent-soft: rgba(15, 118, 110, .08);
+  border: 1px solid rgba(148, 163, 184, .34) !important;
+  box-shadow: 0 28px 80px rgba(15, 23, 42, .28) !important;
+}
+.bien-modal-dialog .bien-modal-header {
+  background: linear-gradient(110deg, #0b4f52 0%, #0f766e 58%, #14877d 100%) !important;
+  min-height: 4.8rem;
+  position: relative;
+  overflow: hidden;
+}
+.bien-modal-dialog .bien-modal-header::after {
+  content: '';
+  position: absolute;
+  width: 15rem;
+  height: 15rem;
+  right: -5rem;
+  top: -8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  pointer-events: none;
+}
+.bien-modal-dialog .bien-modal-header > * { position: relative; z-index: 1; }
+.bien-modal-dialog form > div:first-of-type {
+  background: #f3f7f7 !important;
+  scrollbar-gutter: stable;
+}
+.dark .bien-modal-dialog form > div:first-of-type { background: #101d20 !important; }
+.bien-modal-dialog form > div:first-of-type > .grid { align-items: start; }
+.bien-modal-dialog form > div:first-of-type > .grid > div > [id^="bien-seccion-"],
+.bien-modal-dialog form > div:first-of-type > .grid > div > section,
+.bien-modal-dialog form > div:first-of-type > .grid > div > div.rounded-2xl {
+  border-color: rgba(148, 163, 184, .28) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04) !important;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.bien-modal-dialog form > div:first-of-type > .grid > div > [id^="bien-seccion-"]:focus-within,
+.bien-modal-dialog form > div:first-of-type > .grid > div > section:focus-within {
+  border-color: rgba(15, 118, 110, .42) !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .08) !important;
+}
+.bien-modal-dialog form label {
+  color: #526b73 !important;
+  font-size: .64rem !important;
+  letter-spacing: .045em !important;
+}
+.dark .bien-modal-dialog form label { color: #9fb3b7 !important; }
+.bien-modal-dialog form input,
+.bien-modal-dialog form textarea,
+.bien-modal-dialog form select {
+  border-color: rgba(148, 163, 184, .34) !important;
+  background: #fff !important;
+  color: #17313a !important;
+  box-shadow: inset 0 1px 1px rgba(15, 23, 42, .025) !important;
+}
+.dark .bien-modal-dialog form input,
+.dark .bien-modal-dialog form textarea,
+.dark .bien-modal-dialog form select { background: #18292d !important; color: #e7f1f1 !important; }
+.bien-modal-dialog form input:focus,
+.bien-modal-dialog form textarea:focus,
+.bien-modal-dialog form select:focus {
+  border-color: rgba(15, 118, 110, .72) !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .11) !important;
+}
+.bien-modal-dialog > form > div:last-child {
+  min-height: 4.25rem;
+  background: rgba(255, 255, 255, .96) !important;
+  box-shadow: 0 -8px 20px rgba(15, 23, 42, .05);
+}
+.dark .bien-modal-dialog > form > div:last-child { background: rgba(18, 31, 35, .97) !important; }
+
 /* Ajustes de densidad solicitados para la vista workspace. */
 .inventory-workspace .inventory-floating-search,
 .inventory-workspace + .inventory-floating-search { display: none !important; }

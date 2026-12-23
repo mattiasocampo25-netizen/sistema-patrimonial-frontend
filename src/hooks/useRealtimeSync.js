@@ -531,7 +531,9 @@ export function useRealtimeSync({
         if (timeoutId) clearTimeout(timeoutId);
         // Solo la carga vigente apaga el spinner: si una vieja termina después,
         // no debe apagar el estado de carga de la que está realmente corriendo.
-        if (turnoVigente()) setIsLoading(false);
+        // Un timeout sigue perteneciendo a la carga vigente aunque el aborto
+        // haya invalidado el turno; nunca dejes el skeleton activo para siempre.
+        if (turnoVigente() || (vencido && cargaAbortRef.current === controller)) setIsLoading(false);
         controller.abort();
     }
   }, [dependenciaActual, currentUser, handleLogout, sincronizacionAbortRef, isAuthenticated, notify, setCurrentUser, setDependenciaActual, clearAllFilters, isAdmin, isInventoryViewer,

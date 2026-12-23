@@ -2193,20 +2193,6 @@ select:-webkit-autofill:focus {
   --dash-teal: #0f766e;
   --dash-wash: #eef7f6;
 }
-.dashboard-redesign > header {
-  position: relative;
-  padding-left: 1.15rem !important;
-}
-.dashboard-redesign > header::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1.45rem;
-  bottom: 1.8rem;
-  width: 3px;
-  border-radius: 99px;
-  background: linear-gradient(180deg, #0f766e, #7dd3c7);
-}
 .dashboard-redesign > header h1 { color: var(--dash-ink) !important; }
 .dark .dashboard-redesign > header h1 { color: #e7f5f4 !important; }
 .dashboard-redesign > section[aria-label="Indicadores del inventario"] {
@@ -2217,38 +2203,16 @@ select:-webkit-autofill:focus {
   position: relative;
   background: transparent !important;
 }
-.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:first-child::after {
-  content: 'Resumen de hoy';
-  color: var(--dash-teal);
-  font-size: .58rem;
-  font-weight: 800;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
 .dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button {
   position: relative;
   background: transparent;
-}
-.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button::before {
-  content: '';
-  position: absolute;
-  left: 1.75rem;
-  top: 1.75rem;
-  width: .35rem;
-  height: .35rem;
-  border-radius: 50%;
-  background: var(--dash-teal);
-  opacity: .9;
 }
 .dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button:hover {
   background: #f0f8f7 !important;
 }
 .dark .dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button:hover { background: #1a3538 !important; }
-.dashboard-redesign .dashboard-workspaces-grid > section {
-  border-top: 3px solid #0f766e !important;
-}
 .dashboard-redesign .dashboard-workspaces-grid > section > div:first-child {
-  background: linear-gradient(90deg, #f4faf9, transparent) !important;
+  background: #f8fbfb !important;
 }
 .dark .dashboard-redesign .dashboard-workspaces-grid > section > div:first-child { background: #142b2e !important; }
 .dashboard-redesign .assignment-progress-card {

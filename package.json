@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:ci": "find test -maxdepth 1 -name '*.test.mjs' ! -name 'harness.test.mjs' ! -name 'smoke.test.mjs' ! -name 'modulos.smoke.test.mjs' -print0 | xargs -0 node --test --test-force-exit",
+    "test:ci": "node scripts/test-ci.mjs",
     "test": "node --test --test-force-exit"
   },
   "dependencies": {

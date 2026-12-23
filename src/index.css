@@ -2186,6 +2186,79 @@ select:-webkit-autofill:focus {
 .dashboard-redesign > section[aria-label="Acciones rápidas"] > div:last-child > button { min-height: 5.25rem; padding: 1rem 1.25rem !important; border-radius: .9rem; }
 .dashboard-redesign > div:last-child > section { padding: 1.75rem !important; }
 .dashboard-redesign > div:last-child > section > div:first-child { margin-bottom: 1.25rem; }
+
+/* Panel: una lectura rápida, con la cifra primero y el contexto después. */
+.dashboard-redesign {
+  --dash-ink: #12313a;
+  --dash-teal: #0f766e;
+  --dash-wash: #eef7f6;
+}
+.dashboard-redesign > header {
+  position: relative;
+  padding-left: 1.15rem !important;
+}
+.dashboard-redesign > header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.45rem;
+  bottom: 1.8rem;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #0f766e, #7dd3c7);
+}
+.dashboard-redesign > header h1 { color: var(--dash-ink) !important; }
+.dark .dashboard-redesign > header h1 { color: #e7f5f4 !important; }
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbfb 100%) !important;
+}
+.dark .dashboard-redesign > section[aria-label="Indicadores del inventario"] { background: #13262a !important; }
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:first-child {
+  position: relative;
+  background: transparent !important;
+}
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:first-child::after {
+  content: 'Resumen de hoy';
+  color: var(--dash-teal);
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button {
+  position: relative;
+  background: transparent;
+}
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button::before {
+  content: '';
+  position: absolute;
+  left: 1.75rem;
+  top: 1.75rem;
+  width: .35rem;
+  height: .35rem;
+  border-radius: 50%;
+  background: var(--dash-teal);
+  opacity: .9;
+}
+.dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button:hover {
+  background: #f0f8f7 !important;
+}
+.dark .dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button:hover { background: #1a3538 !important; }
+.dashboard-redesign .dashboard-workspaces-grid > section {
+  border-top: 3px solid #0f766e !important;
+}
+.dashboard-redesign .dashboard-workspaces-grid > section > div:first-child {
+  background: linear-gradient(90deg, #f4faf9, transparent) !important;
+}
+.dark .dashboard-redesign .dashboard-workspaces-grid > section > div:first-child { background: #142b2e !important; }
+.dashboard-redesign .assignment-progress-card {
+  background: linear-gradient(145deg, #075e5b 0%, #0b7770 100%) !important;
+  border-color: rgba(255,255,255,.14) !important;
+}
+.dashboard-redesign .dashboard-workspaces-grid > aside > details summary { background: #fbfdfd; }
+.dark .dashboard-redesign .dashboard-workspaces-grid > aside > details summary { background: #13262a; }
+.dashboard-redesign .dashboard-workspaces-grid > aside > details button:hover { background: #f0f8f7 !important; }
+.dark .dashboard-redesign .dashboard-workspaces-grid > aside > details button:hover { background: #1a3538 !important; }
 @media (max-width: 800px) {
   .dashboard-redesign { gap: 1rem !important; }
   .dashboard-redesign > header { min-height: 0; padding: .75rem 0 1.25rem; }

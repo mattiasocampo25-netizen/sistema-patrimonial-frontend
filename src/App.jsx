@@ -540,7 +540,7 @@ export default function App() {
       for (const bien of objetivo) {
         const actualizado = {
           ...bien,
-          ...(funcionario !== undefined ? { funcionario, funcionarioDoc: funcionario ? bien.funcionarioDoc || '' : '', funcionarioCargo: funcionario ? bien.funcionarioCargo || '' : '' } : {}),
+          ...(funcionario !== undefined ? { funcionario, funcionarioDoc: '', funcionarioCargo: '' } : {}),
           ...(ubicacion !== undefined ? { ubicacion } : {})
         };
         const payload = conSello({ data: actualizado });
@@ -601,7 +601,7 @@ export default function App() {
         setBienes(prev => prev.map(b => {
           if (!ids.includes(b.id)) return b;
           const actualizado = objetivo.find(x => x.id === b.id);
-          return { ...b, estadoConservacion: 'De Baja', ...(actualizado || {}) };
+          return { ...(actualizado || {}), ...b, estadoConservacion: 'De Baja' };
         }));
         await registrarAuditoria({
           usuario: currentUser?.username || 'Admin', dependencia: dependenciaActual,

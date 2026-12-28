@@ -96,14 +96,17 @@ const valorOrgExplicito = (campo) => {
     const unidadInicial = () => {
         const v = valorOrgExplicito('unidad');
         const esOrganoOCentro = normalizeStr(v) === UNIDAD_RECTORADO_N
+            || normalizeStr(v) === normalizeStr('Facultad de Ciencias Contables, Administrativas y Económicas')
             || FC10_ORGANOS.some(o => normalizeStr(o.nombre) === normalizeStr(v));
         if (v && esOrganoOCentro) return v;
+        if (esContables && esNuevoFC) return 'Facultad de Ciencias Contables, Administrativas y Económicas';
         if (esRectorado) return UNIDAD_RECTORADO;
         return organoDesdeNombre(valorOrgBase('unidad'));
     };
     const unidadCodInicial = () => {
         const c = valorOrgExplicito('unidadCod');
         if (c) return c;
+        if (esContables && esNuevoFC) return '02';
         if (esRectorado) return COD_RECTORADO;
         return valorOrgBase('unidadCod');
     };
@@ -194,7 +197,12 @@ const valorOrgExplicito = (campo) => {
         setArea(s.area || ''); setAreaCod(s.areaCod || '');
     };
 
-    const opcionesUnidad = useMemo(() => opcionesCatalogoFC10({ nivel: 'unidad', memoria: memoriaOrg }), [memoriaOrg]);
+    const opcionesUnidad = useMemo(() => {
+        const base = opcionesCatalogoFC10({ nivel: 'unidad', memoria: memoriaOrg });
+        if (!esContables) return base;
+        const facultad = { nombre: 'Facultad de Ciencias Contables, Administrativas y Económicas', codigo: '02', nivel: 'unidad', organo: 'Facultad de Ciencias Contables, Administrativas y Económicas', padre: '' };
+        return [facultad, ...base.filter(item => normalizeStr(item.nombre) !== normalizeStr(facultad.nombre))];
+    }, [esContables, memoriaOrg]);
     const opcionesReparticion = useMemo(
         () => esContables
             ? FC10_CONTABLES_REPARTICIONES.map(([nombre, codigo]) => ({ nombre, codigo, nivel: 'reparticion', organo: org, padre: '' }))

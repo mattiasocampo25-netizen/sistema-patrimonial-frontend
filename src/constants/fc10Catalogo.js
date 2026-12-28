@@ -206,7 +206,6 @@ export const TODAS_LAS_UNIDADES = [...FC10_UNIDADES, ...FC10_ESTRUCTURA];
 // Administrativas y Económicas (CodificaciónContables2026.docx). Estas
 // opciones se aplican únicamente cuando la dependencia activa es esa facultad.
 export const FC10_CONTABLES_REPARTICIONES = [
-  ['Facultad de Ciencias Contables, Administrativas y Económicas', '02'],
   ['Consejo Directivo', '01'],
   ['Asesorías', '01'],
   ['Comisiones', '01'],

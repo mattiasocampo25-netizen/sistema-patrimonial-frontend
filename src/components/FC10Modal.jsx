@@ -52,6 +52,11 @@ export default function FC10Modal({ setIsFC10ModalOpen, fc10TargetBien, fc10Edit
     // Unidad jerárquica (órgano) → Repartición → Dependencia → Área. Cada nivel
     // sugiere solo lo que cuelga de lo elegido arriba; el código patrimonial se
     // completa al elegir del catálogo y se puede corregir a mano.
+    const esRectorado = normalizeStr(dependenciaActual || '').includes('RECTOR');
+    const esContables = normalizeStr(dependenciaActual || '') === normalizeStr('Facultad de Ciencias Contables, Administrativas y Económicas');
+    const reparticionContablesPorDefecto = 'Facultad de Ciencias Contables, Administrativas y Económicas';
+    const nombresRectorado = ['Asesoría Jurídica', 'Despacho del Coordinador/a', 'Despacho del Director/a', 'Dirección General de Auditoría', 'Secretaría Privada', 'Recepción', 'Dirección de Gestión de Talento Humano', 'Dirección General del Gabinete del Rector', 'Dirección de Aseguramiento de la Calidad', 'M.E.C.I.P', 'Protocolo Lila', 'Comité Políticas Conocimiento'].map(normalizeStr);
+
     const memoriaOrg = useMemo(() => {
         const db = estructurasDB || [];
         // Agregar dependencias creadas en el módulo de Dependencias y departamentos
@@ -59,7 +64,13 @@ export default function FC10Modal({ setIsFC10ModalOpen, fc10TargetBien, fc10Edit
         const depModulo = (dependenciasList || [])
             .filter(d => d.activa !== false)
             .map(d => ({ nombre: d.nombre, tipoEstructura: 'dependencia', codigo: d.codigo || '' }));
-        return [...db, ...depModulo];
+        return [...db, ...depModulo].filter(item => {
+            const nombre = normalizeStr(item.nombre);
+            if (esRectorado) return true;
+            if (nombresRectorado.includes(nombre)) return false;
+            if (nombre === normalizeStr(reparticionContablesPorDefecto)) return esContables;
+            return true;
+        });
     }, [estructurasDB, dependenciasList]);
 
     // "Rectorado" no figura textual en el organigrama (que dice
@@ -79,9 +90,6 @@ export default function FC10Modal({ setIsFC10ModalOpen, fc10TargetBien, fc10Edit
     const UNIDAD_RECTORADO = 'Rectorado';
     const UNIDAD_RECTORADO_N = normalizeStr(UNIDAD_RECTORADO);
     const COD_RECTORADO = '03';
-    const esRectorado = normalizeStr(dependenciaActual || '').includes('RECTOR');
-    const esContables = normalizeStr(dependenciaActual || '') === normalizeStr('Facultad de Ciencias Contables, Administrativas y Económicas');
-    const reparticionContablesPorDefecto = 'Facultad de Ciencias Contables, Administrativas y Económicas';
 
     // Valores escritos de verdad (borrador en curso o registro en edición). El
 // "último uso" (savedOrg) es solo memoria y no pisa la regla del Rectorado.
@@ -123,8 +131,12 @@ const valorOrgExplicito = (campo) => {
 
     const [org, setOrg] = useState(unidadInicial);
     const [orgCod, setOrgCod] = useState(unidadCodInicial);
-    const [reparticion, setReparticion] = useState(() => valorOrgBase('reparticion') || (esContables && esNuevoFC ? reparticionContablesPorDefecto : ''));
-    const [reparticionCod, setReparticionCod] = useState(() => valorOrgBase('reparticionCod') || (esContables && esNuevoFC ? '02' : ''));
+    const reparticionInicial = () => {
+        const valor = valorOrgBase('reparticion');
+        return valor && normalizeStr(valor) !== normalizeStr(dependenciaActual) ? valor : '';
+    };
+    const [reparticion, setReparticion] = useState(reparticionInicial);
+    const [reparticionCod, setReparticionCod] = useState(() => reparticionInicial() ? valorOrgBase('reparticionCod') : '');
     const [dependencia, setDependencia] = useState(() => valorOrgBase('dependenciaOrg'));
     const [dependenciaCod, setDependenciaCod] = useState(() => valorOrgBase('dependenciaCod'));
     const [area, setArea] = useState(() => valorOrgBase('area'));
@@ -137,8 +149,8 @@ const valorOrgExplicito = (campo) => {
         if (!orgMontadoRef.current) { orgMontadoRef.current = true; return; }
         setOrg(unidadInicial());
         setOrgCod(unidadCodInicial());
-        setReparticion(valorOrgBase('reparticion'));
-        setReparticionCod(valorOrgBase('reparticionCod'));
+        setReparticion(reparticionInicial());
+        setReparticionCod(reparticionInicial() ? valorOrgBase('reparticionCod') : '');
         setDependencia(valorOrgBase('dependenciaOrg'));
         setDependenciaCod(valorOrgBase('dependenciaCod'));
         setArea(valorOrgBase('area'));

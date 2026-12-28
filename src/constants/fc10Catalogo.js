@@ -280,7 +280,13 @@ export function opcionesCatalogoFC10({
     .filter(u => u.nivel === nivel)
     // "Rectorado" es la unidad de trabajo de varias dependencias pero no es un
     // órgano del organigrama: no debe filtrar la cascada (si no, no listaría nada).
-    .filter(u => (nivel === 'unidad' || !esOrganoDelCatalogo(organo)) ? true : u.organo === organo)
+    .filter(u => {
+      if (nivel === 'unidad' || !organo) return true;
+      // Una unidad académica que no está declarada como órgano no puede usar
+      // el catálogo de otra rama como respaldo. Cada facultad debe aportar su
+      // propio catálogo, evitando mezclar Rectorado, Investigación o Extensión.
+      return esOrganoDelCatalogo(organo) && u.organo === organo;
+    })
     .filter(u => {
       if (nivel === 'unidad') return true;
       if (!padre) return true;

@@ -54,24 +54,6 @@ export default function FC10Modal({ setIsFC10ModalOpen, fc10TargetBien, fc10Edit
     // completa al elegir del catálogo y se puede corregir a mano.
     const esRectorado = normalizeStr(dependenciaActual || '').includes('RECTOR');
     const esContables = normalizeStr(dependenciaActual || '') === normalizeStr('Facultad de Ciencias Contables, Administrativas y Económicas');
-    const reparticionContablesPorDefecto = 'Facultad de Ciencias Contables, Administrativas y Económicas';
-    const nombresRectorado = ['Asesoría Jurídica', 'Despacho del Coordinador/a', 'Despacho del Director/a', 'Dirección General de Auditoría', 'Secretaría Privada', 'Recepción', 'Dirección de Gestión de Talento Humano', 'Dirección General del Gabinete del Rector', 'Dirección de Aseguramiento de la Calidad', 'M.E.C.I.P', 'Protocolo Lila', 'Comité Políticas Conocimiento'].map(normalizeStr);
-
-    const memoriaOrg = useMemo(() => {
-        const db = estructurasDB || [];
-        // Agregar dependencias creadas en el módulo de Dependencias y departamentos
-        // para que aparezcan también en el catálogo del FC-10.
-        const depModulo = (dependenciasList || [])
-            .filter(d => d.activa !== false)
-            .map(d => ({ nombre: d.nombre, tipoEstructura: 'dependencia', codigo: d.codigo || '' }));
-        return [...db, ...depModulo].filter(item => {
-            const nombre = normalizeStr(item.nombre);
-            if (esRectorado) return true;
-            if (nombresRectorado.includes(nombre)) return false;
-            if (nombre === normalizeStr(reparticionContablesPorDefecto)) return esContables;
-            return true;
-        });
-    }, [estructurasDB, dependenciasList]);
 
     // "Rectorado" no figura textual en el organigrama (que dice
     // "Rectorado / Despacho del Rector"), así que también se acepta el prefijo.

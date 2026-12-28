@@ -3139,3 +3139,100 @@ select:-webkit-autofill:focus {
 }
 .developer-theme.dark .text-brand-text,
 .developer-theme.dark .text-brand { color: #c4b5fd !important; }
+
+/* Dashboard developer: visual system deliberately overrides the legacy
+   violet treatment without affecting the operational profiles. */
+.developer-theme .dashboard-redesign {
+  --dev-accent: #0f766e;
+  --dev-accent-strong: #0b5f59;
+  --dev-accent-soft: #e7f7f5;
+  --dev-ink: #102f3a;
+  --dev-muted: #617783;
+  max-width: 1480px !important;
+  gap: 1.1rem !important;
+}
+.developer-theme .dashboard-redesign > header {
+  min-height: 0 !important;
+  padding: .65rem .15rem 1.15rem !important;
+  border-bottom: 1px solid #d8e7e8 !important;
+}
+.developer-theme .dashboard-redesign > header h1 {
+  color: var(--dev-ink) !important;
+  font-size: clamp(2rem, 3.2vw, 3.15rem) !important;
+  letter-spacing: -.055em !important;
+  line-height: 1.02 !important;
+}
+.developer-theme .dashboard-redesign > header > div:first-child > div:first-child {
+  margin-bottom: .8rem !important;
+  color: var(--dev-accent) !important;
+}
+.developer-theme .dashboard-redesign > header > div:first-child > div:first-child > span {
+  background: var(--dev-accent) !important;
+}
+.developer-theme .dashboard-redesign > header > div:last-child > span,
+.developer-theme .dashboard-redesign > header > div:last-child button {
+  border-color: #d7e5e7 !important;
+  background: #fff !important;
+  color: #385864 !important;
+  box-shadow: 0 2px 8px rgba(16, 47, 58, .06);
+}
+.developer-theme .dashboard-redesign > section,
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid > section,
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid > aside > section,
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid > aside > details {
+  border: 1px solid #dbe8e9 !important;
+  border-radius: 1.15rem !important;
+  box-shadow: 0 10px 28px rgba(16, 47, 58, .06) !important;
+}
+.developer-theme .dashboard-redesign > section[aria-label="Indicadores del inventario"] {
+  border-top: 3px solid var(--dev-accent) !important;
+}
+.developer-theme .dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:first-child,
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid > section > div:first-child,
+.developer-theme .dashboard-redesign > section[aria-label="Acciones rápidas"] > div:first-child {
+  background: #fbfdfd !important;
+  border-color: #e2ecec !important;
+}
+.developer-theme .dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button {
+  min-height: 8.6rem !important;
+  padding: 1.35rem 1.25rem !important;
+  background: #fff !important;
+}
+.developer-theme .dashboard-redesign > section[aria-label="Indicadores del inventario"] > div:last-child > button:hover,
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid button:hover,
+.developer-theme .dashboard-redesign > section[aria-label="Acciones rápidas"] button:hover {
+  background: #f3faf9 !important;
+}
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, .75fr) !important;
+  gap: 1.1rem !important;
+}
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid > aside {
+  min-width: 0;
+  gap: 1.1rem !important;
+}
+.developer-theme .dashboard-redesign .assignment-progress-card {
+  overflow: hidden;
+  border: 0 !important;
+  background: linear-gradient(145deg, #0d6c66 0%, #084f51 100%) !important;
+  box-shadow: 0 12px 26px rgba(8, 79, 81, .18) !important;
+}
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid > aside > details {
+  background: #fff !important;
+}
+.developer-theme .dashboard-redesign .dashboard-workspaces-grid > aside > details > div {
+  border-color: #e2ecec !important;
+}
+.developer-theme .dashboard-redesign [class*="text-brand-text"] { color: var(--dev-accent) !important; }
+.developer-theme .dashboard-redesign [class*="bg-brand"] { background-color: var(--dev-accent) !important; }
+.developer-theme .dashboard-redesign [class*="bg-brand-soft"] { background-color: var(--dev-accent-soft) !important; }
+.developer-theme .dashboard-redesign [class*="border-brand"] { border-color: rgba(15, 118, 110, .28) !important; }
+.developer-theme .dashboard-redesign .quick-action-icon--primary { background: var(--dev-accent) !important; }
+@media (max-width: 1100px) {
+  .developer-theme .dashboard-redesign .dashboard-workspaces-grid { grid-template-columns: 1fr !important; }
+  .developer-theme .dashboard-redesign .dashboard-workspaces-grid > aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .developer-theme .dashboard-redesign .dashboard-workspaces-grid > aside { display: block; }
+  .developer-theme .dashboard-redesign > header h1 { font-size: 2rem !important; }
+}

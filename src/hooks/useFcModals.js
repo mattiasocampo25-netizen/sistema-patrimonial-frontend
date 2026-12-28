@@ -828,7 +828,12 @@ export function useFcModals({
                 notify(`${describirCampos(camposEnConflicto)} cambió durante tu edición. Se guardó tu valor.`, 'warning');
             }
         } else {
-            notify("Error al guardar en el servidor.", "error", { action: { label: 'Reintentar', onClick: () => saveBien(null, keepOpen) } });
+            const status = Number(res.error?.status || res.error?.code);
+            const mensaje = status === 401 || status === 403 || res.error?.code === '42501'
+                ? 'No tienes permisos para guardar este bien con tu rol actual.'
+                : 'Error al guardar en el servidor.';
+            notify(mensaje, "error", { action: { label: 'Reintentar', onClick: () => saveBien(null, keepOpen) } });
+            return false;
         }
     } catch (error) {
         console.error('No se pudo guardar el bien:', error);
@@ -841,7 +846,11 @@ export function useFcModals({
                 return false;
             }
         }
-        notify(error?.message || "Error al guardar.", "error", { action: { label: 'Reintentar', onClick: () => saveBien(null, keepOpen) } });
+        const status = Number(error?.status || error?.code);
+        const mensaje = status === 401 || status === 403 || error?.code === '42501'
+            ? 'No tienes permisos para guardar este bien con tu rol actual.'
+            : (error?.message || "Error al guardar.");
+        notify(mensaje, "error", { action: { label: 'Reintentar', onClick: () => saveBien(null, keepOpen) } });
         return false;
     } finally {
         setIsSaving(false);

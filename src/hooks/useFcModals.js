@@ -1165,6 +1165,7 @@ export function useFcModals({
   // Persiste un FC-10 actualizado y arrastra el bien solo si el estado del
   // acta lo amerita. Compartido por el registro de una firma y el de las dos.
   const persistirFC10 = async (actualizado) => {
+      const anterior = fc10List.find(f => f.id === actualizado.id);
       const { error } = await supabase.from('fc10').update({ id: actualizado.id, data: actualizado }).eq('id', actualizado.id);
       if (error) throw error;
 
@@ -1181,7 +1182,12 @@ export function useFcModals({
               funcionario: isDevuelto ? '' : (actualizado.funcionarioNombre || bien.funcionario)
           };
           const { error: errorBien } = await supabase.from('bens').update(conSello({ data: bienActualizado })).eq('id', bien.id);
-          if (errorBien) throw errorBien;
+          if (errorBien) {
+              if (anterior) {
+                  await supabase.from('fc10').update({ id: anterior.id, data: anterior }).eq('id', anterior.id);
+              }
+              throw errorBien;
+          }
           setBienes(prev => prev.map(b => (b.id === bien.id ? bienActualizado : b)));
       }
   };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDraft, serializarForm } from '../hooks/useDraft';
 import Dialogo from './ui/Dialogo';
 import { Button, IconButton } from './ui';
@@ -24,6 +24,10 @@ export default function FC11Modal({
     const [areaRemitente, setAreaRemitente] = useState(fc11Editing?.areaRemitente || '');
     const [areaDestinataria, setAreaDestinataria] = useState(fc11Editing?.areaDestinataria || '');
     const defectoFC = (campo, fb) => (restauradoFC && restauradoFC[campo] !== undefined && restauradoFC[campo] !== null ? restauradoFC[campo] : fb);
+    const [motivo, setMotivo] = useState(String(fc11Editing?.motivo || 'Traspaso'));
+    useEffect(() => {
+        setMotivo(String(defectoFC('motivo', fc11Editing?.motivo || 'Traspaso')));
+    }, [restauradoFC, fc11Editing?.id, fc11Editing?.motivo]);
     const continuarBorradorFC = () => {
         if (!borradorFC) return;
         setRestauradoFC(borradorFC);
@@ -179,7 +183,8 @@ export default function FC11Modal({
                                         <FiltroCombo
                                             name="motivo"
                                             required
-                                            valor={defectoFC('motivo', (fc11Editing?.motivo || 'Traspaso'))}
+                                            valor={motivo}
+                                            onElegir={setMotivo}
                                             opciones={['Traspaso', 'Préstamo', 'Devolución a Patrimonio', 'Inservible', 'Faltante']}
                                             etiquetaTodos="Motivo"
                                             titulo="Motivo del traslado"

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDraft, serializarForm } from '../hooks/useDraft';
 import Dialogo from './ui/Dialogo';
 import { Button, IconButton } from './ui';
@@ -17,6 +17,14 @@ export default function FC04Modal({ setIsFC04ModalOpen, fc04Editing, saveFC04, f
     const [restauradoFC, setRestauradoFC] = useState(null);
     const [formKeyFC, setFormKeyFC] = useState(0);
     const defectoFC = (campo, fb) => (restauradoFC && restauradoFC[campo] !== undefined && restauradoFC[campo] !== null ? restauradoFC[campo] : fb);
+    const [mes, setMes] = useState(String(fc04Editing?.mes || fc10Month || ''));
+    const [anio, setAnio] = useState(String(fc04Editing?.anio || fc10Year || ''));
+    const [origenMovimiento, setOrigenMovimiento] = useState(String(fc04Editing?.origenMovimiento || ''));
+    useEffect(() => {
+        setMes(String(defectoFC('mes', fc04Editing?.mes || fc10Month || '')));
+        setAnio(String(defectoFC('anio', fc04Editing?.anio || fc10Year || '')));
+        setOrigenMovimiento(String(defectoFC('origenMovimiento', fc04Editing?.origenMovimiento || '')));
+    }, [restauradoFC, fc04Editing?.id, fc04Editing?.mes, fc04Editing?.anio, fc04Editing?.origenMovimiento, fc10Month, fc10Year]);
     const continuarBorradorFC = () => {
         if (!borradorFC) return;
         setRestauradoFC(borradorFC);
@@ -54,9 +62,9 @@ export default function FC04Modal({ setIsFC04ModalOpen, fc04Editing, saveFC04, f
                     <div className={STYLES.modalBody}>
                         {estadoGuardado && <p role="status" className="mb-4 text-label font-semibold text-ok"><i className="fa-solid fa-cloud-arrow-up mr-1.5" aria-hidden="true" />{estadoGuardado}</p>}
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-2">
-                            <div><label className={LABEL}>Mes</label><FiltroCombo name="mes" required valor={defectoFC('mes', (fc04Editing?.mes || fc10Month))} opciones={Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'))} etiquetaTodos="Mes" titulo="Mes del periodo" compacto /></div>
-                            <div><label className={LABEL}>Año</label><FiltroCombo name="anio" required valor={defectoFC('anio', (fc04Editing?.anio || fc10Year))} opciones={Array.from({ length: 10 }, (_, i) => String(new Date().getFullYear() - 5 + i))} etiquetaTodos="Año" titulo="Año del periodo" compacto /></div>
-                            <div><label className={LABEL}>Origen del Movimiento</label><FiltroCombo name="origenMovimiento" required valor={defectoFC('origenMovimiento', (fc04Editing?.origenMovimiento))} opciones={safeOrigenes.map(o => ({ label: `${o.id} - ${o.nombre}`, value: o.id }))} etiquetaTodos="Origen" titulo="Origen del movimiento" errorMsg="Seleccione el origen del movimiento." compacto /></div>
+                            <div><label className={LABEL}>Mes</label><FiltroCombo name="mes" required valor={mes} onElegir={setMes} opciones={Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'))} etiquetaTodos="Mes" titulo="Mes del periodo" compacto /></div>
+                            <div><label className={LABEL}>Año</label><FiltroCombo name="anio" required valor={anio} onElegir={setAnio} opciones={Array.from({ length: 10 }, (_, i) => String(new Date().getFullYear() - 5 + i))} etiquetaTodos="Año" titulo="Año del periodo" compacto /></div>
+                            <div><label className={LABEL}>Origen del Movimiento</label><FiltroCombo name="origenMovimiento" required valor={origenMovimiento} onElegir={setOrigenMovimiento} opciones={safeOrigenes.map(o => ({ label: `${o.id} - ${o.nombre}`, value: o.id }))} etiquetaTodos="Origen" titulo="Origen del movimiento" errorMsg="Seleccione el origen del movimiento." compacto /></div>
                         </div>
 
                         <div className="flex items-center gap-2 mb-6 p-4 rounded-lg bg-surface-2 border border-line dark:bg-surface-2 dark:border-line">

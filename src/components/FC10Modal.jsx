@@ -210,24 +210,24 @@ const valorOrgExplicito = (campo) => {
     };
 
     const opcionesUnidad = useMemo(() => {
-        const base = opcionesCatalogoFC10({ nivel: 'unidad', memoria: memoriaOrg });
+        const base = opcionesCatalogoFC10({ nivel: 'unidad', memoria: [] });
         if (!esContables) return base;
         const facultad = { nombre: 'Facultad de Ciencias Contables, Administrativas y Económicas', codigo: '02', nivel: 'unidad', organo: 'Facultad de Ciencias Contables, Administrativas y Económicas', padre: '' };
         return [facultad, ...base.filter(item => normalizeStr(item.nombre) !== normalizeStr(facultad.nombre))];
-    }, [esContables, memoriaOrg]);
+    }, [esContables]);
     const opcionesReparticion = useMemo(
         () => esContables
             ? FC10_CONTABLES_REPARTICIONES.map(([nombre, codigo]) => ({ nombre, codigo, nivel: 'reparticion', organo: org, padre: '' }))
-            : opcionesCatalogoFC10({ nivel: 'reparticion', organo: org, memoria: memoriaOrg }),
-        [esContables, org, memoriaOrg]
+            : opcionesCatalogoFC10({ nivel: 'reparticion', organo: org, memoria: [] }),
+        [esContables, org]
     );
     const opcionesDependencia = useMemo(
-        () => opcionesCatalogoFC10({ nivel: 'dependencia', organo: org, padre: reparticion, memoria: memoriaOrg }),
-        [org, reparticion, memoriaOrg]
+        () => opcionesCatalogoFC10({ nivel: 'dependencia', organo: org, padre: reparticion, memoria: [] }),
+        [org, reparticion]
     );
     const opcionesArea = useMemo(
-        () => opcionesCatalogoFC10({ nivel: 'area', organo: org, padre: dependencia || reparticion, memoria: memoriaOrg }),
-        [org, dependencia, reparticion, memoriaOrg]
+        () => opcionesCatalogoFC10({ nivel: 'area', organo: org, padre: dependencia || reparticion, memoria: [] }),
+        [org, dependencia, reparticion]
     );
 
     // Estado controlado para asegurar el autocompletado y validación

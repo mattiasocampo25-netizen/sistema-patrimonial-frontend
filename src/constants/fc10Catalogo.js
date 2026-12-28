@@ -224,6 +224,7 @@ export const FC10_CONTABLES_REPARTICIONES = [
   ['Servicios Generales', '03'],
   ['Dirección Académica', '04'],
   ['Coordinación de Administración', '04'],
+  ['Coordinación de la carrera de Administración', '04'],
   ['Secretaría Académica', '04'],
   ['Coordinación de Carrera de Contabilidad', '04'],
   ['Bienestar Estudiantil', '04'],

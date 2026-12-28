@@ -204,12 +204,16 @@ const valorOrgExplicito = (campo) => {
         [esContables, org]
     );
     const opcionesDependencia = useMemo(
-        () => opcionesCatalogoFC10({ nivel: 'dependencia', organo: org, padre: reparticion, memoria: [] }),
-        [org, reparticion]
+        () => esContables
+            ? FC10_CONTABLES_REPARTICIONES.map(([nombre, codigo]) => ({ nombre, codigo, nivel: 'dependencia', organo: org, padre: reparticion }))
+            : opcionesCatalogoFC10({ nivel: 'dependencia', organo: org, padre: reparticion, memoria: [] }),
+        [esContables, org, reparticion]
     );
     const opcionesArea = useMemo(
-        () => opcionesCatalogoFC10({ nivel: 'area', organo: org, padre: dependencia || reparticion, memoria: [] }),
-        [org, dependencia, reparticion]
+        () => esContables
+            ? FC10_CONTABLES_REPARTICIONES.map(([nombre, codigo]) => ({ nombre, codigo, nivel: 'area', organo: org, padre: dependencia || reparticion }))
+            : opcionesCatalogoFC10({ nivel: 'area', organo: org, padre: dependencia || reparticion, memoria: [] }),
+        [esContables, org, dependencia, reparticion]
     );
 
     // Estado controlado para asegurar el autocompletado y validación

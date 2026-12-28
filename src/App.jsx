@@ -1734,7 +1734,7 @@ if (publicBienId) {
   }
 
   return (
-    <div className={`flex flex-col h-dvh overflow-hidden bg-canvas ${darkMode ? 'dark' : ''} transition-colors duration-[var(--dur-base)] text-base`} style={coloresPorDependencia(dependenciaActual, darkMode)}>
+    <div className={`flex flex-col h-dvh overflow-hidden bg-canvas ${darkMode ? 'dark' : ''} ${esDesarrollador ? 'developer-theme' : ''} transition-colors duration-[var(--dur-base)] text-base`} style={coloresPorDependencia(dependenciaActual, darkMode)}>
       <a href="#contenido" className="skip-link px-4 py-2 rounded-control bg-brand text-content-inverse text-[13px] font-bold shadow-xl">{ti('app.saltar')}</a>
       <input type="file" accept=".csv" className="hidden" style={{ display: 'none' }} ref={fileInputRef} onChange={handleFileUpload} />
       <input type="file" accept=".csv" className="hidden" style={{ display: 'none' }} ref={fileInputFuncionariosRef} onChange={handleFileUploadFuncionarios} />

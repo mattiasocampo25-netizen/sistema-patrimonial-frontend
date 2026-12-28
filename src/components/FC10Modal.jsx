@@ -53,7 +53,7 @@ export default function FC10Modal({ setIsFC10ModalOpen, fc10TargetBien, fc10Edit
     // sugiere solo lo que cuelga de lo elegido arriba; el código patrimonial se
     // completa al elegir del catálogo y se puede corregir a mano.
     const esRectorado = normalizeStr(dependenciaActual || '').includes('RECTOR');
-    const esContables = normalizeStr(dependenciaActual || '') === normalizeStr('Facultad de Ciencias Contables, Administrativas y Económicas');
+    const esContables = normalizeStr(dependenciaActual || '').includes('CIENCIAS CONTABLES');
 
     // "Rectorado" no figura textual en el organigrama (que dice
     // "Rectorado / Despacho del Rector"), así que también se acepta el prefijo.

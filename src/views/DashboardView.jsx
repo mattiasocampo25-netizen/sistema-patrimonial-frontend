@@ -27,9 +27,9 @@ export default function DashboardView({
   fc10List, bienes, requestDependenciaChange
 }) {
   const actasPorFirmar = useMemo(() => (fc10List || [])
-    .filter(fc => normalizeStr(fc.dependencia) === normalizeStr(dependenciaActual))
     .filter(fc => !fc.devolucionFecha && pendienteDeFirma(fc))
-    .map(fc => ({ fc, bien: (bienes || []).find(b => b.id === fc.bienId) || null, pendiente: pendienteDeFirma(fc) }))
+    .map(fc => ({ fc, bien: (bienes || []).find(b => String(b.id) === String(fc.bienId)) || null, pendiente: pendienteDeFirma(fc) }))
+    .filter(({ fc, bien }) => normalizeStr(bien?.dependencia || fc.dependencia) === normalizeStr(dependenciaActual))
     .sort((a, b) => (a.pendiente.orden - b.pendiente.orden)
       || String(a.fc.entregadoFecha || '').localeCompare(String(b.fc.entregadoFecha || ''))), [fc10List, bienes, dependenciaActual]);
 

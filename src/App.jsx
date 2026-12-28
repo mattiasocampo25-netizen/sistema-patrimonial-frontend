@@ -690,8 +690,12 @@ export default function App() {
   // badge del header (para verlo desde cualquier modulo) y la bandeja del
   // dashboard (con el detalle de a quien le toca).
   const actasPorFirmarCount = useMemo(
-    () => fc10List.filter(fc => normalizeStr(fc.dependencia) === normalizeStr(dependenciaActual) && !fc.devolucionFecha && pendienteDeFirma(fc)).length,
-    [fc10List, dependenciaActual]
+    () => fc10List.filter(fc => {
+      if (fc.devolucionFecha || !pendienteDeFirma(fc)) return false;
+      const bienAsociado = bienes.find(b => String(b.id) === String(fc.bienId));
+      return normalizeStr(bienAsociado?.dependencia || fc.dependencia) === normalizeStr(dependenciaActual);
+    }).length,
+    [fc10List, bienes, dependenciaActual]
   );
 
   // Evita dobles registros de la misma firma (doble clic o doble submit).

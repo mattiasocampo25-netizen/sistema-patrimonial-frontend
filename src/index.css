@@ -3045,38 +3045,3 @@ select:-webkit-autofill:focus {
   font-size: .75rem;
   line-height: 1.25rem;
 }
-.developer-theme {
-  --dev-accent: #8b5cf6;
-  --dev-cyan: #06b6d4;
-  background:
-    radial-gradient(circle at 80% 0%, rgb(139 92 246 / .10), transparent 32rem),
-    var(--canvas) !important;
-}
-.developer-theme header {
-  border-bottom-color: rgb(139 92 246 / .20) !important;
-}
-.developer-theme .module-screen > * {
-  border-color: rgb(139 92 246 / .18) !important;
-}
-.developer-theme .bg-brand,
-.developer-theme .bg-brand-hover {
-  background-color: var(--dev-accent) !important;
-}
-.developer-theme .text-brand-text,
-.developer-theme .text-brand {
-  color: var(--dev-accent) !important;
-}
-.developer-theme .border-brand\/15,
-.developer-theme .border-brand\/20 {
-  border-color: rgb(139 92 246 / .35) !important;
-}
-.dark .developer-theme {
-  background:
-    radial-gradient(circle at 80% 0%, rgb(139 92 246 / .16), transparent 32rem),
-    #0b1220 !important;
-}
-.dark .developer-theme .bg-brand-soft {
-  background-color: rgb(139 92 246 / .18) !important;
-}
-.dark .developer-theme .text-brand-text,
-.dark .developer-theme .text-brand { color: #c4b5fd !important; }

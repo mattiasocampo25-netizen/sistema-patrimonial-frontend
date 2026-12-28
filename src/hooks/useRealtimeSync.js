@@ -368,7 +368,10 @@ export function useRealtimeSync({
           }
         };
         const consultasSecundariasPromise = Promise.all([
-          traerPaginas(() => supabase.from('fc10').select('id, data').eq('data->>dependencia', dependenciaActual)),
+          // La dependencia histórica no siempre conserva mayúsculas/minúsculas
+          // uniformes. La política RLS compara sin distinguirlas, por lo que la
+          // consulta del cliente debe aplicar el mismo criterio.
+          traerPaginas(() => supabase.from('fc10').select('id, data').ilike('data->>dependencia', dependenciaActual)),
           traerPaginas(() => supabase.from('estructuras').select('id, data')),
           queryNotificacionesAcotadas(500, signal),
           traerPaginas(() => supabase.from('usuarios').select('username, nombre, cargo, dependencia'), 'username'),

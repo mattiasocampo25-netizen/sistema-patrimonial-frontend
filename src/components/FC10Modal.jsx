@@ -5,7 +5,7 @@ import CampoCatalogo from './CampoCatalogo';
 import SelectorPersona from './SelectorPersona';
 import Dialogo from './ui/Dialogo';
 import { Button, IconButton } from './ui';
-import { FC10_ORGANOS, FC10_UNIDADES, opcionesCatalogoFC10, organoDeUnidad } from '../constants/fc10Catalogo';
+import { FC10_ORGANOS, FC10_UNIDADES, FC10_CONTABLES_REPARTICIONES, opcionesCatalogoFC10, organoDeUnidad } from '../constants/fc10Catalogo';
 
 // La regla de dependencias de hooks se desactiva en este archivo a proposito:
 //
@@ -80,6 +80,8 @@ export default function FC10Modal({ setIsFC10ModalOpen, fc10TargetBien, fc10Edit
     const UNIDAD_RECTORADO_N = normalizeStr(UNIDAD_RECTORADO);
     const COD_RECTORADO = '03';
     const esRectorado = normalizeStr(dependenciaActual || '').includes('RECTOR');
+    const esContables = normalizeStr(dependenciaActual || '') === normalizeStr('Facultad de Ciencias Contables, Administrativas y Económicas');
+    const reparticionContablesPorDefecto = 'Facultad de Ciencias Contables, Administrativas y Económicas';
 
     // Valores escritos de verdad (borrador en curso o registro en edición). El
 // "último uso" (savedOrg) es solo memoria y no pisa la regla del Rectorado.
@@ -118,8 +120,8 @@ const valorOrgExplicito = (campo) => {
 
     const [org, setOrg] = useState(unidadInicial);
     const [orgCod, setOrgCod] = useState(unidadCodInicial);
-    const [reparticion, setReparticion] = useState(() => valorOrgBase('reparticion'));
-    const [reparticionCod, setReparticionCod] = useState(() => valorOrgBase('reparticionCod'));
+    const [reparticion, setReparticion] = useState(() => valorOrgBase('reparticion') || (esContables && esNuevoFC ? reparticionContablesPorDefecto : ''));
+    const [reparticionCod, setReparticionCod] = useState(() => valorOrgBase('reparticionCod') || (esContables && esNuevoFC ? '02' : ''));
     const [dependencia, setDependencia] = useState(() => valorOrgBase('dependenciaOrg'));
     const [dependenciaCod, setDependenciaCod] = useState(() => valorOrgBase('dependenciaCod'));
     const [area, setArea] = useState(() => valorOrgBase('area'));
@@ -194,8 +196,10 @@ const valorOrgExplicito = (campo) => {
 
     const opcionesUnidad = useMemo(() => opcionesCatalogoFC10({ nivel: 'unidad', memoria: memoriaOrg }), [memoriaOrg]);
     const opcionesReparticion = useMemo(
-        () => opcionesCatalogoFC10({ nivel: 'reparticion', organo: org, memoria: memoriaOrg }),
-        [org, memoriaOrg]
+        () => esContables
+            ? FC10_CONTABLES_REPARTICIONES.map(([nombre, codigo]) => ({ nombre, codigo, nivel: 'reparticion', organo: org, padre: '' }))
+            : opcionesCatalogoFC10({ nivel: 'reparticion', organo: org, memoria: memoriaOrg }),
+        [esContables, org, memoriaOrg]
     );
     const opcionesDependencia = useMemo(
         () => opcionesCatalogoFC10({ nivel: 'dependencia', organo: org, padre: reparticion, memoria: memoriaOrg }),

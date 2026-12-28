@@ -202,6 +202,42 @@ export const FC10_UNIDADES = [
 
 export const TODAS_LAS_UNIDADES = [...FC10_UNIDADES, ...FC10_ESTRUCTURA];
 
+// Codificación específica de la Facultad de Ciencias Contables,
+// Administrativas y Económicas (CodificaciónContables2026.docx). Estas
+// opciones se aplican únicamente cuando la dependencia activa es esa facultad.
+export const FC10_CONTABLES_REPARTICIONES = [
+  ['Facultad de Ciencias Contables, Administrativas y Económicas', '02'],
+  ['Consejo Directivo', '01'],
+  ['Asesorías', '01'],
+  ['Comisiones', '01'],
+  ['Decanato', '01'],
+  ['Vicedecanato', '01'],
+  ['Gabinete del Decano', '01'],
+  ['Aseguramiento de la Calidad', '01'],
+  ['MECIP', '01'],
+  ['Tecnologías de la Información y las Comunicaciones', '01'],
+  ['Secretaría de Facultad', '02'],
+  ['Dirección Administrativa', '03'],
+  ['Secretaría Administrativa', '03'],
+  ['Tesorería', '03'],
+  ['Unidad Operativa de Contrataciones', '03'],
+  ['Gestión del Talento Humano', '03'],
+  ['Servicios Generales', '03'],
+  ['Dirección Académica', '04'],
+  ['Secretaría Académica', '04'],
+  ['Coordinación de Carrera de Contabilidad', '04'],
+  ['Bienestar Estudiantil', '04'],
+  ['Coordinación de Carrera de Marketing', '04'],
+  ['Coordinación de Tecnicaturas', '04'],
+  ['Coordinación de Postgrado', '04'],
+  ['Coordinación de Investigación', '04'],
+  ['Coordinación de Extensión e Internacionalización', '04'],
+  ['Supervisión Pedagógica Docente', '04'],
+  ['Evaluación', '04'],
+  ['Pasantía', '04'],
+  ['Resultado e Impacto', '04'],
+];
+
 import { normalizeStr } from '../utils/helpers';
 
 // Campo de memoria (tabla `estructuras`) → nivel del formulario.

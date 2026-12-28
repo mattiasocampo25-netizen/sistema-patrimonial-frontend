@@ -4,7 +4,7 @@ import AnimatedNumber from '../components/AnimatedNumber';
 
 import { pendienteDeFirma } from '../utils/fc10Firmas';
 
-import { getLogoPorDependencia } from '../utils/helpers';
+import { getLogoPorDependencia, normalizeStr } from '../utils/helpers';
 import { useResumenDependencias } from '../hooks/useResumenDependencias';
 import useScopedPreference from '../hooks/useScopedPreference';
 
@@ -27,10 +27,11 @@ export default function DashboardView({
   fc10List, bienes, requestDependenciaChange
 }) {
   const actasPorFirmar = useMemo(() => (fc10List || [])
+    .filter(fc => normalizeStr(fc.dependencia) === normalizeStr(dependenciaActual))
     .filter(fc => !fc.devolucionFecha && pendienteDeFirma(fc))
     .map(fc => ({ fc, bien: (bienes || []).find(b => b.id === fc.bienId) || null, pendiente: pendienteDeFirma(fc) }))
     .sort((a, b) => (a.pendiente.orden - b.pendiente.orden)
-      || String(a.fc.entregadoFecha || '').localeCompare(String(b.fc.entregadoFecha || ''))), [fc10List, bienes]);
+      || String(a.fc.entregadoFecha || '').localeCompare(String(b.fc.entregadoFecha || ''))), [fc10List, bienes, dependenciaActual]);
 
   const irInventario = (aplicar) => {
     clearAllFilters();

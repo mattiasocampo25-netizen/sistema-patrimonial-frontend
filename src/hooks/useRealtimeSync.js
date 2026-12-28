@@ -368,10 +368,11 @@ export function useRealtimeSync({
           }
         };
         const consultasSecundariasPromise = Promise.all([
-          // La dependencia histórica no siempre conserva mayúsculas/minúsculas
-          // uniformes. La política RLS compara sin distinguirlas, por lo que la
-          // consulta del cliente debe aplicar el mismo criterio.
-          traerPaginas(() => supabase.from('fc10').select('id, data').ilike('data->>dependencia', dependenciaActual)),
+          // RLS ya limita las filas a la dependencia permitida para el usuario.
+          // No agregamos un filtro textual aquí: actas históricas pueden guardar
+          // Rectorado/RECTORADO u otra capitalización y el filtro del cliente no
+          // debe ocultarlas antes de que Supabase aplique su política.
+          traerPaginas(() => supabase.from('fc10').select('id, data')),
           traerPaginas(() => supabase.from('estructuras').select('id, data')),
           queryNotificacionesAcotadas(500, signal),
           traerPaginas(() => supabase.from('usuarios').select('username, nombre, cargo, dependencia'), 'username'),
